@@ -1,11 +1,11 @@
 package View;
 
-/**
+/*
  * La GUI dovrà avere due campi per i bottoni: uno per quelli che sono ancora attivabili/disattivabili e un altro
  * dove si manterranno tutti i bottoni. In alternativa si può creare un set di Pair<Buttons,Boolean> dove boolean
- * indica se il bottone deve cambiare stato o meno (in seguito al metodo enableAllButtons).
+ * indica se il bottone deve cambiare stato o meno (in seguito al metodo setEnabled).
  * Ricordarsi di disabilitare tutti i bottoni dopo aver fatto una domanda! 
- * @author alessandroretico
+ * 
  *
  */
 public interface GuessWhoView {
@@ -17,14 +17,10 @@ public interface GuessWhoView {
 	 * Allows to change remaining buttons state
 	 * @param bool true to enable, false to disable
 	 */
-	void enableAllButtons(boolean bool);
+	void setEnabled(boolean bool);
 	/**
 	 * Show the question that the opponents ask for
 	 * @param string the question
-	 */
-	/*
-	 * Una volta risposto alla domanda, si chiamerà la funzione del controller checkGUIAnswer per controllare se 
-	 * la risposta è corretta
 	 */
 	void showQuestion(String string);
 	/**
@@ -42,4 +38,9 @@ public interface GuessWhoView {
 	 * Una volta cliccato sull OK si invia la risposta corretta al controller tramite answerReceived
 	 */
 	void wrongAnswer(String string, Boolean bool);
+	/**
+	 * Conclude the game showing the final message
+	 * @param string the message to display
+	 */
+	void gameEnded(String string);
 }

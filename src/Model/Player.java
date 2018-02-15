@@ -13,15 +13,6 @@ public interface Player {
 	 */
 	void startTurn();
 	/**
-	 * The opponent player ask if your character has the attribute required.
-	 * @param attribute the attribute required
-	 */
-	/*
-	 * Se è Player dovrà chiamare la relativa funzione askToGUI del controller per chiedere la risposta alla GUI,
-	 * altrimenti chiamerà la funzione del controller answerReceived (usando la answerTo di Player).
-	 */
-	void askToAnswer(Attribute attribute);
-	/**
 	 *Answer to the opponents question
 	 * @param attribute the attribute
 	 * @return true if the character has the attribute
@@ -37,6 +28,12 @@ public interface Player {
 	 * dire al controller che il turno è terminato
 	 */
 	void answerReceived(boolean bool, Attribute attribute);
+	/**
+	 * Ask to the player if  the param character is its character
+	 * @param character, the player's character according to the opponents
+	 * @return true if the param character is the player's character
+	 */
+	boolean guessCharacter(Character character);
 	/**
 	 * Select the player character.
 	 * @param character the character selected.

@@ -2,7 +2,6 @@ package Model;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
 import Model.Trait.Feature.Gender;
 import Utilities.Attributes;
 

@@ -1,55 +1,37 @@
 package Model;
 
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+import Controller.GuessWhoViewObserver;
+import Utilities.Attributes;
 
-public class CpuPlayer implements Player {
+public class CpuPlayer extends AbstractPlayer {
+
+    private final GuessWhoViewObserver controller;
+    private final Ai ai;
+    
+    public CpuPlayer(Set<Character> characters, GuessWhoViewObserver controller, Ai ai) {
+        super(characters);
+        this.controller = Objects.requireNonNull(controller);
+        this.ai = Objects.requireNonNull(ai);
+        super.select(characters.stream().collect(Collectors.toList())
+                .get((int) (Math.random() * 100)%characters.size()));
+    }
 
     @Override
     public void startTurn() {
-        // TODO Auto-generated method stub
-
+        controller.askFor(Attributes.fromQuestion(ai.generateQuestion()));
     }
 
     @Override
     public boolean answerTo(Attribute attribute) {
-        // TODO Auto-generated method stub
-        return false;
+        return super.getSelected().has(attribute);
     }
 
     @Override
     public void answerReceived(boolean bool, Attribute attribute) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean guessCharacter(Character character) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public void select(Character character) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public Character getSelected() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public Set<Character> getAvailables() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public Set<String> availableQuestions() {
-        // TODO Auto-generated method stub
-        return null;
+        super.answerReceived(bool, attribute);
+        controller.endTurn();
     }
 
 }

@@ -1,55 +1,32 @@
 package Model;
 
-import java.util.Set;
+import java.util.*;
+import Controller.GuessWhoViewObserver;
 
-public class HumanPlayer implements Player {
+public class HumanPlayer extends AbstractPlayer {
+    
+    private final GuessWhoViewObserver controller;
+    
+    public HumanPlayer(Set<Character> characters, GuessWhoViewObserver controller) {
+        super(characters);
+        this.controller = Objects.requireNonNull(controller);
+    }
 
     @Override
     public void startTurn() {
-        // TODO Auto-generated method stub
-
+        controller.enableGUI(true);
     }
 
     @Override
     public boolean answerTo(Attribute attribute) {
-        // TODO Auto-generated method stub
-        return false;
+        return controller.askToGUI(attribute);
     }
 
     @Override
     public void answerReceived(boolean bool, Attribute attribute) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean guessCharacter(Character character) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public void select(Character character) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public Character getSelected() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public Set<Character> getAvailables() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public Set<String> availableQuestions() {
-        // TODO Auto-generated method stub
-        return null;
+        super.answerReceived(bool, attribute);
+        controller.enableGUI(false);
+        controller.endTurn();
     }
 
 }

@@ -1,55 +1,64 @@
 package Model;
 
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
-public class AbstractPlayer implements Player {
 
-    @Override
-    public void startTurn() {
-        // TODO Auto-generated method stub
-
+public abstract class AbstractPlayer implements Player {
+    
+    private final static int MINIMUM_CHARACTERS = 1;
+    
+    private Character selected;
+    private Set<Character> characters;
+    private boolean hasSelected = false;
+   
+    public AbstractPlayer(Set<Character> characters) {
+        if(characters.size() < MINIMUM_CHARACTERS) {
+            throw new IllegalArgumentException();
+        }
+        this.characters = characters;
     }
-
-    @Override
-    public boolean answerTo(Attribute attribute) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public void answerReceived(boolean bool, Attribute attribute) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean guessCharacter(Character character) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
+    
     @Override
     public void select(Character character) {
-        // TODO Auto-generated method stub
-
+        if(hasSelected) {
+            throw new IllegalStateException();
+        }
+        this.selected = Objects.requireNonNull(character);
+        hasSelected = true;
     }
-
+    
     @Override
     public Character getSelected() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.selected;
     }
 
     @Override
     public Set<Character> getAvailables() {
-        // TODO Auto-generated method stub
-        return null;
+        return Collections.unmodifiableSet(characters);
+    }
+    
+    @Override
+    public Set<String> availableQuestions() {
+        return characters.stream().flatMap(character -> character.getAttributes().stream())
+                .flatMap(attribute -> attribute.toQuestions().stream())
+                .distinct()
+                .collect(Collectors.toSet());
     }
 
     @Override
-    public Set<String> availableQuestions() {
-        // TODO Auto-generated method stub
-        return null;
+    public abstract void startTurn();
+
+    @Override
+    public abstract boolean answerTo(Attribute attribute);
+
+    @Override
+    public void answerReceived(boolean bool, Attribute attribute) {
+        characters.removeIf(character -> bool ? !character.has(attribute) : character.has(attribute));
     }
 
+    @Override
+    public boolean guessCharacter(Character character) {
+        return selected.equals(character);
+    }
 }

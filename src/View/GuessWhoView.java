@@ -10,10 +10,6 @@ package View;
  */
 public interface GuessWhoView {
 	/**
-	 * Update the GUI
-	 */
-	void update();
-	/**
 	 * Allows to change remaining buttons state
 	 * @param bool true to enable, false to disable
 	 */

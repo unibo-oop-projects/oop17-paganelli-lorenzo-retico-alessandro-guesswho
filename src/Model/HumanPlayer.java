@@ -25,7 +25,6 @@ public class HumanPlayer extends AbstractPlayer {
     @Override
     public void answerReceived(boolean bool, Attribute attribute) {
         super.answerReceived(bool, attribute);
-        controller.enableGUI(false);
         controller.endTurn();
     }
 

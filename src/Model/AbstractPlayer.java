@@ -30,6 +30,9 @@ public abstract class AbstractPlayer implements Player {
     
     @Override
     public Character getSelected() {
+        if(!hasSelected) {
+            throw new IllegalStateException();
+        }
         return this.selected;
     }
 

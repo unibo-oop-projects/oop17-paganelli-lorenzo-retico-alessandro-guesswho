@@ -24,14 +24,20 @@ public interface GuessWhoViewObserver {
 	 */
 	public void tryToGuess(Character character);
 	/**
+	 * Players say Controller that they have selected their character, to allow the game to start
+	 */
+	public void playerSelected();
+	/**
 	 * Controller says GUI how to change its status.
 	 * @param bool, how to change the status of the GUI.
 	 */
 	public void enableGUI(boolean bool);
 	/**
-	 * Controller says GUI to update itself.
+	 * Controller says GUI to show the answer to the question
+	 * @param question, the question asked to the opponent
+	 * @param answer, the answer to the question
 	 */
-	public void updateGUI();
+	public void showAnswer(String question, boolean answer);
 	/**
 	 * Controller say GUI to show the question.
 	 * @param attribute, the attribute the opponent ask about.

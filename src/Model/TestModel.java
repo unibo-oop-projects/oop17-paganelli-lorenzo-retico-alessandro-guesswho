@@ -103,11 +103,11 @@ class TestModel {
         try {
             p.select(null);
             fail();
-        } catch (NullPointerException e) { 
+        } catch (IllegalArgumentException e) { 
         }
-        p.select(rufy);
+        p.select("rufy");
         try {
-            p.select(robin);
+            p.select("robin");
             fail();
         } catch (IllegalStateException e) {
         }

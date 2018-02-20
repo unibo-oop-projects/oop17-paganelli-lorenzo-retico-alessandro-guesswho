@@ -37,11 +37,13 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void select(Character character) {
+    public void select(String name) {
         if(hasSelected) {
             throw new IllegalStateException();
+        } else if(name == null || !characters.stream().anyMatch(c -> c.getName().equals(name))) {
+            throw new IllegalArgumentException();
         }
-        this.selected = Objects.requireNonNull(character);
+        this.selected = characters.stream().filter(c -> c.getName().equals(name)).findFirst().get();
         hasSelected = true;
     }
 

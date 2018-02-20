@@ -17,9 +17,9 @@ public class Attributes {
     }
     
     public static Attribute fromQuestion(String question) {
-        return Attributes.valueOf(question.replace(AttributeImpl.QUESTION_SUFFIX, "")
-                .replace(AttributeImpl.QUESTION_PREFIX, "")
-                .replace(AttributeImpl.GENDER_QUESTION_PREFIX, ""));
+        return Attributes.valueOf(question.replace(Messages.QUESTION_SUFFIX, "")
+                .replace(Messages.QUESTION_PREFIX, "")
+                .replace(Messages.GENDER_QUESTION_PREFIX, ""));
     }
     
     public static Attribute valueOf(String attribute) {

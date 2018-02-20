@@ -4,8 +4,6 @@ import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.*;
-
-import Model.Ai.Difficulty;
 import Model.Trait.Feature;
 import Model.Trait.Feature.Gender;
 import Utilities.Attributes;
@@ -68,12 +66,11 @@ class TestModel {
         assertTrue(rufy.has(Trait.HAT));
         assertTrue(rufy.is(Gender.MALE));
         assertFalse(rufy.has(Trait.GLASSES));
-        System.out.println(rufy);
+        System.out.println("Test Character" + System.lineSeparator() + rufy + System.lineSeparator());
     }
     
     @Test
     void testPlayer() {
-        System.out.println();
         try {
             new PlayerImpl(null, 1);
             fail();
@@ -97,8 +94,12 @@ class TestModel {
         } catch (IllegalArgumentException e) {
         }
         
-        Player p = new PlayerImpl(new HashSet<>(Arrays.asList(rufy, zoro, robin)), 1);
-        
+        Player p = new PlayerImpl(new HashSet<>(Arrays.asList(rufy, zoro, robin)), 3);
+        try {
+            p.getSelected();
+            fail();
+        } catch(IllegalStateException e) {
+        } 
         try {
             p.select(null);
             fail();
@@ -110,16 +111,20 @@ class TestModel {
             fail();
         } catch (IllegalStateException e) {
         }
-        
+        p.decreaseAttempts();
+        assertEquals(2, p.getRemainingAttempts());
+        System.out.println("Test Player");
         System.out.println("Selected: " + System.lineSeparator() + p.getSelected());
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         assertTrue(p.getSelected().equals(rufy));
         assertTrue(p.getAvailables().equals(new HashSet<>(Arrays.asList(rufy, zoro, robin))));
         p.filter(Attributes.build(Trait.HAIRS, Feature.Color.BLACK), true);
-        System.out.println();
         System.out.println("Filter from black hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(robin));
+        p.remove("robin");
+        System.out.println("Remove robin: ");
+        System.out.println("Availables: " + System.lineSeparator() + p.getAvailables() + System.lineSeparator());
     }
 
     
@@ -136,9 +141,9 @@ class TestModel {
         } catch (NullPointerException e) {
         }
         Player p = new PlayerImpl(this.demoPack(), 1);
-        System.out.println(Ai.play(p));
-        Ai.setDifficulty(Ai.Difficulty.MASTER);
-        System.out.println(Ai.play(p));
+        System.out.println("Test Ai" + System.lineSeparator() + "Normal mode: " + Ai.play(p));
+        Ai.setDifficulty(Ai.Difficulty.HARD);
+        System.out.println("Master mode: " + Ai.play(p) + System.lineSeparator());
     }
  
 }

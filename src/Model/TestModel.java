@@ -4,11 +4,29 @@ import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.*;
+
+import Model.Ai.Difficulty;
 import Model.Trait.Feature;
 import Model.Trait.Feature.Gender;
 import Utilities.Attributes;
 
 class TestModel {
+    
+    Set<Character> demoPack() {
+        Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
+        Character rufy = new CharacterImpl("rufy", 
+                new HashSet<>(Arrays.asList(rufyHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE), 
+                        Attributes.valueOf("a hat"))));
+        Attribute zoroHairs = Attributes.build(Trait.HAIRS, Feature.Color.GREEN, Feature.Length.SHORT);
+        Character zoro = new CharacterImpl("zoro", 
+                new HashSet<>(Arrays.asList(zoroHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE))));
+        Attribute robinHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, 
+                Feature.Length.LONG, Feature.HairStyle.STRAIGHT);
+        Character robin = new CharacterImpl("robin", 
+                new HashSet<>(Arrays.asList(robinHairs, 
+                        Attributes.build(Trait.GENDER, Feature.Gender.FEMALE), Attributes.valueOf("glasses"))));
+        return new HashSet<>(Arrays.asList(rufy, zoro, robin));
+    }
     
     @Test
     void testAttribute() {
@@ -51,6 +69,76 @@ class TestModel {
         assertTrue(rufy.is(Gender.MALE));
         assertFalse(rufy.has(Trait.GLASSES));
         System.out.println(rufy);
+    }
+    
+    @Test
+    void testPlayer() {
+        System.out.println();
+        try {
+            new PlayerImpl(null, 1);
+            fail();
+        } catch (NullPointerException e) { 
+        }
+        Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
+        Character rufy = new CharacterImpl("rufy", 
+                new HashSet<>(Arrays.asList(rufyHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE), 
+                        Attributes.valueOf("a hat"))));
+        Attribute zoroHairs = Attributes.build(Trait.HAIRS, Feature.Color.GREEN, Feature.Length.SHORT);
+        Character zoro = new CharacterImpl("zoro", 
+                new HashSet<>(Arrays.asList(zoroHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE))));
+        Attribute robinHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, 
+                Feature.Length.LONG, Feature.HairStyle.STRAIGHT);
+        Character robin = new CharacterImpl("robin", 
+                new HashSet<>(Arrays.asList(robinHairs, 
+                        Attributes.build(Trait.GENDER, Feature.Gender.FEMALE), Attributes.valueOf("glasses"))));
+        try {
+            new PlayerImpl(new HashSet<>(), 1);
+            fail();
+        } catch (IllegalArgumentException e) {
+        }
+        
+        Player p = new PlayerImpl(new HashSet<>(Arrays.asList(rufy, zoro, robin)), 1);
+        
+        try {
+            p.select(null);
+            fail();
+        } catch (NullPointerException e) { 
+        }
+        p.select(rufy);
+        try {
+            p.select(robin);
+            fail();
+        } catch (IllegalStateException e) {
+        }
+        
+        System.out.println("Selected: " + System.lineSeparator() + p.getSelected());
+        System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
+        assertTrue(p.getSelected().equals(rufy));
+        assertTrue(p.getAvailables().equals(new HashSet<>(Arrays.asList(rufy, zoro, robin))));
+        p.filter(Attributes.build(Trait.HAIRS, Feature.Color.BLACK), true);
+        System.out.println();
+        System.out.println("Filter from black hairs: ");
+        System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
+        assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(robin));
+    }
+
+    
+    @Test
+    void testAi() {
+        try {
+            Ai.setDifficulty(null);
+            fail();
+        } catch (NullPointerException e) {
+        }
+        try {
+            Ai.play(null);
+            fail();
+        } catch (NullPointerException e) {
+        }
+        Player p = new PlayerImpl(this.demoPack(), 1);
+        System.out.println(Ai.play(p));
+        Ai.setDifficulty(Ai.Difficulty.MASTER);
+        System.out.println(Ai.play(p));
     }
  
 }

@@ -3,29 +3,19 @@ package Model;
 import java.util.*;
 import java.util.stream.Collectors;
 
+public class PlayerImpl implements Player {
 
-public abstract class AbstractPlayer implements Player {
-    
-    private final static int MINIMUM_CHARACTERS = 1;
-    
     private Character selected;
     private Set<Character> characters;
+    private int remainingAttempts;
     private boolean hasSelected = false;
    
-    public AbstractPlayer(Set<Character> characters) {
-        if(characters.size() < MINIMUM_CHARACTERS) {
+    public PlayerImpl(Set<Character> characters, int attempts) {
+        if(characters.size() < 2 || attempts < 1) {
             throw new IllegalArgumentException();
         }
         this.characters = characters;
-    }
-    
-    @Override
-    public void select(Character character) {
-        if(hasSelected) {
-            throw new IllegalStateException();
-        }
-        this.selected = Objects.requireNonNull(character);
-        hasSelected = true;
+        this.remainingAttempts = attempts;
     }
     
     @Override
@@ -35,12 +25,26 @@ public abstract class AbstractPlayer implements Player {
         }
         return this.selected;
     }
-
+    
     @Override
     public Set<Character> getAvailables() {
         return Collections.unmodifiableSet(characters);
     }
     
+    @Override
+    public int getRemainingAttempts() {
+        return this.remainingAttempts;
+    }
+
+    @Override
+    public void select(Character character) {
+        if(hasSelected) {
+            throw new IllegalStateException();
+        }
+        this.selected = Objects.requireNonNull(character);
+        hasSelected = true;
+    }
+
     @Override
     public Set<String> availableQuestions() {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
@@ -48,20 +52,20 @@ public abstract class AbstractPlayer implements Player {
                 .distinct()
                 .collect(Collectors.toSet());
     }
-
+    
     @Override
-    public abstract void startTurn();
-
+    public void decreaseAttempts() {
+        this.remainingAttempts--;
+    }
+    
     @Override
-    public abstract boolean answerTo(Attribute attribute);
-
-    @Override
-    public void answerReceived(boolean bool, Attribute attribute) {
-        characters.removeIf(character -> bool ? !character.has(attribute) : character.has(attribute));
+    public void filter(Attribute attribute, boolean b) {
+        characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
     @Override
-    public boolean guessCharacter(Character character) {
-        return selected.equals(character);
+    public void remove(String name) {
+        characters.removeIf(character -> character.getName().equals(name));
     }
+
 }

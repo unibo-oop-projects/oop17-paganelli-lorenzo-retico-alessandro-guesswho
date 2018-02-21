@@ -1,7 +1,8 @@
 package Controller;
 
-import Model.Ai.Difficulty;
-import static Model.Ai.Difficulty.*;
+import static model.Ai.Difficulty.*;
+
+import model.Ai.Difficulty;
 
 public enum Stage {
 	NORMAL(EASY,3),

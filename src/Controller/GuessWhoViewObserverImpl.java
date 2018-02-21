@@ -1,13 +1,14 @@
 package Controller;
 
+import static utilities.Messages.*;
+
 import java.util.Iterator;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-import Model.*;
-import Utilities.Attributes;
 import View.GuessWhoView;
-import static Utilities.Messages.*;
+import model.*;
+import utilities.Attributes;
 
 
 public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {

@@ -9,12 +9,11 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-
-import Model.Character;
-import Model.Player;
-import Model.PlayerImpl;
 import View.GuessWhoView;
 import View.GuessWhoViewImpl;
+import model.Character;
+import model.Player;
+import model.PlayerImpl;
 
 public enum Mode {
 	

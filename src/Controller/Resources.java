@@ -2,7 +2,8 @@ package Controller;
 
 import java.awt.Image;
 import java.util.Set;
-import Model.Character;
+
+import model.Character;
 
 public class Resources {
 

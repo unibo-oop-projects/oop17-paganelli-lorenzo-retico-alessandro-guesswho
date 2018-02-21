@@ -1,0 +1,83 @@
+package model;
+
+import java.util.stream.Collectors;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
+import model.Trait.Feature;
+import utilities.Messages;
+
+/**
+ * Utility class for Attributes.
+ */
+public final class Attributes {
+
+    private Attributes() {
+    }
+
+    /**
+     * Allows to build an Attribute, given a Trait and a Set of feature.
+     * @param trait 
+     *              the trait the Attribute will represent
+     * @param features
+     *              the features of the Attribute
+     * @return the Attribute 
+     */
+    public static Attribute build(final Trait trait, final Set<Enum<?>> features) {
+        return new AttributeImpl(trait, features);
+    }
+
+    /**
+     * Allows to build an Attribute, given a Trait and a variable number of features.
+     * @param trait 
+     *              the trait the Attribute will represent
+     * @param features
+     *              the features of the Attribute
+     * @return the Attribute 
+     */
+    public static Attribute build(final Trait trait, final Enum<?>... features) {
+        return Attributes.build(trait, new HashSet<>(Arrays.asList(features)));
+    }
+
+    /**
+     * Allows to get an Attribute from a question.
+     * @param question
+     *              the question
+     * @return the Attribute the question represents
+     */
+    public static Attribute fromQuestion(final String question) {
+        return Attributes.valueOf(question.replace(Messages.QUESTION_SUFFIX, "")
+                .replace(Messages.QUESTION_PREFIX, "")
+                .replace(Messages.GENDER_QUESTION_PREFIX, ""));
+    }
+
+    /**
+     * Allows to get an Attribute from a String, words order does not matter.
+     * @param attribute
+     *              the String representing the Attribute
+     * @return the Attribute
+     */
+    public static Attribute valueOf(final String attribute) {
+        switch (attribute) {
+            case "male" : return Attributes.build(Trait.GENDER, Feature.Gender.MALE);
+            case "female" : return Attributes.build(Trait.GENDER, Feature.Gender.FEMALE);
+            default : 
+                final Trait trait = Attributes.getTrait(attribute); 
+                return Attributes.build(trait, Attributes.getFeatures(attribute, trait));
+        }
+    }
+
+    private static Trait getTrait(final String attribute) {
+        return Arrays.stream(Trait.values()).filter(trait -> attribute.contains(trait.toString()))
+            .findFirst().orElseThrow(() -> new IllegalArgumentException());
+    }
+
+    private static Set<Enum<?>> getFeatures(final String features, final Trait trait) {
+        return trait.getPossibleFeatures().stream()
+            .flatMap(possibleFeature -> Arrays.stream((Enum<?>[]) possibleFeature.getEnumConstants()))
+            .filter(feature -> features.contains(feature.toString().toLowerCase(Locale.ITALIAN)))
+            .collect(Collectors.toSet());
+    }
+
+}

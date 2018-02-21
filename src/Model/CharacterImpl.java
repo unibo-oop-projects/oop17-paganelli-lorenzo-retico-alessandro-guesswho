@@ -1,20 +1,21 @@
-package Model;
+package model;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.Set;
 import java.util.stream.Collectors;
 
-public class CharacterImpl implements Character {
-    
+class CharacterImpl implements Character {
+
     private static final int MINIMUM_ATTRIBUTES = 1;
-    
+
     private final String name;
     private final Set<Attribute> attributes;
-    
-    public CharacterImpl(final String name, Set<Attribute> attributes) {
-        if(attributes.size() < MINIMUM_ATTRIBUTES) {
+
+    CharacterImpl(final String name, final Set<Attribute> attributes) {
+        if (name == null || attributes == null || attributes.size() < MINIMUM_ATTRIBUTES) {
             throw new IllegalArgumentException();
         }
-        this.name = Objects.requireNonNull(name);
+        this.name = name;
         this.attributes = attributes;
     }
 
@@ -29,10 +30,10 @@ public class CharacterImpl implements Character {
     }
 
     @Override
-    public boolean has(Attribute attribute) {
+    public boolean has(final Attribute attribute) {
         return attributes.stream().anyMatch(attr -> attr.isSubAttributeOf(attribute));
     }
-    
+
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -43,32 +44,39 @@ public class CharacterImpl implements Character {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
+    public boolean equals(final Object obj) {
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
-        CharacterImpl other = (CharacterImpl) obj;
+        }
+        final CharacterImpl other = (CharacterImpl) obj;
         if (attributes == null) {
-            if (other.attributes != null)
+            if (other.attributes != null) {
                 return false;
-        } else if (!attributes.equals(other.attributes))
+            }
+        } else if (!attributes.equals(other.attributes)) {
             return false;
+        }
         if (name == null) {
-            if (other.name != null)
+            if (other.name != null) {
                 return false;
-        } else if (!name.equals(other.name))
+            }
+        } else if (!name.equals(other.name)) {
             return false;
+        }
         return true;
     }
-    
+
     @Override
     public String toString() {
-        return "Name: " + name + System.lineSeparator() + "Attributes: " + 
-                attributes.stream().map(a -> a.toString())
+        return "Name: " + name + System.lineSeparator() + "Attributes: " 
+                + attributes.stream().map(a -> a.toString())
                 .collect(Collectors.joining(" / "));
     }
-    
+
 }

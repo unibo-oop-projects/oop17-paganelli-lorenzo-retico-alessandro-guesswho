@@ -1,4 +1,4 @@
-package controller;
+package utilities;
 
 import java.awt.Image;
 import java.util.Set;

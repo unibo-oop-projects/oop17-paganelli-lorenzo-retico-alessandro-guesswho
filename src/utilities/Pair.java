@@ -1,4 +1,4 @@
-package controller;
+package utilities;
 
 /**
  * An unmodifiable, generic Pair<X,Y>, with getters, hashCode, equals, and

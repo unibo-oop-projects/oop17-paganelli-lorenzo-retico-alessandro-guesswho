@@ -2,13 +2,9 @@ package Model;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.Set;
+import Utilities.*;
 
 public class AttributeImpl implements Attribute {
-    
-    public static final String QUESTION_PREFIX = "Does he/she have";
-    public static final String QUESTION_SUFFIX = "?";
-    public static final String GENDER_QUESTION_PREFIX = "Is it a";
     
     private final Trait trait;
     private final Set<Enum<?>> features;
@@ -36,9 +32,9 @@ public class AttributeImpl implements Attribute {
     @Override
     public Set<String> toQuestions() {
         return features.stream()
-                .map(feature -> trait.equals(Trait.GENDER) ? GENDER_QUESTION_PREFIX : QUESTION_PREFIX + 
-                        " " + feature.toString().toLowerCase() + 
-                        (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + QUESTION_SUFFIX)
+                .map(feature -> (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
+                        + feature.toString().toLowerCase() + 
+                        (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
                 .collect(Collectors.toSet());
     }
     

@@ -8,14 +8,14 @@ import Controller.*;
 public class Ai {
 
     public enum Difficulty {
-        EASY(p -> p.getAvailables().size() > 3, p -> p.getAvailables().iterator().next().getName(),
+        EASY (p -> p.getAvailables().size() > 3, p -> p.getAvailables().iterator().next().getName(),
                 p -> p.availableQuestions().iterator().next()),
-        HARD(p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p),
+        HARD (p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p),
                 p -> p.availableQuestions().iterator().next());
 
     		private Predicate<Player> condition;
-    		private Function<Player,String> guess;
-    		private Function<Player,String> ask;
+    		private Function<Player, String> guess;
+    		private Function<Player, String> ask;
 
     		Difficulty(Predicate<Player> condition, Function<Player,String> guess, Function<Player,String> ask){
     			this.condition = condition;
@@ -27,11 +27,11 @@ public class Ai {
     			return guess;
     		}
     		
-    		public Function<Player,String> ask(){
+    		public Function<Player,String> ask() {
     			return ask;
     		}
     		
-    		public Predicate<Player> condition(){
+    		public Predicate<Player> condition() {
     			return condition;
     		}
     }

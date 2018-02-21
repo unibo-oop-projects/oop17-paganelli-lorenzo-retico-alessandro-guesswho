@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import Model.Trait.Feature;
-import Model.Trait.Feature.Gender;
 import Utilities.Attributes;
 
 class TestModel {
@@ -63,9 +62,9 @@ class TestModel {
         assertTrue(rufy.getName().equals("rufy"));
         assertTrue(rufy.has(rufyHairs));
         assertTrue(rufy.has(Attributes.valueOf("black hairs")));
-        assertTrue(rufy.has(Trait.HAT));
-        assertTrue(rufy.is(Gender.MALE));
-        assertFalse(rufy.has(Trait.GLASSES));
+        assertTrue(rufy.has(Attributes.build(Trait.HAT)));
+        assertTrue(rufy.has(Attributes.valueOf("male")));
+        assertFalse(rufy.has(Attributes.build(Trait.GLASSES)));
         System.out.println("Test Character" + System.lineSeparator() + rufy + System.lineSeparator());
     }
     
@@ -103,11 +102,11 @@ class TestModel {
         try {
             p.select(null);
             fail();
-        } catch (NullPointerException e) { 
+        } catch (IllegalArgumentException e) { 
         }
-        p.select(rufy);
+        p.select("rufy");
         try {
-            p.select(robin);
+            p.select("robin");
             fail();
         } catch (IllegalStateException e) {
         }
@@ -118,12 +117,12 @@ class TestModel {
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         assertTrue(p.getSelected().equals(rufy));
         assertTrue(p.getAvailables().equals(new HashSet<>(Arrays.asList(rufy, zoro, robin))));
-        p.filter(Attributes.build(Trait.HAIRS, Feature.Color.BLACK), true);
-        System.out.println("Filter from black hairs: ");
+        p.filter(Attributes.build(Trait.HAIRS, Feature.Length.SHORT), true);
+        System.out.println("Filter from short hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
-        assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(robin));
-        p.remove("robin");
-        System.out.println("Remove robin: ");
+        assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(zoro));
+        p.remove("zoro");
+        System.out.println("Remove zoro: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables() + System.lineSeparator());
     }
 

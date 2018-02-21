@@ -3,6 +3,8 @@ package Model;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import Utilities.Attributes;
+
 public class PlayerImpl implements Player {
 
     private Character selected;
@@ -14,7 +16,7 @@ public class PlayerImpl implements Player {
         if(characters.size() < 2 || attempts < 1) {
             throw new IllegalArgumentException();
         }
-        this.characters = characters;
+        this.characters = new HashSet<>(characters);
         this.remainingAttempts = attempts;
     }
     
@@ -37,11 +39,13 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void select(Character character) {
+    public void select(String name) {
         if(hasSelected) {
             throw new IllegalStateException();
+        } else if(name == null || !characters.stream().anyMatch(c -> c.getName().equals(name))) {
+            throw new IllegalArgumentException();
         }
-        this.selected = Objects.requireNonNull(character);
+        this.selected = characters.stream().filter(c -> c.getName().equals(name)).findFirst().get();
         hasSelected = true;
     }
 
@@ -50,6 +54,7 @@ public class PlayerImpl implements Player {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.toQuestions().stream())
                 .distinct()
+                .filter(question -> characters.stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
                 .collect(Collectors.toSet());
     }
     

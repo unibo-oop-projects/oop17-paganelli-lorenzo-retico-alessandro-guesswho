@@ -59,7 +59,6 @@ public final class Messages {
     public static final String NO = "No";
 
     private Messages() {
-
     }
 
 }

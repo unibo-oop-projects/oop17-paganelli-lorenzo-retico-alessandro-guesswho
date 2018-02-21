@@ -16,7 +16,7 @@ public class PlayerImpl implements Player {
         if(characters.size() < 2 || attempts < 1) {
             throw new IllegalArgumentException();
         }
-        this.characters = characters;
+        this.characters = new HashSet<>(characters);
         this.remainingAttempts = attempts;
     }
     

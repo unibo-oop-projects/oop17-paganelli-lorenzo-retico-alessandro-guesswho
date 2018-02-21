@@ -2,8 +2,6 @@ package Model;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import Model.Trait.Feature.Gender;
-import Utilities.Attributes;
 
 public class CharacterImpl implements Character {
     
@@ -35,16 +33,6 @@ public class CharacterImpl implements Character {
         return attributes.stream().anyMatch(attr -> attr.isSubAttributeOf(attribute));
     }
     
-    @Override
-    public boolean has(Trait trait, Enum<?>... features) {
-        return this.has(Attributes.build(trait, features));
-    }
-    
-    @Override
-    public boolean is(Gender gender) {
-        return this.has(Trait.GENDER, gender);
-    }
-
     @Override
     public int hashCode() {
         final int prime = 31;

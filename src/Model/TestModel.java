@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import Model.Trait.Feature;
-import Model.Trait.Feature.Gender;
 import Utilities.Attributes;
 
 class TestModel {
@@ -63,9 +62,9 @@ class TestModel {
         assertTrue(rufy.getName().equals("rufy"));
         assertTrue(rufy.has(rufyHairs));
         assertTrue(rufy.has(Attributes.valueOf("black hairs")));
-        assertTrue(rufy.has(Trait.HAT));
-        assertTrue(rufy.is(Gender.MALE));
-        assertFalse(rufy.has(Trait.GLASSES));
+        assertTrue(rufy.has(Attributes.build(Trait.HAT)));
+        assertTrue(rufy.has(Attributes.valueOf("male")));
+        assertFalse(rufy.has(Attributes.build(Trait.GLASSES)));
         System.out.println("Test Character" + System.lineSeparator() + rufy + System.lineSeparator());
     }
     

@@ -1,55 +1,93 @@
-package Model;
+package model;
 
-import java.util.*;
-import java.util.function.*;
+import java.util.Collections;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import Controller.*;
+import controller.Action;
+import controller.Pair;
 
-public class Ai {
+/**
+ */
+public final class Ai {
 
+    /**
+     * 
+     */
     public enum Difficulty {
-        EASY (p -> p.getAvailables().size() > 3, p -> p.getAvailables().iterator().next().getName(),
+        /**
+         * 
+         */
+        EASY(p -> p.getAvailables().size() > 3, p -> p.getAvailables().iterator().next().getName(),
                 p -> p.availableQuestions().iterator().next()),
-        HARD (p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p),
+        /**
+         * 
+         */
+        HARD(p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p),
                 p -> p.availableQuestions().iterator().next());
 
-    		private Predicate<Player> condition;
-    		private Function<Player, String> guess;
-    		private Function<Player, String> ask;
+        private final Predicate<Player> condition;
+        private final Function<Player, String> guess;
+        private final Function<Player, String> ask;
 
-    		Difficulty(Predicate<Player> condition, Function<Player,String> guess, Function<Player,String> ask){
-    			this.condition = condition;
-    			this.guess = guess;
-    			this.ask = ask;
-    		}
+        Difficulty(final Predicate<Player> condition, final Function<Player, String> guess, 
+                final Function<Player, String> ask) {
+            this.condition = condition;
+            this.guess = guess;
+            this.ask = ask;
+        }
 
-    		public Function<Player,String> guess() {
-    			return guess;
-    		}
-    		
-    		public Function<Player,String> ask() {
-    			return ask;
-    		}
-    		
-    		public Predicate<Player> condition() {
-    			return condition;
-    		}
+        /**
+         * @return .
+         */
+        public Function<Player, String> guess() {
+            return guess;
+        }
+        /**
+         * @return .
+         */
+        public Function<Player, String> ask() {
+            return ask;
+        }
+        /**
+         * @return .
+         */
+        public Predicate<Player> condition() {
+            return condition;
+        }
     }
 
     private static Difficulty difficulty = Difficulty.EASY;
 
-    public static void setDifficulty(Difficulty difficulty) {
-        Ai.difficulty = Objects.requireNonNull(difficulty);
+    private Ai() {
     }
 
-    public static Pair<Action, String> play(Player player) {
-        return difficulty.condition().test(player) ? 
-                new Pair<>(Action.ASK, difficulty.ask().apply(player))
+    /**
+     * @param difficulty .
+     */
+    public static void setDifficulty(final Difficulty difficulty) {
+        if (difficulty == null) {
+            throw new IllegalArgumentException();
+        }
+        Ai.difficulty = difficulty;
+    }
+
+    /**
+     * @param player .
+     * @return .
+     */
+    public static Pair<Action, String> play(final Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException();
+        }
+        return difficulty.condition().test(player) 
+                ? new Pair<>(Action.ASK, difficulty.ask().apply(player))
                 : new Pair<>(Action.GUESS, difficulty.guess().apply(player));
     }
 
-    private static String findBestQuestion(Player player) {
-        Set<String> questions = player.getAvailables().stream()
+    private static String findBestQuestion(final Player player) {
+        final Set<String> questions = player.getAvailables().stream()
                 .flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.toQuestions().stream())
                 .collect(Collectors.toSet());

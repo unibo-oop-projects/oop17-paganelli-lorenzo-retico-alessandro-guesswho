@@ -9,7 +9,7 @@ import utilities.Messages;
 import view.GuessWhoView;
 import model.Player;
 import model.Ai;
-import utilities.Attributes;
+import model.Attributes;
 
 /**
  * GuessWhoViewObserv implementation.

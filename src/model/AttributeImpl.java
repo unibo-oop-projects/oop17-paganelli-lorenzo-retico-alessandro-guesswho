@@ -1,24 +1,27 @@
-package Model;
+package model;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.Set;
 import java.util.stream.Collectors;
-import Utilities.*;
 
-public class AttributeImpl implements Attribute {
-    
+import utilities.Messages;
+
+import java.util.Locale;
+
+class AttributeImpl implements Attribute {
+
     private final Trait trait;
     private final Set<Enum<?>> features;
-    
-    public AttributeImpl(Trait trait, Set<Enum<?>> features) {
-        this.trait = Objects.requireNonNull(trait);
-        for(Enum<?> feature : features) {
-            if(!trait.getPossibleFeatures().contains(feature.getClass())) {
-                throw new IllegalArgumentException();
-            }
+
+    AttributeImpl(final Trait trait, final Set<Enum<?>> features) {
+        if (trait == null || features == null 
+                || features.stream().anyMatch(feature -> !trait.getPossibleFeatures().contains(feature.getClass()))) {
+            throw new IllegalArgumentException();
         }
+        this.trait = trait;
         this.features = features;
     }
-    
+
     @Override
     public Trait getTrait() {
         return this.trait;
@@ -33,15 +36,14 @@ public class AttributeImpl implements Attribute {
     public Set<String> toQuestions() {
         return features.stream()
                 .map(feature -> (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
-                        + feature.toString().toLowerCase() + 
-                        (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
+                        + feature.toString().toLowerCase(Locale.ITALIAN) 
+                        + (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
                 .collect(Collectors.toSet());
     }
-    
+
     @Override
-    public boolean isSubAttributeOf(Attribute other) {
-        return trait.equals(other.getTrait()) && features.containsAll(other.getFeatures()) ?
-                true : false;
+    public boolean isSubAttributeOf(final Attribute other) {
+        return trait.equals(other.getTrait()) && features.containsAll(other.getFeatures()) ? true : false;
     }
 
     @Override
@@ -52,32 +54,33 @@ public class AttributeImpl implements Attribute {
         result = prime * result + ((trait == null) ? 0 : trait.hashCode());
         return result;
     }
-    
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
+    public boolean equals(final Object obj) {
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
-        AttributeImpl other = (AttributeImpl) obj;
+        }
+        final AttributeImpl other = (AttributeImpl) obj;
         if (features == null) {
-            if (other.features != null)
+            if (other.features != null) {
                 return false;
-        } else if (!features.equals(other.features))
+            }
+        } else if (!features.equals(other.features)) {
             return false;
-        if (trait != other.trait)
-            return false;
-        return true;
+        }
+        return trait != other.trait ? false : true;
     }
-    
 
     @Override
     public String toString() {
-        return features.stream().map(feature -> feature.toString().toLowerCase())
+        return features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
                 .collect(Collectors.joining(", ")) + " " + trait.toString();
     }
-    
+
 }

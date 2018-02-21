@@ -46,7 +46,7 @@ public enum Mode {
 				boolean isHuman = (playerType == PlayerType.HUMAN);
 				final Player player = new PlayerImpl(characters,stage.getAttempts());
 				if(!isHuman) {
-					player.select(random(characters));
+					player.select(random(characters).getName());
 				}
 				return new Pair<>(player, isHuman ? Optional.of(new GuessWhoViewImpl(mode,observer)) : Optional.empty());
 			}

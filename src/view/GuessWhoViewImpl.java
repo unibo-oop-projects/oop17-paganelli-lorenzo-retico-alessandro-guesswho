@@ -1,7 +1,7 @@
 package view;
 
 import controller.GuessWhoViewObserver;
-import controller.Mode;
+import controller.Stage;
 
 /**
  * 
@@ -10,16 +10,16 @@ import controller.Mode;
  */
 public class GuessWhoViewImpl implements GuessWhoView {
 
-    private final Mode mode;
+    private final Stage stage;
     private final GuessWhoViewObserver observer;
 
     /**
      * GuessWhoViewImpl's constructor.
-     * @param mode the game's mode
+     * @param stage the game's stage
      * @param observer the game's controller
      */
-    public GuessWhoViewImpl(final Mode mode, final GuessWhoViewObserver observer) {
-        this.mode = mode;
+    public GuessWhoViewImpl(final Stage stage, final GuessWhoViewObserver observer) {
+        this.stage = stage;
         this.observer = observer;
     }
     /**

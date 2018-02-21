@@ -12,6 +12,8 @@ import java.util.stream.Stream;
 import model.Character;
 import model.Player;
 import model.PlayerImpl;
+import utilities.Pair;
+import utilities.Resources;
 import view.GuessWhoView;
 import view.GuessWhoViewImpl;
 /**
@@ -19,7 +21,7 @@ import view.GuessWhoViewImpl;
  * An enumeration representing possible game's mode.
  *
  */
-public enum Mode {
+enum Mode {
     /**
      * Player versus computer mode.
      */
@@ -48,8 +50,8 @@ public enum Mode {
      */
     public Iterator<Pair<Player, Optional<GuessWhoView>>> getIterator(final GuessWhoViewObserver observer, final Stage stage) {
         final Set<Character> characters = Resources.loadCharacters();
-        final Pair<Player, Optional<GuessWhoView>> p1 = createPlayer(player1, stage, observer, this, characters);
-        final Pair<Player, Optional<GuessWhoView>> p2 = createPlayer(player2, stage, observer, this, characters);
+        final Pair<Player, Optional<GuessWhoView>> p1 = createPlayer(player1, stage, observer, characters);
+        final Pair<Player, Optional<GuessWhoView>> p2 = createPlayer(player2, stage, observer, characters);
         return Stream.iterate(p1, p -> p.equals(p1) ? p2 : p1).iterator();
     }
     /**
@@ -61,13 +63,13 @@ public enum Mode {
             player2.getConsumer().ifPresent(consumer -> consumer.accept(observer));
     }
 
-    private static Pair<Player, Optional<GuessWhoView>> createPlayer(final PlayerType playerType, final Stage stage, final GuessWhoViewObserver observer, final Mode mode, final Set<Character> characters) {
+    private static Pair<Player, Optional<GuessWhoView>> createPlayer(final PlayerType playerType, final Stage stage, final GuessWhoViewObserver observer, final Set<Character> characters) {
         final boolean isHuman = (playerType == PlayerType.HUMAN);
         final Player player = new PlayerImpl(characters, stage.getAttempts());
         if (!isHuman) {
             player.select(random(characters).getName());
         }
-        return new Pair<>(player, isHuman ? Optional.of(new GuessWhoViewImpl(mode, observer)) : Optional.empty());
+        return new Pair<>(player, isHuman ? Optional.of(new GuessWhoViewImpl(stage, observer)) : Optional.empty());
     }
 
     private static Character random(final Set<Character> characters) {

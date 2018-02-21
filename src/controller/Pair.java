@@ -1,13 +1,12 @@
-package Controller;
+package controller;
 
 /**
- * An umodifiable, generic Pair<X,Y>, with getters, hashCode, equals, and
+ * An unmodifiable, generic Pair<X,Y>, with getters, hashCode, equals, and
  * toString well implemented.
  *
- * @param <X>
- *            the type of the first element
- * @param <Y>
- *            the type of the second element
+ * @param <X>  the type of the first element
+ * @param <Y> the type of the second element
+ * 
  */
 public final class Pair<X, Y> {
 
@@ -15,10 +14,11 @@ public final class Pair<X, Y> {
     private Y y;
 
     /**
-     * @param x
-     *            the first value
-     * @param y
-     *            the second value
+     * 
+     * Pair's constructor.
+     * @param x the first value
+     * @param y the second value
+     * 
      */
     public Pair(final X x, final Y y) {
         super();
@@ -27,6 +27,7 @@ public final class Pair<X, Y> {
     }
 
     /**
+     * Gets first value.
      * @return first value
      */
     public X getX() {
@@ -34,26 +35,29 @@ public final class Pair<X, Y> {
     }
 
     /**
+     * Gets second value.
      * @return second value
      */
     public Y getY() {
         return y;
     }
-    
+
     /**
-     * changes first value
+     * Changes first value.
+     * @param x the new value
      */
-    public void setX(X x) {
+    public void setX(final X x) {
         this.x = x;
     }
 
     /**
-     * changes second value
+     * Changes second value.
+     * @param y the new value
      */
-    public void setY(Y y) {
+    public void setY(final Y y) {
         this.y = y;
     }
-    
+
 
     @Override
     public int hashCode() {

@@ -32,8 +32,8 @@ public class AttributeImpl implements Attribute {
     @Override
     public Set<String> toQuestions() {
         return features.stream()
-                .map(feature -> trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX + 
-                        " " + feature.toString().toLowerCase() + 
+                .map(feature -> (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
+                        + feature.toString().toLowerCase() + 
                         (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
                 .collect(Collectors.toSet());
     }

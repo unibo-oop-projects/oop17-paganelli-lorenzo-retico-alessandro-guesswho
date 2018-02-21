@@ -23,6 +23,7 @@ public class Attributes {
     }
     
     public static Attribute valueOf(final String attribute) {
+        System.out.println(attribute);
         switch(attribute) {
             case "male" : return Attributes.build(Trait.GENDER, Feature.Gender.MALE);
             case "female" : return Attributes.build(Trait.GENDER, Feature.Gender.FEMALE);

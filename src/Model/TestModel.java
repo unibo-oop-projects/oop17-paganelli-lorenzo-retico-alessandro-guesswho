@@ -118,12 +118,12 @@ class TestModel {
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         assertTrue(p.getSelected().equals(rufy));
         assertTrue(p.getAvailables().equals(new HashSet<>(Arrays.asList(rufy, zoro, robin))));
-        p.filter(Attributes.build(Trait.HAIRS, Feature.Color.BLACK), true);
-        System.out.println("Filter from black hairs: ");
+        p.filter(Attributes.build(Trait.HAIRS, Feature.Length.SHORT), true);
+        System.out.println("Filter from short hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
-        assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(robin));
-        p.remove("robin");
-        System.out.println("Remove robin: ");
+        assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(zoro));
+        p.remove("zoro");
+        System.out.println("Remove zoro: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables() + System.lineSeparator());
     }
 

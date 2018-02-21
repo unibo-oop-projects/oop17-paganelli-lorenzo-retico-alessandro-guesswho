@@ -3,6 +3,8 @@ package Model;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import Utilities.Attributes;
+
 public class PlayerImpl implements Player {
 
     private Character selected;
@@ -52,6 +54,7 @@ public class PlayerImpl implements Player {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.toQuestions().stream())
                 .distinct()
+                .filter(question -> characters.stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
                 .collect(Collectors.toSet());
     }
     

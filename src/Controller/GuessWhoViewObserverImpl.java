@@ -9,13 +9,21 @@ import Utilities.Attributes;
 import View.GuessWhoView;
 import static Utilities.Messages.*;
 
+
 public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
 
-	private Iterator<Pair<Player, Optional<GuessWhoView>>> turn;
+	final private Iterator<Pair<Player, Optional<GuessWhoView>>> turn;
     private Pair<Player, Optional<GuessWhoView>> currentPlayer;
     volatile private boolean ready = false;
     
 
+    public GuessWhoViewObserverImpl(Mode mode, Stage stage) {
+    		Ai.setDifficulty(stage.getDifficulty());
+    		this.turn = mode.getIterator(this, stage);
+    		currentPlayer = turn.next();
+    		mode.execute(this);
+    }
+    
 	@Override
 	public void playerSelected() {
 		if(ready) {
@@ -50,6 +58,7 @@ public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
 			currentPlayer.getX().remove(character);
 			actionGUI(currentPlayer,view -> view.update());
 			changeTurn(opponent);
+			startTurn();
 		}
 	}
 
@@ -71,6 +80,7 @@ public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
 	}
 
 	private void gameFinished(Pair<Player, Optional<GuessWhoView>> opponent, boolean answer) {
+		System.out.println("finished");
 		actionGUI(currentPlayer,view -> view.showMessage(answer ? WIN : LOSE + playerCharacter(opponent)));
 		actionGUI(opponent,view -> view.showMessage((answer ? LOSE : OPPONENT_WRONG).concat(playerCharacter(currentPlayer))));
 		System.exit(0);

@@ -6,33 +6,26 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 import utilities.Messages;
+import utilities.Pair;
 import view.GuessWhoView;
 import model.Player;
 import model.Ai;
 import model.Attributes;
 
-/**
- * GuessWhoViewObserv implementation.
- */
-public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
+
+class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
 
     private final Iterator<Pair<Player, Optional<GuessWhoView>>> turn;
     private Pair<Player, Optional<GuessWhoView>> currentPlayer;
     private boolean ready;
-    /**
-     * GuessWhoViewObserverImpl's constructor.
-     * @param mode the game's mode
-     * @param stage the game's stage
-     */
-    public GuessWhoViewObserverImpl(final Mode mode, final Stage stage) {
+
+    GuessWhoViewObserverImpl(final Mode mode, final Stage stage) {
         Ai.setDifficulty(stage.getDifficulty());
         this.turn = mode.getIterator(this, stage);
         currentPlayer = turn.next();
         mode.execute(this);
     }
-    /**
-     * {@inheritDoc}
-     */
+
     @Override
     public void playerSelected() {
         if (ready) {
@@ -41,9 +34,7 @@ public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
             ready = true;
         }
      }
-    /**
-     * {@inheritDoc}
-     */
+
     @Override
     public void askOpponent(final String question) {
         actionGUI(currentPlayer, view -> view.setEnabled(false));
@@ -55,9 +46,7 @@ public class GuessWhoViewObserverImpl implements GuessWhoViewObserver {
         changeTurn(opponent);
         startTurn();
     }
-    /**
-     * @{inheritDocs}
-     */
+
     @Override
     public void tryGuess(final String character) {
         final Pair<Player, Optional<GuessWhoView>> opponent = turn.next();

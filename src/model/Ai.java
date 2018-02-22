@@ -28,14 +28,14 @@ public final class Ai {
                 p -> p.availableQuestions().iterator().next());
 
         private final Predicate<Player> condition;
-        private final Function<Player, String> guess;
         private final Function<Player, String> ask;
+        private final Function<Player, String> guess;
 
-        Difficulty(final Predicate<Player> condition, final Function<Player, String> guess, 
-                final Function<Player, String> ask) {
+        Difficulty(final Predicate<Player> condition, final Function<Player, String> ask, 
+                final Function<Player, String> guess) {
             this.condition = condition;
-            this.guess = guess;
             this.ask = ask;
+            this.guess = guess;
         }
 
         /**

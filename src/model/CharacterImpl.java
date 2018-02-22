@@ -31,7 +31,8 @@ class CharacterImpl implements Character {
 
     @Override
     public boolean has(final Attribute attribute) {
-        return attributes.stream().anyMatch(attr -> attr.isSubAttributeOf(attribute));
+        return attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()) 
+                && attr.getFeatures().containsAll(attribute.getFeatures()));
     }
 
     @Override

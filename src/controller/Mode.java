@@ -42,12 +42,12 @@ enum Mode {
         this.player2 = player2;
     }
     /**
-     * Gets the infinite iterator of pairs of Player and Optional<GuessWhoView>.
+     * Gets the infinite iterator of pairs of Player and Optional<PlayerView>.
      * @param observer the observer that require the iterator
      * @param difficulty the game's stage
-     * @return an infinite iterator of pairs of Player and Optional<GuessWhoView>
+     * @return an infinite iterator of pairs of Player and Optional<PlayerView>
      */
-    public Iterator<Pair<Player, Optional<PlayerView>>> getIterator(final PayerViewObserver observer, final Difficulty difficulty) {
+    public Iterator<Pair<Player, Optional<PlayerView>>> getIterator(final PlayerViewObserver observer, final Difficulty difficulty) {
         final Set<Character> characters = TestModel.demoPack(); //Resources.loadCharacters();
         final Pair<Player, Optional<PlayerView>> p1 = createPlayer(player1, difficulty, observer, characters);
         final Pair<Player, Optional<PlayerView>> p2 = createPlayer(player2, difficulty, observer, characters);
@@ -57,12 +57,12 @@ enum Mode {
      * Performs an action for each observer's player.
      * @param observer the observer on which perform the relative action
      */
-    public void execute(final PayerViewObserver observer) {
+    public void execute(final PlayerViewObserver observer) {
             player1.getConsumer().ifPresent(consumer -> consumer.accept(observer));
             player2.getConsumer().ifPresent(consumer -> consumer.accept(observer));
     }
 
-    private static Pair<Player, Optional<PlayerView>> createPlayer(final PlayerType playerType, final Difficulty difficulty, final PayerViewObserver observer, final Set<Character> characters) {
+    private static Pair<Player, Optional<PlayerView>> createPlayer(final PlayerType playerType, final Difficulty difficulty, final PlayerViewObserver observer, final Set<Character> characters) {
         final boolean isHuman = (playerType == PlayerType.HUMAN);
         final Player player = new PlayerImpl(characters, difficulty.getAttempts());
         if (!isHuman) {
@@ -81,12 +81,12 @@ enum Mode {
         HUMAN(Optional.empty()),
         CPU(Optional.of(observer -> observer.playerSelected()));
 
-        private final Optional<Consumer<PayerViewObserver>> consumer;
-        PlayerType(final Optional<Consumer<PayerViewObserver>> consumer) {
+        private final Optional<Consumer<PlayerViewObserver>> consumer;
+        PlayerType(final Optional<Consumer<PlayerViewObserver>> consumer) {
             this.consumer = consumer;
         }
 
-        private Optional<Consumer<PayerViewObserver>> getConsumer() {
+        private Optional<Consumer<PlayerViewObserver>> getConsumer() {
             return this.consumer;
         }
     }

@@ -27,13 +27,4 @@ public interface Attribute {
      */
     Set<String> toQuestions();
 
-    /**
-     * Checks if the attribute is a sub-attribute of another one, i.e. it is more specific.
-     *          for instance: black, curly hairs is a sub-attribute of black hairs.
-     * @param other 
-     *              the other Attribute
-     * @return a boolean, true if it is more specific, false otherwise
-     */
-    boolean isSubAttributeOf(Attribute other);
-
 }

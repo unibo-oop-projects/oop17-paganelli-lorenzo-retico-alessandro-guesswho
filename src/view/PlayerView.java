@@ -4,7 +4,7 @@ package view;
  * Modeling interface for game's view.
  *
  */
-public interface GuessWhoView {
+public interface PlayerView {
     /**
      * Update the GUI.
      */

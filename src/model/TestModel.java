@@ -10,11 +10,17 @@ import java.util.HashSet;
 import java.util.Set;
 import model.Trait.Feature;
 
-class TestModel {
+/**
+ * 
+ */
+public class TestModel {
 
     private static final String RUFY = "rufy";
 
-    public Set<Character> demoPack() {
+    /**
+     * @return .
+     */
+    public static Set<Character> demoPack() {
         final Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
         final Character rufy = new CharacterImpl(RUFY, 
                 new HashSet<>(Arrays.asList(rufyHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE), 
@@ -30,6 +36,7 @@ class TestModel {
         return new HashSet<>(Arrays.asList(rufy, zoro, robin));
     }
 
+    /***/
     @Test
     public void testAttribute() {
         assertThrows(IllegalArgumentException.class, () -> new AttributeImpl(null, null));
@@ -40,10 +47,9 @@ class TestModel {
         assertFalse(rufyHairs.getFeatures().contains(Feature.HairStyle.CURLY));
         final Attribute rufyHairs2 = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
         assertTrue(rufyHairs.equals(rufyHairs2));
-        assertTrue(rufyHairs.isSubAttributeOf(Attributes.build(Trait.HAIRS, Feature.Color.BLACK)));
-        assertFalse(Attributes.build(Trait.HAIRS, Feature.Color.BLACK).isSubAttributeOf(rufyHairs));
     }
 
+    /***/
     @Test
     public void testCharacter() {
         final Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
@@ -62,6 +68,7 @@ class TestModel {
         System.out.println("Test Character" + System.lineSeparator() + rufy + System.lineSeparator());
     }
 
+    /***/
     @Test
     public void testPlayer() {
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(this.demoPack(), null));
@@ -95,14 +102,15 @@ class TestModel {
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables() + System.lineSeparator());
     }
 
+    /***/
     @Test
     public void testAi() {
-        assertThrows(IllegalArgumentException.class, () -> Ai.setDifficulty(null));
+        assertThrows(IllegalArgumentException.class, () -> Ai.setAbility(null));
         assertThrows(IllegalArgumentException.class, () -> Ai.play(null));
         final Player p = new PlayerImpl(this.demoPack(), 1);
-        System.out.println("Test Ai" + System.lineSeparator() + "Normal mode: " + Ai.play(p));
-        Ai.setDifficulty(Ai.Difficulty.HARD);
-        System.out.println("Master mode: " + Ai.play(p) + System.lineSeparator());
+        System.out.println("Test Ai" + System.lineSeparator() + "Beginner: " + Ai.play(p));
+        Ai.setAbility(Ai.CpuAbility.ADVANCED);
+        System.out.println("Advanced: " + Ai.play(p) + System.lineSeparator());
     }
  
 }

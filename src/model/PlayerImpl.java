@@ -105,4 +105,10 @@ public class PlayerImpl implements Player {
         characters.removeIf(character -> character.getName().equals(name));
     }
 
+    /***/
+    @Override
+    public String toString() {
+        return "player";
+    }
+
 }

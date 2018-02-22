@@ -15,62 +15,63 @@ public final class Ai {
     /**
      * 
      */
-    public enum Difficulty {
+    public enum CpuAbility {
         /**
          * 
          */
-        EASY(p -> p.getAvailables().size() > 3, p -> p.getAvailables().iterator().next().getName(),
-                p -> p.availableQuestions().iterator().next()),
+        BEGINNER(p -> p.getAvailables().size() > 3, p -> p.availableQuestions().iterator().next(), 
+                p -> p.getAvailables().iterator().next().getName()),
         /**
          * 
          */
-        HARD(p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p),
-                p -> p.availableQuestions().iterator().next());
+        ADVANCED(p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p), 
+                BEGINNER.guessFunction());
 
         private final Predicate<Player> condition;
-        private final Function<Player, String> ask;
-        private final Function<Player, String> guess;
+        private final Function<Player, String> askFunction;
+        private final Function<Player, String> guessFunction;
 
-        Difficulty(final Predicate<Player> condition, final Function<Player, String> ask, 
-                final Function<Player, String> guess) {
+        CpuAbility(final Predicate<Player> condition, final Function<Player, String> askFunction, 
+                final Function<Player, String> guessFunction) {
             this.condition = condition;
-            this.ask = ask;
-            this.guess = guess;
+            this.askFunction = askFunction;
+            this.guessFunction = guessFunction;
         }
 
-        /**
-         * @return .
-         */
-        public Function<Player, String> guess() {
-            return guess;
-        }
-        /**
-         * @return .
-         */
-        public Function<Player, String> ask() {
-            return ask;
-        }
         /**
          * @return .
          */
         public Predicate<Player> condition() {
             return condition;
         }
+        /**
+         * @return .
+         */
+        public Function<Player, String> askFunction() {
+            return askFunction;
+        }
+        /**
+         * @return .
+         */
+        public Function<Player, String> guessFunction() {
+            return guessFunction;
+        }
+
     }
 
-    private static Difficulty difficulty = Difficulty.EASY;
+    private static CpuAbility ability = CpuAbility.BEGINNER;
 
     private Ai() {
     }
 
     /**
-     * @param difficulty .
+     * @param newAbility .
      */
-    public static void setDifficulty(final Difficulty difficulty) {
-        if (difficulty == null) {
+    public static void setAbility(final CpuAbility newAbility) {
+        if (newAbility == null) {
             throw new IllegalArgumentException();
         }
-        Ai.difficulty = difficulty;
+        ability = newAbility;
     }
 
     /**
@@ -81,15 +82,16 @@ public final class Ai {
         if (player == null) {
             throw new IllegalArgumentException();
         }
-        return difficulty.condition().test(player) 
-                ? new Pair<>(Action.ASK, difficulty.ask().apply(player))
-                : new Pair<>(Action.GUESS, difficulty.guess().apply(player));
+        return ability.condition().test(player) 
+                ? new Pair<>(Action.ASK, ability.askFunction().apply(player))
+                : new Pair<>(Action.GUESS, ability.guessFunction().apply(player));
     }
 
     private static String findBestQuestion(final Player player) {
         final Set<String> questions = player.getAvailables().stream()
                 .flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.toQuestions().stream())
+                .filter(question -> player.getAvailables().stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
                 .collect(Collectors.toSet());
         return questions.stream().max((s1, s2) -> Integer.compare(Collections.frequency(questions, s1),
                 Collections.frequency(questions, s2))).get();

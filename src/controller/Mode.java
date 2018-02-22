@@ -12,10 +12,9 @@ import java.util.stream.Stream;
 import model.Character;
 import model.Player;
 import model.PlayerImpl;
+import model.TestModel;
 import utilities.Pair;
-import utilities.Resources;
-import view.GuessWhoView;
-import view.GuessWhoViewImpl;
+import view.PlayerView;
 /**
  * 
  * An enumeration representing possible game's mode.
@@ -25,15 +24,15 @@ enum Mode {
     /**
      * Player versus computer mode.
      */
-    PVSCOM(PlayerType.HUMAN, PlayerType.CPU),
+    SINGLE_PLAYER(PlayerType.HUMAN, PlayerType.CPU),
     /**
      * Player versus player mode.
      */
-    PVSP(PlayerType.HUMAN, PlayerType.HUMAN),
+    MULTIPLAYER(PlayerType.HUMAN, PlayerType.HUMAN),
     /**
      * Computer versus computer mode.
      */
-    COMVSCOM(PlayerType.CPU, PlayerType.CPU);
+    SIMULATION(PlayerType.CPU, PlayerType.CPU);
 
     private final PlayerType player1;
     private final PlayerType player2;
@@ -45,31 +44,31 @@ enum Mode {
     /**
      * Gets the infinite iterator of pairs of Player and Optional<GuessWhoView>.
      * @param observer the observer that require the iterator
-     * @param stage the game's stage
+     * @param difficulty the game's stage
      * @return an infinite iterator of pairs of Player and Optional<GuessWhoView>
      */
-    public Iterator<Pair<Player, Optional<GuessWhoView>>> getIterator(final GuessWhoViewObserver observer, final Stage stage) {
-        final Set<Character> characters = Resources.loadCharacters();
-        final Pair<Player, Optional<GuessWhoView>> p1 = createPlayer(player1, stage, observer, characters);
-        final Pair<Player, Optional<GuessWhoView>> p2 = createPlayer(player2, stage, observer, characters);
+    public Iterator<Pair<Player, Optional<PlayerView>>> getIterator(final PayerViewObserver observer, final Difficulty difficulty) {
+        final Set<Character> characters = TestModel.demoPack(); //Resources.loadCharacters();
+        final Pair<Player, Optional<PlayerView>> p1 = createPlayer(player1, difficulty, observer, characters);
+        final Pair<Player, Optional<PlayerView>> p2 = createPlayer(player2, difficulty, observer, characters);
         return Stream.iterate(p1, p -> p.equals(p1) ? p2 : p1).iterator();
     }
     /**
      * Performs an action for each observer's player.
      * @param observer the observer on which perform the relative action
      */
-    public void execute(final GuessWhoViewObserver observer) {
+    public void execute(final PayerViewObserver observer) {
             player1.getConsumer().ifPresent(consumer -> consumer.accept(observer));
             player2.getConsumer().ifPresent(consumer -> consumer.accept(observer));
     }
 
-    private static Pair<Player, Optional<GuessWhoView>> createPlayer(final PlayerType playerType, final Stage stage, final GuessWhoViewObserver observer, final Set<Character> characters) {
+    private static Pair<Player, Optional<PlayerView>> createPlayer(final PlayerType playerType, final Difficulty difficulty, final PayerViewObserver observer, final Set<Character> characters) {
         final boolean isHuman = (playerType == PlayerType.HUMAN);
-        final Player player = new PlayerImpl(characters, stage.getAttempts());
+        final Player player = new PlayerImpl(characters, difficulty.getAttempts());
         if (!isHuman) {
             player.select(random(characters).getName());
         }
-        return new Pair<>(player, isHuman ? Optional.of(new GuessWhoViewImpl(stage, observer)) : Optional.empty());
+        return new Pair<>(player, isHuman ? null : Optional.empty()); //Optional.of(new PlayerViewImpl())
     }
 
     private static Character random(final Set<Character> characters) {
@@ -82,12 +81,12 @@ enum Mode {
         HUMAN(Optional.empty()),
         CPU(Optional.of(observer -> observer.playerSelected()));
 
-        private final Optional<Consumer<GuessWhoViewObserver>> consumer;
-        PlayerType(final Optional<Consumer<GuessWhoViewObserver>> consumer) {
+        private final Optional<Consumer<PayerViewObserver>> consumer;
+        PlayerType(final Optional<Consumer<PayerViewObserver>> consumer) {
             this.consumer = consumer;
         }
 
-        private Optional<Consumer<GuessWhoViewObserver>> getConsumer() {
+        private Optional<Consumer<PayerViewObserver>> getConsumer() {
             return this.consumer;
         }
     }

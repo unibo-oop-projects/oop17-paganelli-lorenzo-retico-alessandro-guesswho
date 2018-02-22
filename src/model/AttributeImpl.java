@@ -42,11 +42,6 @@ class AttributeImpl implements Attribute {
     }
 
     @Override
-    public boolean isSubAttributeOf(final Attribute other) {
-        return trait.equals(other.getTrait()) && features.containsAll(other.getFeatures()) ? true : false;
-    }
-
-    @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;

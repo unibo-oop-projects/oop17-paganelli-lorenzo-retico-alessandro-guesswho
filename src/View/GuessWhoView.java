@@ -1,4 +1,4 @@
-package View;
+package view;
 
 /*
  * La GUI dovrà avere due campi per i bottoni: uno per quelli che sono ancora attivabili/disattivabili e un altro

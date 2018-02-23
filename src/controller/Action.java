@@ -10,7 +10,7 @@ public enum Action {
         /**
          * Guess action.
          */
-        GUESS((controller, string) -> controller.tryGuess(string)),
+        GUESS((controller, string) -> controller.tryToGuess(string)),
         /**
          * Ask action.
          */

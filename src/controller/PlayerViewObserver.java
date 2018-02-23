@@ -1,4 +1,7 @@
 package controller;
+
+import model.Player;
+
 /**
  * 
  * Modeling interface for game's controller.
@@ -14,10 +17,12 @@ public interface PlayerViewObserver {
      * Try to guess opponent's character.
      * @param character the character the player thinks is the opponent's character
      */
-    void tryGuess(String character);
+    void tryToGuess(String character);
     /**
      * Players communicate that they had selected their characters.
+     * @param character the character selected
+     * @param player the player that has selected the character
      */
-    void playerSelected();
+    void hasSelected(String character, Player player);
 
 }

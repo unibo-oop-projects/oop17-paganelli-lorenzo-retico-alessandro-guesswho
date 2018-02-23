@@ -18,7 +18,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
     @Override
     public void setName(final String name) {
         this.check();
-        if(name == null) {
+        if (name == null) {
             throw new IllegalArgumentException();
         }
         this.name = name;

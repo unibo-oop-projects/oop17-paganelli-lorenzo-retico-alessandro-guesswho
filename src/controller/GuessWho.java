@@ -1,63 +1,85 @@
 package controller;
 
 import java.util.Iterator;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import utilities.Messages;
 import utilities.Pair;
+import utilities.Resources;
+import utilities.Utility;
 import view.PlayerView;
+import view.PlayerViewImpl;
 import model.Player;
+import model.PlayerImpl;
 import model.Ai;
 import model.Attributes;
-
-class GuessWho implements PlayerViewObserver {
+import model.Character;
+/**
+ * 
+ * PlayerViewObserver's implementation.
+ *
+ */
+public class GuessWho implements PlayerViewObserver {
 
     private static final Logger LOG = Logger.getAnonymousLogger();
-    private final Iterator<Pair<Player, Optional<PlayerView>>> turn;
+    private static final int NUMBER_OF_PLAYERS = 2;
+    private final Iterator<Pair<Player, Optional<PlayerView>>> rounds;
     private Pair<Player, Optional<PlayerView>> currentPlayer;
-    private boolean ready;
+    private int numberOfHumansReady;
+    private final int numberOfHumans; 
 
     GuessWho(final Mode mode, final Difficulty difficulty) {
         Ai.setAbility(difficulty.getCpuAbility());
-        this.turn = mode.getIterator(this, difficulty);
         LOG.addHandler(new HandlerImpl());
-        currentPlayer = turn.next();
-        mode.execute(this);
+        numberOfHumans = mode.getNumberOfHumans();
+        numberOfHumansReady = 0;
+        //final Set<Character> characters = TestModel.demoPack();
+        final Set<Character> characters = Resources.loadCharacters();
+        final List<Pair<Player, Optional<PlayerView>>> players = IntStream.range(0, NUMBER_OF_PLAYERS).
+              <Pair<Player, Optional<PlayerView>>>mapToObj(n -> new Pair<>(new PlayerImpl(characters, difficulty.getAttempts()), 
+              n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this))))
+              .collect(Collectors.toList());
+        players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> p.getX().select(Utility.getRandom(p.getX().getAvailables()).getName()));
+        players.forEach(p -> LOG.log(Level.INFO, Messages.HAS_SELECTED + p.getX().getSelected().getName(), p.getX()));
+        rounds = Stream.iterate(0, n -> (n + 1) % (NUMBER_OF_PLAYERS)).map(n -> players.get(n)).iterator();
+        currentPlayer = rounds.next();
+        checkReady();
+
     }
-
-    @Override
-    public void playerSelected() {
-        if (ready) {
-            startTurn();
-        } else {
-            ready = true;
-        }
-     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void askOpponent(final String question) {
         actionGUI(currentPlayer, view -> view.setEnabled(false));
-        final Pair<Player, Optional<PlayerView>> opponent = turn.next();
+        final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.askPlayer(opponent, question);
         actionGUI(currentPlayer, view -> view.showMessage(question.concat(Messages.EMPTY_LINE + (answer ? Messages.YES : Messages.NO)))); 
         currentPlayer.getX().filter(Attributes.fromQuestion(question), answer);
         actionGUI(currentPlayer, view -> view.update());
         LOG.log(Level.INFO, question, currentPlayer.getX());
-        LOG.log(Level.INFO, answer ? "yes" : "no", currentPlayer.getX());
+        LOG.log(Level.INFO, answer ? Messages.YES : Messages.NO, currentPlayer.getX());
         changeTurn(opponent);
         startTurn();
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void tryGuess(final String character) {
-        final Pair<Player, Optional<PlayerView>> opponent = turn.next();
+    public void tryToGuess(final String character) {
+        final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.hasGuessed(opponent, character);
         currentPlayer.getX().decreaseAttempts();
-        LOG.log(Level.INFO, "Is it " + character + "?", currentPlayer.getX());
-        LOG.log(Level.INFO, answer ? "yes" : "no", currentPlayer.getX());
+        LOG.log(Level.INFO, Messages.CHARACTER_QUESTION + character + Messages.QUESTION_SUFFIX, currentPlayer.getX());
+        LOG.log(Level.INFO, answer ? Messages.YES : Messages.NO, currentPlayer.getX());
         if (currentPlayer.getX().getRemainingAttempts() == 0 || answer) {
             gameFinished(opponent, answer);
         } else {
@@ -65,6 +87,21 @@ class GuessWho implements PlayerViewObserver {
             currentPlayer.getX().remove(character);
             actionGUI(currentPlayer, view -> view.update());
             changeTurn(opponent);
+            startTurn();
+        }
+    }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void hasSelected(final String character, final Player player) {
+       numberOfHumansReady++;
+       LOG.log(Level.INFO, Messages.HAS_SELECTED + character, player);
+       checkReady();
+    }
+
+    private void checkReady() {
+        if (numberOfHumansReady == numberOfHumans) {
             startTurn();
         }
     }
@@ -87,8 +124,12 @@ class GuessWho implements PlayerViewObserver {
     }
 
     private void gameFinished(final Pair<Player, Optional<PlayerView>> opponent, final boolean answer) {
-        actionGUI(currentPlayer, view -> view.showMessage(answer ? Messages.WIN : Messages.LOSE + playerCharacter(opponent)));
-        actionGUI(opponent, view -> view.showMessage((answer ? Messages.LOSE : Messages.OPPONENT_WRONG).concat(playerCharacter(currentPlayer))));
+        final String currentPlayerMessage = answer ? Messages.WIN : Messages.LOSE + playerCharacter(opponent);
+        final String opponentMessage = (answer ? Messages.LOSE : Messages.OPPONENT_WRONG).concat(playerCharacter(currentPlayer));
+        actionGUI(currentPlayer, view -> view.showMessage(currentPlayerMessage));
+        LOG.log(Level.INFO, currentPlayerMessage, currentPlayer.getX());
+        actionGUI(opponent, view -> view.showMessage(opponentMessage));
+        LOG.log(Level.INFO, opponentMessage, opponent.getX());
     }
 
     private boolean hasGuessed(final Pair<Player, Optional<PlayerView>> player, final String character) {

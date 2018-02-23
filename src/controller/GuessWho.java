@@ -13,7 +13,7 @@ import model.Player;
 import model.Ai;
 import model.Attributes;
 
-class GuessWho implements PayerViewObserver {
+class GuessWho implements PlayerViewObserver {
 
     private static final Logger LOG = Logger.getAnonymousLogger();
     private final Iterator<Pair<Player, Optional<PlayerView>>> turn;

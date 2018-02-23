@@ -4,7 +4,7 @@ package controller;
  * Modeling interface for game's controller.
  *
  */
-public interface PayerViewObserver {
+public interface PlayerViewObserver {
     /**
      * Ask the opponent to answer to the question.
      * @param question the question

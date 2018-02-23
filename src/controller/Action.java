@@ -16,16 +16,16 @@ public enum Action {
          */
         ASK((controller, string) -> controller.askOpponent(string));
 
-        private final BiConsumer<PayerViewObserver, String> action;
+        private final BiConsumer<PlayerViewObserver, String> action;
 
-        Action(final BiConsumer<PayerViewObserver, String> action) {
+        Action(final BiConsumer<PlayerViewObserver, String> action) {
             this.action = action;
         }
         /**
          * Obtain the action.
          * @return a BiConsumer, representing the action
          */
-        public BiConsumer<PayerViewObserver, String> getAction() {
+        public BiConsumer<PlayerViewObserver, String> getAction() {
             return action;
         }
 

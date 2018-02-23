@@ -8,7 +8,11 @@ public final class Messages {
     /**
      * A String representing an empty line.
      */
-    public static final String EMPTY_LINE = "/n/n";
+    public static final String EMPTY_LINE = "\n\n";
+    /**
+     * A String representing player's selection message.
+     */
+    public static final String HAS_SELECTED = " I have selected ";
     /**
      * A String representing win message.
      */

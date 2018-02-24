@@ -10,6 +10,8 @@ import utilities.Messages;
 
 /**
  * Utility class for Attributes.
+ * Note that there is no way to include Features that do not belong to the Trait you are describing,
+ * in that case an IllegalArgumentException will be thrown.
  */
 public final class Attributes {
 
@@ -54,6 +56,8 @@ public final class Attributes {
 
     /**
      * Allows to get an Attribute from a String, words order does not matter.
+     * @throws IllegalArgumentException 
+     *              in case the String does not match with any Attribute
      * @param attribute
      *              the String representing the Attribute
      * @return the Attribute
@@ -70,7 +74,7 @@ public final class Attributes {
 
     private static Trait getTrait(final String attribute) {
         return Arrays.stream(Trait.values()).filter(trait -> attribute.contains(trait.toString()))
-            .findFirst().orElseThrow(() -> new IllegalArgumentException());
+            .findFirst().orElseThrow(() -> new IllegalArgumentException("the string does not contain a Trait"));
     }
 
     private static Set<Enum<?>> getFeatures(final String features, final Trait trait) {

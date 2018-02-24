@@ -62,6 +62,9 @@ public final class Messages {
      */
     public static final String NO = "No";
 
+    /***/
+    public static final String NULL_ARGUMENT = "null argument";
+
     private Messages() {
     }
 

@@ -4,8 +4,10 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+import utilities.Utility;
+
 /**
- * 
+ * Implementation of Character Builder.
  */
 public class CharacterBuilderImpl implements CharacterBuilder {
 
@@ -18,10 +20,8 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder setName(final String name) {
+        Utility.requireNonNull(name);
         this.check();
-        if (name == null) {
-            throw new IllegalArgumentException();
-        }
         this.name = name;
         return this;
     }
@@ -31,10 +31,11 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder add(final Attribute attribute) {
-        this.check();
-        if (attribute == null || attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
-            throw new IllegalArgumentException();
+        Utility.requireNonNull(attribute);
+        if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
+            throw new IllegalArgumentException("trait already described");
         }
+        this.check();
         attributes.add(attribute);
         return this;
     }
@@ -54,8 +55,8 @@ public class CharacterBuilderImpl implements CharacterBuilder {
     @Override
     public Character build() {
         this.check();
-        if (name == null || attributes == null) {
-            throw new IllegalStateException();
+        if (name == null || attributes.isEmpty()) {
+            throw new IllegalStateException("name or attributes have not been set");
         }
         hasBuilt = true;
         return new CharacterImpl(name, attributes);
@@ -63,7 +64,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
 
     private void check() {
         if (hasBuilt) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("has already been built");
         }
     }
 

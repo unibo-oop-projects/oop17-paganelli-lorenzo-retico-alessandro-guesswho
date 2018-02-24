@@ -27,7 +27,11 @@ public interface Player {
     int getRemainingAttempts();
 
     /**
-     * Allows to select a Character by giving his/her name.
+     * Allows to select a Character by giving his/her name, it can be called just once.
+     * @throws IllegalStateException 
+     *              in case the Character has already been selected
+     *         IllegalArgumentException 
+     *              in case of null argument or if the name does not match any Character
      * @param name 
      *              the Character's name
      */
@@ -42,20 +46,26 @@ public interface Player {
 
     /**
      * Allows to decrease the number of remaining attempts.
+     * @throws IllegalStateException 
+     *              in case of no remaining attempts
      */
     void decreaseAttempts();
 
     /**
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
+     * @throws IllegalArgumentException 
+     *              in case of null argument
      * @param attribute
      *              the attribute
      * @param b
      *              a boolean that indicates if the Characters should have or not the attribute
      */
-    void filter(Attribute attribute, boolean b);
+    void filter(Attribute attribute, Boolean b);
 
     /**
      * Allows to remove a particular Character by giving his/her name.
+     * @throws IllegalArgumentException 
+     *              in case of null argument or if the name does not match with any remaining Character
      * @param name
      *              Character's name
      */

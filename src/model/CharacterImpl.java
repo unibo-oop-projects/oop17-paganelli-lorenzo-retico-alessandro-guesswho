@@ -4,16 +4,17 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-class CharacterImpl implements Character {
+import utilities.Utility;
 
-    private static final int MINIMUM_ATTRIBUTES = 1;
+class CharacterImpl implements Character {
 
     private final String name;
     private final Set<Attribute> attributes;
 
     CharacterImpl(final String name, final Set<Attribute> attributes) {
-        if (name == null || attributes == null || attributes.size() < MINIMUM_ATTRIBUTES) {
-            throw new IllegalArgumentException();
+        Utility.requireNonNull(name, attributes);
+        if (attributes.isEmpty()) {
+            throw new IllegalArgumentException("Characters shall have at least one Attribute");
         }
         this.name = name;
         this.attributes = attributes;
@@ -31,6 +32,7 @@ class CharacterImpl implements Character {
 
     @Override
     public boolean has(final Attribute attribute) {
+        Utility.requireNonNull(attribute);
         return attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()) 
                 && attr.getFeatures().containsAll(attribute.getFeatures()));
     }

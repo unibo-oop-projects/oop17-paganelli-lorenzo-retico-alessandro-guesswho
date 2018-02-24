@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Messages;
+import utilities.Utility;
 
 import java.util.Locale;
 
@@ -14,9 +15,9 @@ class AttributeImpl implements Attribute {
     private final Set<Enum<?>> features;
 
     AttributeImpl(final Trait trait, final Set<Enum<?>> features) {
-        if (trait == null || features == null 
-                || features.stream().anyMatch(feature -> !trait.getPossibleFeatures().contains(feature.getClass()))) {
-            throw new IllegalArgumentException();
+        Utility.requireNonNull(trait, features);
+        if (features.stream().anyMatch(feature -> !trait.getPossibleFeatures().contains(feature.getClass()))) {
+            throw new IllegalArgumentException("not supported features");
         }
         this.trait = trait;
         this.features = features;

@@ -21,9 +21,12 @@ public interface Character {
 
     /**
      * Checks if the Character has a particular Attribute.
+     * @throws IllegalArgumentException 
+     *              in case of null argument
      * @param attribute
-     *          the Attribute to seek for
-     * @return true if the Character has the attribute, false otherwise
+     *              the Attribute to seek for
+     * @return a boolean 
+     *              true if the Character has the attribute, false otherwise
      */
     boolean has(Attribute attribute);
 

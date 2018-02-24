@@ -1,5 +1,6 @@
 package utilities;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -12,7 +13,6 @@ import java.util.List;
 public final class Utility {
 
     private Utility() {
-
     }
     /**
      * Return a random collection's element.
@@ -25,4 +25,15 @@ public final class Utility {
         Collections.shuffle(list);
         return list.get(0);
     }
+
+    /**
+     * 
+     * @param objects .
+     */
+    public static void requireNonNull(final Object...objects) {
+        if (Arrays.stream(objects).anyMatch(obj -> obj == null)) {
+            throw new IllegalArgumentException(Messages.NULL_ARGUMENT);
+        }
+    }
+
 }

@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import utilities.Utility;
+
 /**
  * Implement class for Player.
  */
@@ -18,12 +20,17 @@ public class PlayerImpl implements Player {
 
     /**
      * Allows to create a Player given a Set of Characters and a number of attempts.
+     * @throws IllegalArgumentException 
+     *                  in case of null argument or
+     *                  in case the characters are less than the minimum to play, i.e. 2 or
+     *                  in case the attempts are less than the minimum to play, i.e. 1
      * @param characters to play with
      * @param attempts available
      */
     public PlayerImpl(final Set<Character> characters, final Integer attempts) {
-        if (characters == null || attempts == null || characters.size() < 2 || attempts < 1) {
-            throw new IllegalArgumentException();
+        Utility.requireNonNull(characters, attempts);
+        if (characters.size() < 2 || attempts < 1) {
+            throw new IllegalArgumentException("characters or attempts are less than the minimum to play");
         }
         this.characters = new HashSet<>(characters);
         this.remainingAttempts = attempts;
@@ -35,7 +42,7 @@ public class PlayerImpl implements Player {
     @Override
     public Character getSelected() {
         if (!hasSelected) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("player has not selected yet");
         }
         return this.selected;
     }
@@ -62,10 +69,10 @@ public class PlayerImpl implements Player {
     @Override
     public void select(final String name) {
         if (hasSelected) {
-            throw new IllegalStateException();
-        } else if (name == null || !characters.stream().anyMatch(c -> c.getName().equals(name))) {
-            throw new IllegalArgumentException();
+            throw new IllegalStateException("player has already selected");
         }
+        Utility.requireNonNull(name);
+        this.checkContains(name);
         this.selected = characters.stream().filter(c -> c.getName().equals(name)).findFirst().get();
         hasSelected = true;
     }
@@ -86,6 +93,9 @@ public class PlayerImpl implements Player {
      */
     @Override
     public void decreaseAttempts() {
+        if (remainingAttempts == 0) {
+            throw new IllegalStateException("no remaining attempts");
+        }
         this.remainingAttempts--;
     }
 
@@ -93,7 +103,8 @@ public class PlayerImpl implements Player {
      * @inheritDoc
      */
     @Override
-    public void filter(final Attribute attribute, final boolean b) {
+    public void filter(final Attribute attribute, final Boolean b) {
+        Utility.requireNonNull(attribute, b);
         characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
@@ -102,6 +113,8 @@ public class PlayerImpl implements Player {
      */
     @Override
     public void remove(final String name) {
+        Utility.requireNonNull(name);
+        this.checkContains(name);
         characters.removeIf(character -> character.getName().equals(name));
     }
 
@@ -109,6 +122,12 @@ public class PlayerImpl implements Player {
     @Override
     public String toString() {
         return "player";
+    }
+
+    private void checkContains(final String name) {
+        if (!characters.stream().anyMatch(character -> character.getName().equals(name))) {
+            throw new IllegalArgumentException("the name does not match any character");
+        }
     }
 
 }

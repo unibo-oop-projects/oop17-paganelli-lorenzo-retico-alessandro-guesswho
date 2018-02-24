@@ -58,13 +58,13 @@ public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
 
     /**
      * Allows to set Ability for the next decisions.
+     * @throws IllegalArgumentException 
+     *              in case of null argument
      * @param ability
      *              the new ability level
      */
     public static void setAbility(final Ability ability) {
-        if (ability == null) {
-            throw new IllegalArgumentException();
-        }
+        Utility.requireNonNull(ability);
         Ai.ability = ability;
     }
 
@@ -72,15 +72,15 @@ public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
      * Allows to get a new move, given a Player.
      * The decision is taken by jointly applying guessing condition, guessing function and asking function 
      * from the current ability level to the Player.
+     * @throws IllegalArgumentException 
+     *              in case of null argument
      * @param p
-     *          the Player that Ai replaces
-     * @return 
-     *          a new move in form of Consumer<GuessWho>
+     *              the Player that Ai replaces
+     * @return Consumer<GuessWho>
+     *              a new move in form of Consumer<GuessWho>
      */
     public static Consumer<GuessWho> nextMove(final Player p) {
-        if (p == null) {
-            throw new IllegalArgumentException();
-        }
+        Utility.requireNonNull(p);
         return ability.guessingCondition().test(p) 
                 ? controller -> controller.tryToGuess(ability.guessingFunction().apply(p).getName()) 
                 : controller -> controller.askOpponent(ability.askingFunction().apply(p));
@@ -90,7 +90,7 @@ public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
         return player.availableQuestions().stream().max((q1, q2) -> Integer.compare(
                 Collections.frequency(player.availableQuestions(), q1), 
                 Collections.frequency(player.availableQuestions(), q2)))
-                .orElseThrow(() -> new IllegalStateException()); 
+                .orElseThrow(() -> new IllegalStateException("no question available")); 
     }
 
 }

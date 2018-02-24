@@ -48,7 +48,7 @@ public class GuessWho implements PlayerViewObserver {
               n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this))))
               .collect(Collectors.toList());
         players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> p.getX().select(Utility.getRandom(p.getX().getAvailables()).getName()));
-        players.forEach(p -> LOG.log(Level.INFO, Messages.HAS_SELECTED + p.getX().getSelected().getName(), p.getX()));
+        players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> LOG.log(Level.INFO, Messages.HAS_SELECTED + p.getX().getSelected().getName(), p.getX()));
         rounds = Stream.iterate(0, n -> (n + 1) % (NUMBER_OF_PLAYERS)).map(n -> players.get(n)).iterator();
         currentPlayer = rounds.next();
         checkReady();

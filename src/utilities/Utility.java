@@ -27,8 +27,11 @@ public final class Utility {
     }
 
     /**
-     * 
-     * @param objects .
+     * Checks if a variable number of objects are null, in that case throw an IllegalArgumentException
+     * @throws IllegalArgumentException
+     *              with NULL_ARGUMENT message
+     * @param objects
+     *              the objects to check
      */
     public static void requireNonNull(final Object...objects) {
         if (Arrays.stream(objects).anyMatch(obj -> obj == null)) {

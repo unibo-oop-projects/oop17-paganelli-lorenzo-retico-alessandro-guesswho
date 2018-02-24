@@ -7,36 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Set;
 import model.Trait.Feature;
+import utilities.Resources;
 
-/**
- * 
- */
-public class TestModel {
+class TestModel {
 
     private static final String RUFY = "rufy";
 
-    /**
-     * @return .
-     */
-    public static Set<Character> demoPack() {
-        final Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
-        final Character rufy = new CharacterImpl(RUFY, 
-                new HashSet<>(Arrays.asList(rufyHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE), 
-                        Attributes.valueOf("a hat"))));
-        final Attribute zoroHairs = Attributes.build(Trait.HAIRS, Feature.Color.GREEN, Feature.Length.SHORT);
-        final Character zoro = new CharacterImpl("zoro", 
-                new HashSet<>(Arrays.asList(zoroHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE))));
-        final Attribute robinHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, 
-                Feature.Length.LONG, Feature.HairStyle.STRAIGHT);
-        final Character robin = new CharacterImpl("robin", 
-                new HashSet<>(Arrays.asList(robinHairs, 
-                        Attributes.build(Trait.GENDER, Feature.Gender.FEMALE), Attributes.valueOf("glasses"))));
-        return new HashSet<>(Arrays.asList(rufy, zoro, robin));
-    }
-
-    /***/
     @Test
     public void testAttribute() {
         assertThrows(IllegalArgumentException.class, () -> new AttributeImpl(null, null));
@@ -49,7 +26,6 @@ public class TestModel {
         assertTrue(rufyHairs.equals(rufyHairs2));
     }
 
-    /***/
     @Test
     public void testCharacter() {
         final Attribute rufyHairs = Attributes.build(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
@@ -68,13 +44,12 @@ public class TestModel {
         System.out.println("Test Character" + System.lineSeparator() + rufy + System.lineSeparator());
     }
 
-    /***/
     @Test
     public void testPlayer() {
-        assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(this.demoPack(), null));
+        assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(Resources.demoPack(), null));
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(null, 1));
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(new HashSet<>(), 1));
-        final Player p = new PlayerImpl(this.demoPack(), 3);
+        final Player p = new PlayerImpl(Resources.demoPack(), 3);
         assertThrows(IllegalStateException.class, () -> p.getSelected());
         assertThrows(IllegalArgumentException.class, () -> p.select(null));
         p.select(RUFY);
@@ -89,7 +64,7 @@ public class TestModel {
                 new HashSet<>(Arrays.asList(rufyHairs, Attributes.build(Trait.GENDER, Feature.Gender.MALE), 
                         Attributes.valueOf("a hat"))));
         assertTrue(p.getSelected().equals(rufy));
-        assertTrue(p.getAvailables().equals(this.demoPack()));
+        assertTrue(p.getAvailables().equals(Resources.demoPack()));
         p.filter(Attributes.build(Trait.HAIRS, Feature.Length.SHORT), true);
         System.out.println("Filter from short hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
@@ -100,17 +75,6 @@ public class TestModel {
         p.remove("zoro");
         System.out.println("Remove zoro: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables() + System.lineSeparator());
-    }
-
-    /***/
-    @Test
-    public void testAi() {
-        assertThrows(IllegalArgumentException.class, () -> Ai.setAbility(null));
-        assertThrows(IllegalArgumentException.class, () -> Ai.play(null));
-        final Player p = new PlayerImpl(this.demoPack(), 1);
-        System.out.println("Test Ai" + System.lineSeparator() + "Beginner: " + Ai.play(p));
-        Ai.setAbility(Ai.CpuAbility.ADVANCED);
-        System.out.println("Advanced: " + Ai.play(p) + System.lineSeparator());
     }
  
 }

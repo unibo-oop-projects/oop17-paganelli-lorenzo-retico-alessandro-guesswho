@@ -9,6 +9,12 @@ import model.Trait.Feature;
 class TestUtilities {
 
     @Test
+    public void testAi() {
+        assertThrows(IllegalArgumentException.class, () -> Ai.setAbility(null));
+        assertThrows(IllegalArgumentException.class, () -> Ai.nextMove(null));
+    }
+
+    @Test
     public void testAttributes() {
         final Attribute blackShortHairs = Attributes.build(Trait.HAIRS, 
                                     Feature.Color.BLACK, Feature.Length.SHORT);

@@ -1,22 +1,39 @@
 package model;
 
 /**
- * 
+ * Modeling interface for Character Builder.
  */
 public interface CharacterBuilder {
 
     /**
-     * @param name .
+     * Allows to set Character's name.
+     * @param name
+     *          the name to be set
+     * @return
+     *          the updated Character Builder
      */
-    void setName(String name);
+    CharacterBuilder setName(String name);
 
     /**
-     * @param attribute .
+     * Allows to add an Attribute.
+     * @param attribute to add
+     * @return 
+     *          the updated Character Builder
      */
-    void add(Attribute attribute);
+    CharacterBuilder add(Attribute attribute);
 
     /**
-     * @return .
+     * Allows to add multiple Attributes.
+     * @param attributes to add
+     * @return 
+     *          the updated Character Builder
+     */
+    CharacterBuilder addAll(Attribute...attributes);
+
+    /**
+     * Allows to build the Character, it can be called just once.
+     * @return
+     *          the Character
      */
     Character build();
 

@@ -1,35 +1,48 @@
 package controller;
 
-import model.Ai.CpuAbility;
+import model.Ai.Ability;
 
 /**
- * 
- * An enumeration representing possible game's stage.
- *
+ * An enumeration representing different game's difficulties.
  */
 public enum Difficulty {
      /**
       * Normal stage.
       */
-    NORMAL(CpuAbility.BEGINNER, 3),
+    NORMAL(Ability.BEGINNER, 3, true),
     /**
      * Master stage.
      */
-    HARD(CpuAbility.ADVANCED, 1);
+    HARD(Ability.ADVANCED, 1, false);
 
-    private final CpuAbility cpuAbility;
+    private final Ability cpuAbility;
     private final int attempts;
+    private final boolean questionsDoUpdate;
 
-    Difficulty(final CpuAbility cpuAbility, final int attempts) {
+    Difficulty(final Ability cpuAbility, final int attempts, final boolean questionsDoUpdate) {
         this.cpuAbility = cpuAbility;
         this.attempts = attempts;
+        this.questionsDoUpdate = questionsDoUpdate;
     }
 
-    CpuAbility getCpuAbility() {
+    /**
+     * @return the level of Cpu's ability
+     */
+    public Ability getCpuAbility() {
         return cpuAbility;
     }
 
-    int getAttempts() {
+    /**
+     * @return the number of attempts to guess opponent's Character
+     */
+    public int getAttempts() {
         return attempts;
+    }
+
+    /**
+     * @return a boolean that indicates whether questions should be updated or not in the View
+     */
+    public boolean questionsDoUpdate() {
+        return questionsDoUpdate;
     }
 }

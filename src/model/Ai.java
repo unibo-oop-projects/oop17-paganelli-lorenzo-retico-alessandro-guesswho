@@ -1,100 +1,96 @@
 package model;
 
 import java.util.Collections;
-import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import controller.Action;
-import utilities.Pair;
+import controller.GuessWho;
+import utilities.Utility;
 
 /**
+ * Utility class that simulates Players' decisions.
  */
-public final class Ai {
+public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
 
     /**
-     * 
+     * Enum representing different levels of ability.
+     * Each ability has a guessing condition, a guessing function and an asking function, the more
+     * the ability level is high the more this functions are tricky
      */
-    public enum CpuAbility {
-        /**
-         * 
-         */
-        BEGINNER(p -> p.getAvailables().size() > 3, p -> p.availableQuestions().iterator().next(), 
-                p -> p.getAvailables().iterator().next().getName()),
-        /**
-         * 
-         */
-        ADVANCED(p -> p.getAvailables().size() > 1, p -> Ai.findBestQuestion(p), 
-                BEGINNER.guessFunction());
+    public enum Ability {
+        /***/
+        BEGINNER(p -> p.getAvailables().size() < 4, 
+                p -> Utility.getRandom(p.getAvailables()), 
+                p -> Utility.getRandom(p.availableQuestions())),
+        /***/
+        ADVANCED(p -> p.getAvailables().size() < 3, 
+                p -> Utility.getRandom(p.getAvailables()), 
+                p -> findBestQuestion(p));
 
-        private final Predicate<Player> condition;
-        private final Function<Player, String> askFunction;
-        private final Function<Player, String> guessFunction;
+        private final Predicate<Player> guessingCondition;
+        private final Function<Player, Character> guessingFunction;
+        private final Function<Player, String> askingFunction;
 
-        CpuAbility(final Predicate<Player> condition, final Function<Player, String> askFunction, 
-                final Function<Player, String> guessFunction) {
-            this.condition = condition;
-            this.askFunction = askFunction;
-            this.guessFunction = guessFunction;
+        Ability(final Predicate<Player> guessingCondition, final Function<Player, Character> guessingFunction,
+                final Function<Player, String> askingFunction) {
+            this.guessingCondition = guessingCondition;
+            this.guessingFunction = guessingFunction;
+            this.askingFunction = askingFunction;
         }
 
-        /**
-         * @return .
-         */
-        public Predicate<Player> condition() {
-            return condition;
-        }
-        /**
-         * @return .
-         */
-        public Function<Player, String> askFunction() {
-            return askFunction;
-        }
-        /**
-         * @return .
-         */
-        public Function<Player, String> guessFunction() {
-            return guessFunction;
+        Predicate<Player> guessingCondition() {
+            return guessingCondition;
         }
 
+        Function<Player, String> askingFunction() {
+            return askingFunction;
+        }
+
+        Function<Player, Character> guessingFunction() {
+            return guessingFunction;
+        }
     }
 
-    private static CpuAbility ability = CpuAbility.BEGINNER;
+    private static Ability ability = Ability.BEGINNER;
 
     private Ai() {
     }
 
     /**
-     * @param newAbility .
+     * Allows to set Ability for the next decisions.
+     * @param ability
+     *              the new ability level
      */
-    public static void setAbility(final CpuAbility newAbility) {
-        if (newAbility == null) {
+    public static void setAbility(final Ability ability) {
+        if (ability == null) {
             throw new IllegalArgumentException();
         }
-        ability = newAbility;
+        Ai.ability = ability;
     }
 
     /**
-     * @param player .
-     * @return .
+     * Allows to get a new move, given a Player.
+     * The decision is taken by jointly applying guessing condition, guessing function and asking function 
+     * from the current ability level to the Player.
+     * @param p
+     *          the Player that Ai replaces
+     * @return 
+     *          a new move in form of Consumer<GuessWho>
      */
-    public static Pair<Action, String> play(final Player player) {
-        if (player == null) {
+    public static Consumer<GuessWho> nextMove(final Player p) {
+        if (p == null) {
             throw new IllegalArgumentException();
         }
-        return ability.condition().test(player) 
-                ? new Pair<>(Action.ASK, ability.askFunction().apply(player))
-                : new Pair<>(Action.GUESS, ability.guessFunction().apply(player));
+        return ability.guessingCondition().test(p) 
+                ? controller -> controller.tryToGuess(ability.guessingFunction().apply(p).getName()) 
+                : controller -> controller.askOpponent(ability.askingFunction().apply(p));
     }
 
     private static String findBestQuestion(final Player player) {
-        final Set<String> questions = player.getAvailables().stream()
-                .flatMap(character -> character.getAttributes().stream())
-                .flatMap(attribute -> attribute.toQuestions().stream())
-                .filter(question -> player.getAvailables().stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
-                .collect(Collectors.toSet());
-        return questions.stream().max((s1, s2) -> Integer.compare(Collections.frequency(questions, s1),
-                Collections.frequency(questions, s2))).get();
+        return player.availableQuestions().stream().max((q1, q2) -> Integer.compare(
+                Collections.frequency(player.availableQuestions(), q1), 
+                Collections.frequency(player.availableQuestions(), q2)))
+                .orElseThrow(() -> new IllegalStateException()); 
     }
 
 }

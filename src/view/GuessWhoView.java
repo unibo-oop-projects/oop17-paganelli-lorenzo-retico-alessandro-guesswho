@@ -8,25 +8,27 @@ package view;
  * 
  *
  */
+/***/
 public interface GuessWhoView {
-	/**
-	 * Allows to change remaining buttons state
+
+    /**
+     * Allows to change remaining buttons state.
 	 * @param bool true to enable, false to disable
 	 */
 	void setEnabled(boolean bool);
 	/**
-	 * Show the question that the opponents ask for
+	 * Show the question that the opponents ask for.
 	 * @param string the question
 	 */
 	void showQuestion(String string);
 	/**
-	 * Show the answer to your question
+	 * Show the answer to your question.
 	 * @param string the question you asked
 	 * @param bool the answer of the opponents
 	 */
 	void showAnswer(String string, Boolean bool);
 	/**
-	 * Say to the player that its answer was wrong
+	 * Say to the player that its answer was wrong.
 	 * @param string the question you asked
 	 * @param bool your answer
 	 */
@@ -35,7 +37,7 @@ public interface GuessWhoView {
 	 */
 	void wrongAnswer(String string, Boolean bool);
 	/**
-	 * Conclude the game showing the final message
+	 * Conclude the game showing the final message.
 	 * @param string the message to display
 	 */
 	void gameEnded(String string);

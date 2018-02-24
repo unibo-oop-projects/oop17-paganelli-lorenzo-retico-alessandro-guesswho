@@ -2,6 +2,7 @@ package model;
 
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -73,12 +74,11 @@ public class PlayerImpl implements Player {
      * @inheritDoc
      */
     @Override
-    public Set<String> availableQuestions() {
+    public List<String> availableQuestions() {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.toQuestions().stream())
-                .distinct()
                 .filter(question -> characters.stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
-                .collect(Collectors.toSet());
+                .collect(Collectors.toList());
     }
 
     /**

@@ -1,5 +1,6 @@
 package model;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -34,9 +35,10 @@ public interface Player {
 
     /**
      * Allows to get the possible questions from the Set of remaining Characters.
-     * @return a Set of String, each one a possible question
+     * Note that some questions may appear several times
+     * @return a List of String, each one a possible question
      */
-    Set<String> availableQuestions();
+    List<String> availableQuestions();
 
     /**
      * Allows to decrease the number of remaining attempts.

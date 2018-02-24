@@ -41,8 +41,8 @@ public class GuessWho implements PlayerViewObserver {
         LOG.addHandler(new HandlerImpl());
         numberOfHumans = mode.getNumberOfHumans();
         numberOfHumansReady = 0;
-        //final Set<Character> characters = TestModel.demoPack();
-        final Set<Character> characters = Resources.loadCharacters();
+        final Set<Character> characters = Resources.demoPack();
+        //final Set<Character> characters = Resources.loadCharacters();
         final List<Pair<Player, Optional<PlayerView>>> players = IntStream.range(0, NUMBER_OF_PLAYERS).
               <Pair<Player, Optional<PlayerView>>>mapToObj(n -> new Pair<>(new PlayerImpl(characters, difficulty.getAttempts()), 
               n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this))))
@@ -52,10 +52,9 @@ public class GuessWho implements PlayerViewObserver {
         rounds = Stream.iterate(0, n -> (n + 1) % (NUMBER_OF_PLAYERS)).map(n -> players.get(n)).iterator();
         currentPlayer = rounds.next();
         checkReady();
-
     }
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
     public void askOpponent(final String question) {
@@ -71,7 +70,7 @@ public class GuessWho implements PlayerViewObserver {
         startTurn();
     }
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
     public void tryToGuess(final String character) {
@@ -91,7 +90,7 @@ public class GuessWho implements PlayerViewObserver {
         }
     }
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
     public void hasSelected(final String character, final Player player) {
@@ -119,8 +118,7 @@ public class GuessWho implements PlayerViewObserver {
      }
 
     private void cpuAction() {
-        final Pair<Action, String> action = Ai.play(currentPlayer.getX());
-        action.getX().getAction().accept(this, action.getY());
+        Ai.nextMove(currentPlayer.getX()).accept(this);
     }
 
     private void gameFinished(final Pair<Player, Optional<PlayerView>> opponent, final boolean answer) {

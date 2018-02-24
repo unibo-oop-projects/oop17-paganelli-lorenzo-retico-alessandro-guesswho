@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,24 +17,35 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      * @inheritDoc
      */
     @Override
-    public void setName(final String name) {
+    public CharacterBuilder setName(final String name) {
         this.check();
-        if(name == null) {
+        if (name == null) {
             throw new IllegalArgumentException();
         }
         this.name = name;
+        return this;
     }
 
     /**
      * @inheritDoc
      */
     @Override
-    public void add(final Attribute attribute) {
+    public CharacterBuilder add(final Attribute attribute) {
         this.check();
         if (attribute == null || attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
             throw new IllegalArgumentException();
         }
         attributes.add(attribute);
+        return this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public CharacterBuilder addAll(final Attribute...attributes) {
+        Arrays.stream(attributes).forEach(this::add);
+        return this;
     }
 
     /**

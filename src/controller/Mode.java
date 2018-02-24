@@ -1,8 +1,7 @@
 package controller;
 
 /** 
- * An enumeration representing possible game's mode.
- *
+ * An enumeration representing possible game's modalities.
  */
 enum Mode {
     /**

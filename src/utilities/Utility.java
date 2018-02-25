@@ -27,7 +27,7 @@ public final class Utility {
     }
 
     /**
-     * Checks if a variable number of objects are null, in that case throw an IllegalArgumentException
+     * Checks if a variable number of objects are null, in that case an IllegalArgumentException will be thrown.
      * @throws IllegalArgumentException
      *              with NULL_ARGUMENT message
      * @param objects

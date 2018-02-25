@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Messages;
+import utilities.ToString;
 import utilities.Utility;
 
 import java.util.Locale;
@@ -35,10 +36,10 @@ class AttributeImpl implements Attribute {
 
     @Override
     public Set<String> toQuestions() {
-        return features.stream()
-                .map(feature -> (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
-                        + feature.toString().toLowerCase(Locale.ITALIAN) 
-                        + (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
+        return features.stream().map(feature -> 
+                (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
+                + this.getArticle() + feature.toString().toLowerCase(Locale.ITALIAN) 
+                + (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
                 .collect(Collectors.toSet());
     }
 
@@ -75,8 +76,14 @@ class AttributeImpl implements Attribute {
 
     @Override
     public String toString() {
-        return features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
+        return this.getArticle() + features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
                 .collect(Collectors.joining(", ")) + " " + trait.toString();
+    }
+
+    private String getArticle() {
+        return trait.getDeclaringClass().isAnnotationPresent(ToString.class)
+                ? trait.getDeclaringClass().getAnnotation(ToString.class).article() + " "
+                : "";
     }
 
 }

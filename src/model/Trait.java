@@ -1,6 +1,5 @@
 package model;
 
-import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -24,7 +23,7 @@ public enum Trait {
     MOUSTACHE(), 
     /***/
     @ToString(article = "a")
-    HAT(), 
+    HAT(Feature.Color.class), 
     /***/
     GLASSES(), 
     /***/
@@ -47,9 +46,7 @@ public enum Trait {
      * @return a String representation of this Trait
      */
     public String toString() {
-        final Field f = Trait.class.getFields()[ordinal()];
-        return (f.isAnnotationPresent(ToString.class) ? f.getAnnotation(ToString.class).article() + " "
-                : "") + name().toLowerCase(Locale.ITALIAN);
+        return name().toLowerCase(Locale.ITALIAN);
 
     }
 

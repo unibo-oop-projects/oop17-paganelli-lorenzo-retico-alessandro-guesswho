@@ -58,17 +58,17 @@ public final class Attributes {
      * Allows to get an Attribute from a String, words order does not matter.
      * @throws IllegalArgumentException 
      *              in case the String does not match with any Attribute
-     * @param attribute
+     * @param string
      *              the String representing the Attribute
      * @return the Attribute
      */
-    public static Attribute valueOf(final String attribute) {
-        switch (attribute) {
+    public static Attribute valueOf(final String string) {
+        switch (string) {
             case "male" : return Attributes.build(Trait.GENDER, Feature.Gender.MALE);
             case "female" : return Attributes.build(Trait.GENDER, Feature.Gender.FEMALE);
             default : 
-                final Trait trait = Attributes.getTrait(attribute); 
-                return Attributes.build(trait, Attributes.getFeatures(attribute, trait));
+                final Trait trait = Attributes.getTrait(string); 
+                return Attributes.build(trait, Attributes.getFeatures(string, trait));
         }
     }
 

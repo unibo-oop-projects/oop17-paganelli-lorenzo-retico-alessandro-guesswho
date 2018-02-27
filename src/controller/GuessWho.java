@@ -139,6 +139,7 @@ public class GuessWho implements PlayerViewObserver {
         LOG.log(Level.INFO, currentPlayerMessage, currentPlayer.getX());
         actionGUI(opponent, view -> view.showMessage(opponentMessage));
         LOG.log(Level.INFO, opponentMessage, opponent.getX());
+        LOG.getHandlers()[0].close();
     }
 
     private boolean hasGuessed(final Pair<Player, Optional<PlayerView>> player, final String character) {

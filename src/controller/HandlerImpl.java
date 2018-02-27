@@ -1,5 +1,10 @@
 package controller;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintStream;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
 
@@ -7,19 +12,28 @@ import utilities.Utility;
 
 class HandlerImpl extends Handler {
 
+    private final List<String> strings = new LinkedList<>();
+
     @Override
     public void publish(final LogRecord record) {
         Utility.requireNonNull(record);
-        System.out.println(record.getParameters()[0] + ": " + record.getMessage());
+        strings.add(record.getParameters()[0] + ": " + record.getMessage());
     }
 
     @Override
     public void flush() {
+        strings.clear();
     }
 
     @Override
     public void close() throws SecurityException {
-        System.out.println("end match");
+        try (PrintStream printer = new PrintStream(new File("Log.txt"))) {
+            strings.stream().forEach(s -> printer.println(s));
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found");
+            e.printStackTrace();
+        }
+        flush();
     }
 
 }

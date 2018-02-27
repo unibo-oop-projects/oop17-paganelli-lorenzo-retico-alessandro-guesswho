@@ -34,9 +34,10 @@ public class GuessWho implements PlayerViewObserver {
     private final Iterator<Pair<Player, Optional<PlayerView>>> rounds;
     private Pair<Player, Optional<PlayerView>> currentPlayer;
     private int numberOfHumansReady;
-    private final int numberOfHumans; 
+    private final int numberOfHumans;
 
     GuessWho(final Mode mode, final Difficulty difficulty) {
+        Utility.requireNonNull(mode, difficulty);
         Ai.setAbility(difficulty.getCpuAbility());
         LOG.addHandler(new HandlerImpl());
         numberOfHumans = mode.getNumberOfHumans();
@@ -44,11 +45,15 @@ public class GuessWho implements PlayerViewObserver {
         final Set<Character> characters = Resources.demoPack();
         //final Set<Character> characters = Resources.loadCharacters();
         final List<Pair<Player, Optional<PlayerView>>> players = IntStream.range(0, NUMBER_OF_PLAYERS).
-              <Pair<Player, Optional<PlayerView>>>mapToObj(n -> new Pair<>(new PlayerImpl(characters, difficulty.getAttempts()), 
-              n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this))))
-              .collect(Collectors.toList());
-        players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> p.getX().select(Utility.getRandom(p.getX().getAvailables()).getName()));
-        players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> LOG.log(Level.INFO, Messages.HAS_SELECTED + p.getX().getSelected().getName(), p.getX()));
+              <Pair<Player, Optional<PlayerView>>>mapToObj(n -> {
+                  final Player player = new PlayerImpl(characters, difficulty.getAttempts());
+                  return new Pair<>(player, n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this, player))); 
+                  }).collect(Collectors.toList());
+        players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> {
+            final String character = Utility.getRandom(p.getX().getAvailables()).getName();
+            p.getX().select(character);
+            LOG.log(Level.INFO, Messages.HAS_SELECTED + character, p.getX());
+        });
         rounds = Stream.iterate(0, n -> (n + 1) % (NUMBER_OF_PLAYERS)).map(n -> players.get(n)).iterator();
         currentPlayer = rounds.next();
         checkReady();
@@ -58,6 +63,7 @@ public class GuessWho implements PlayerViewObserver {
      */
     @Override
     public void askOpponent(final String question) {
+        Utility.requireNonNull(question);
         actionGUI(currentPlayer, view -> view.setEnabled(false));
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.askPlayer(opponent, question);
@@ -74,6 +80,7 @@ public class GuessWho implements PlayerViewObserver {
      */
     @Override
     public void tryToGuess(final String character) {
+        Utility.requireNonNull(character);
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.hasGuessed(opponent, character);
         currentPlayer.getX().decreaseAttempts();
@@ -93,7 +100,11 @@ public class GuessWho implements PlayerViewObserver {
      * @inheritDoc
      */
     @Override
-    public void hasSelected(final String character, final Player player) {
+    public synchronized void hasSelected(final String character, final Player player) {
+       Utility.requireNonNull(character, player);
+       if (numberOfHumansReady == numberOfHumans) {
+           throw new IllegalStateException("All Human Players has yet selected its player");
+       }
        numberOfHumansReady++;
        LOG.log(Level.INFO, Messages.HAS_SELECTED + character, player);
        checkReady();

@@ -17,7 +17,7 @@ class HandlerImpl extends Handler {
     @Override
     public void publish(final LogRecord record) {
         Utility.requireNonNull(record);
-        strings.add(record.getParameters()[0] + ": " + record.getMessage());
+        strings.add("Player" + record.getParameters()[0] + ": " + record.getMessage());
     }
 
     @Override

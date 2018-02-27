@@ -12,7 +12,7 @@ public final class Messages {
     /**
      * A String representing player's selection message.
      */
-    public static final String HAS_SELECTED = " I have selected ";
+    public static final String HAS_SELECTED = "I have selected ";
     /**
      * A String representing win message.
      */
@@ -24,7 +24,7 @@ public final class Messages {
     /**
      * A String representing that the game is over as the opponent has finished the attempts.
      */
-    public static final String OPPONENT_WRONG = "Your opponent has finished it's attempt" + EMPTY_LINE + WIN + EMPTY_LINE + OPPONENT_CHARACTER;
+    public static final String OPPONENT_WRONG = "Your opponent has finished its attempts" + EMPTY_LINE + WIN + EMPTY_LINE + OPPONENT_CHARACTER;
     /**
      * A String representing lose message.
      */

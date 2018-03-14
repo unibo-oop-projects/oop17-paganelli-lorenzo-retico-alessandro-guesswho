@@ -86,6 +86,7 @@ public class GuessWho implements PlayerViewObserver {
     @Override
     public void tryToGuess(final String character) {
         Utility.requireNonNull(character);
+        actionGUI(currentPlayer, view -> view.setEnabled(false));
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.hasGuessed(opponent, character);
         currentPlayer.getX().decreaseAttempts();
@@ -140,28 +141,29 @@ public class GuessWho implements PlayerViewObserver {
     private void gameFinished(final Pair<Player, Optional<PlayerView>> opponent, final boolean answer) {
         final String currentPlayerMessage = answer ? Messages.WIN : Messages.LOSE + playerCharacter(opponent);
         final String opponentMessage = (answer ? Messages.LOSE : Messages.OPPONENT_WRONG).concat(playerCharacter(currentPlayer));
-        actionGUI(currentPlayer, view -> view.showMessage(currentPlayerMessage));
+        actionGUI(currentPlayer, view -> view.gameFinished(currentPlayerMessage));
         LOG.log(Level.INFO, currentPlayerMessage, getPlayerLabel(currentPlayer));
-        actionGUI(opponent, view -> view.showMessage(opponentMessage));
+        actionGUI(opponent, view -> view.gameFinished(opponentMessage));
         LOG.log(Level.INFO, opponentMessage, getPlayerLabel(opponent));
         LOG.getHandlers()[0].close();
+        System.exit(0);
     }
 
     private boolean hasGuessed(final Pair<Player, Optional<PlayerView>> player, final String character) {
         final boolean answer = player.getX().getSelected().getName().equals(character);
-        actionGUI(player, view -> checkAnswer(view.showQuestion(Messages.CHARACTER_QUESTION + character + Messages.QUESTION_SUFFIX), answer));
+        actionGUI(player, view -> checkAnswer(player, view.showQuestion(Messages.CHARACTER_QUESTION + character + Messages.QUESTION_SUFFIX), answer));
         return answer;
     }
 
     private boolean askPlayer(final Pair<Player, Optional<PlayerView>> player, final String question) {
         final boolean answer = player.getX().getSelected().has(Attributes.fromQuestion(question));
-        actionGUI(player, view -> checkAnswer(view.showQuestion(question), answer));
+        actionGUI(player, view -> checkAnswer(player, view.showQuestion(question), answer));
         return answer;
     }
 
-    private void checkAnswer(final boolean playerAnswer, final boolean rightAnswer) {
+    private void checkAnswer(final Pair<Player, Optional<PlayerView>> player, final boolean playerAnswer, final boolean rightAnswer) {
         if (playerAnswer != rightAnswer) {
-            currentPlayer.getY().get().showMessage(Messages.LIAR);
+           player.getY().get().showMessage(Messages.LIAR);
         }
     }
 
@@ -175,7 +177,7 @@ public class GuessWho implements PlayerViewObserver {
 
     private String getPlayerLabel(final Pair<Player, Optional<PlayerView>> player) {
       final String number = player1.equals(player.getX()) ? "1" : "2";
-      return number + (player.getY().isPresent() ? "[Human]" : "[CPU]");
+      return number + (player.getY().isPresent() ? "[HumanPlayer]" : "[CPU]");
     }
 
 }

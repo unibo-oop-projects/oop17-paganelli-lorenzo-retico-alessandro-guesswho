@@ -25,4 +25,9 @@ public interface PlayerView {
      * @param message the message
      */
     void showMessage(String message);
+    /**
+     * Show endGame message and close the view.
+     * @param message the message
+     */
+    void gameFinished(String message);
 }

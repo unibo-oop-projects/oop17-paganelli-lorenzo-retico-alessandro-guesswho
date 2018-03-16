@@ -11,7 +11,7 @@ public final class GuessWhoApp {
      * @param args ignored
      */
     public static void main(final String[] args) {
-        new GuessWho(Mode.SIMULATION, Difficulty.HARD);
+        new GuessWho(Mode.SINGLE_PLAYER, Difficulty.NORMAL);
     }
 
     private GuessWhoApp() {

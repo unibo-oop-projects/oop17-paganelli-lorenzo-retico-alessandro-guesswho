@@ -33,7 +33,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
     public CharacterBuilder add(final Attribute attribute) {
         Utility.requireNonNull(attribute);
         if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
-            throw new IllegalArgumentException("trait already described");
+            throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
         }
         this.check();
         attributes.add(attribute);
@@ -56,7 +56,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
     public Character build() {
         this.check();
         if (name == null || attributes.isEmpty()) {
-            throw new IllegalStateException("name or attributes have not been set");
+            throw new IllegalStateException("Name or attributes have not been set");
         }
         hasBuilt = true;
         return new CharacterImpl(name, attributes);
@@ -64,7 +64,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
 
     private void check() {
         if (hasBuilt) {
-            throw new IllegalStateException("has already been built");
+            throw new IllegalStateException("Has already been built");
         }
     }
 

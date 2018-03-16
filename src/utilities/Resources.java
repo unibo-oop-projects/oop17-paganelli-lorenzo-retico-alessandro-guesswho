@@ -10,7 +10,7 @@ import model.Attributes;
 import model.Character;
 import model.CharacterBuilderImpl;
 import model.Trait;
-import model.Trait.Feature;
+import model.Feature;
 /**
  * 
  * An utility class that allow to load resources.

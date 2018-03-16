@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
-import model.Trait.Feature;
 import utilities.Messages;
 
 /**
@@ -72,11 +71,17 @@ public final class Attributes {
         }
     }
 
+    /*
+     * Allows to get the Trait from a String representing an Attribute.
+     */
     private static Trait getTrait(final String attribute) {
         return Arrays.stream(Trait.values()).filter(trait -> attribute.contains(trait.toString()))
-            .findFirst().orElseThrow(() -> new IllegalArgumentException("the string does not contain a Trait"));
+            .findFirst().orElseThrow(() -> new IllegalArgumentException("String does not contain a Trait: " + attribute));
     }
 
+    /*
+     * Allows to get the Features from a String representing an Attribute, given the Trait it describes.
+     */
     private static Set<Enum<?>> getFeatures(final String features, final Trait trait) {
         return trait.getPossibleFeatures().stream()
             .flatMap(possibleFeature -> Arrays.stream((Enum<?>[]) possibleFeature.getEnumConstants()))

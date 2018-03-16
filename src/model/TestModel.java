@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashSet;
-import model.Trait.Feature;
 import utilities.Resources;
 
 class TestModel {

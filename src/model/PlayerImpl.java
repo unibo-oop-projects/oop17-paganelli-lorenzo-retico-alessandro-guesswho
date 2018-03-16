@@ -30,7 +30,7 @@ public class PlayerImpl implements Player {
     public PlayerImpl(final Set<Character> characters, final Integer attempts) {
         Utility.requireNonNull(characters, attempts);
         if (characters.size() < 2 || attempts < 1) {
-            throw new IllegalArgumentException("characters or attempts are less than the minimum to play");
+            throw new IllegalArgumentException("Characters or attempts are less than the minimum to play");
         }
         this.characters = new HashSet<>(characters);
         this.remainingAttempts = attempts;
@@ -42,7 +42,7 @@ public class PlayerImpl implements Player {
     @Override
     public Character getSelected() {
         if (!hasSelected) {
-            throw new IllegalStateException("player has not selected yet");
+            throw new IllegalStateException("Player has not selected yet");
         }
         return this.selected;
     }
@@ -69,7 +69,7 @@ public class PlayerImpl implements Player {
     @Override
     public void select(final String name) {
         if (hasSelected) {
-            throw new IllegalStateException("player has already selected");
+            throw new IllegalStateException("Player has already selected");
         }
         Utility.requireNonNull(name);
         this.checkContains(name);
@@ -94,7 +94,7 @@ public class PlayerImpl implements Player {
     @Override
     public void decreaseAttempts() {
         if (remainingAttempts == 0) {
-            throw new IllegalStateException("no remaining attempts");
+            throw new IllegalStateException("No remaining attempts");
         }
         this.remainingAttempts--;
     }
@@ -126,7 +126,7 @@ public class PlayerImpl implements Player {
 
     private void checkContains(final String name) {
         if (!characters.stream().anyMatch(character -> character.getName().equals(name))) {
-            throw new IllegalArgumentException("the name does not match any character");
+            throw new IllegalArgumentException("The name does not match any character: " + name);
         }
     }
 

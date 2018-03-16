@@ -9,6 +9,7 @@ import utilities.ToString;
 import utilities.Utility;
 
 import java.util.Locale;
+import java.util.Objects;
 
 class AttributeImpl implements Attribute {
 
@@ -18,7 +19,7 @@ class AttributeImpl implements Attribute {
     AttributeImpl(final Trait trait, final Set<Enum<?>> features) {
         Utility.requireNonNull(trait, features);
         if (features.stream().anyMatch(feature -> !trait.getPossibleFeatures().contains(feature.getClass()))) {
-            throw new IllegalArgumentException("not supported features");
+            throw new IllegalArgumentException("Not supported features");
         }
         this.trait = trait;
         this.features = features;
@@ -44,40 +45,20 @@ class AttributeImpl implements Attribute {
     }
 
     @Override
+    public String toString() {
+        return this.getArticle() + features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
+                .collect(Collectors.joining(", ")) + " " + trait.toString();
+    }
+
+    @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((features == null) ? 0 : features.hashCode());
-        result = prime * result + ((trait == null) ? 0 : trait.hashCode());
-        return result;
+        return Objects.hash(this.trait, this.features);
     }
 
     @Override
     public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final AttributeImpl other = (AttributeImpl) obj;
-        if (features == null) {
-            if (other.features != null) {
-                return false;
-            }
-        } else if (!features.equals(other.features)) {
-            return false;
-        }
-        return trait != other.trait ? false : true;
-    }
-
-    @Override
-    public String toString() {
-        return this.getArticle() + features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
-                .collect(Collectors.joining(", ")) + " " + trait.toString();
+        return obj instanceof Attribute ? trait.equals(((Attribute) obj).getTrait()) 
+                && features.equals(((Attribute) obj).getFeatures()) : false;
     }
 
     private String getArticle() {

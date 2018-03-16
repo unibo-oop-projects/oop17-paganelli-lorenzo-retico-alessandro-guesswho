@@ -6,28 +6,28 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import utilities.ToString;
+import static model.Feature.*;
 
 /**
- * Enum representing possible Traits.
- * Each one has a Set of possible Features, it can not be created an Attribute describing a Trait 
- * with Features not belonging to the Set of its possible ones.
+ * Enum representing possible Traits, each one has a Set of possible Features.
+ * Note that there is no way to include in an Attribute Features that do not belong to the Trait you are describing.
  */
 public enum Trait {
 
     /***/
-    HAIRS(Feature.Color.class, Feature.Length.class, Feature.HairStyle.class), 
+    HAIRS(Color.class, Length.class, HairStyle.class), 
     /***/
     @ToString(article = "a")
-    BEARD(Feature.Color.class), 
+    BEARD(Color.class), 
     /***/
-    MOUSTACHE(), 
+    MOUSTACHE(Color.class), 
     /***/
     @ToString(article = "a")
-    HAT(Feature.Color.class), 
+    HAT(), 
     /***/
     GLASSES(), 
     /***/
-    GENDER(Feature.Gender.class);
+    GENDER(Gender.class);
 
     private final Set<Class<?>> features;
 
@@ -47,38 +47,6 @@ public enum Trait {
      */
     public String toString() {
         return name().toLowerCase(Locale.ITALIAN);
-
-    }
-
-    /**
-     * This class collects different Feature's enumerations.
-     */
-    public static final class Feature {
-
-        private Feature() {
-        }
-
-        /***/
-        public enum HairStyle {
-            /***/
-            CURLY, STRAIGHT;
-        }
-        /***/
-        public enum Length {
-            /***/
-            SHORT, LONG;
-        }
-        /***/
-        public enum Color {
-            /***/
-            BLACK, WHITE, BROWN, BLONDE, GREEN;
-        }
-        /***/
-        public enum Gender {
-            /***/
-            MALE, FEMALE;
-        }
-
     }
 
 }

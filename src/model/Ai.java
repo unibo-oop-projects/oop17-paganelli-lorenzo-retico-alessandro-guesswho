@@ -10,7 +10,7 @@ import utilities.Utility;
 /**
  * Utility class that simulates Players' decisions.
  */
-public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
+public final class Ai {
 
     /**
      * Enum representing different levels of ability.
@@ -19,12 +19,10 @@ public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
      */
     public enum Ability {
         /***/
-        BEGINNER(p -> p.getAvailables().size() < 4, 
-                p -> Utility.getRandom(p.getAvailables()), 
+        BEGINNER(p -> p.getAvailables().size() < 4, p -> Utility.getRandom(p.getAvailables()), 
                 p -> Utility.getRandom(p.availableQuestions())),
         /***/
-        ADVANCED(p -> p.getAvailables().size() < 3, 
-                p -> Utility.getRandom(p.getAvailables()), 
+        ADVANCED(p -> p.getAvailables().size() < 3, p -> Utility.getRandom(p.getAvailables()), 
                 p -> findBestQuestion(p));
 
         private final Predicate<Player> guessingCondition;
@@ -86,11 +84,15 @@ public final class Ai { //implements Function<Player, Consumer<GuessWho>> {
                 : controller -> controller.askOpponent(ability.askingFunction().apply(p));
     }
 
+    /*
+     * Given a Player allows to get the best question to ask.
+     * i.e. the one that allows to delete the highest number of Characters
+     */
     private static String findBestQuestion(final Player player) {
         return player.availableQuestions().stream().max((q1, q2) -> Integer.compare(
                 Collections.frequency(player.availableQuestions(), q1), 
                 Collections.frequency(player.availableQuestions(), q2)))
-                .orElseThrow(() -> new IllegalStateException("no question available")); 
+                .orElseThrow(() -> new IllegalStateException("No questions available for this player")); 
     }
 
 }

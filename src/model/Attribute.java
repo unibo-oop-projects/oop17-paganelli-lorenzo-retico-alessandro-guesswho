@@ -10,7 +10,7 @@ public interface Attribute {
     /**
      * Getter method.
      * @return the Trait this attribute describes 
-     *          for instance: HAIRS, BEARD..
+     *          for instance: Hairs, Beard..
      */
     Trait getTrait();
 

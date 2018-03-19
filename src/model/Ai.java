@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import controller.GuessWho;
-import utilities.Utility;
+import utilities.Utilities;
 
 /**
  * Utility class that simulates Players' decisions.
@@ -19,10 +19,10 @@ public final class Ai {
      */
     public enum Ability {
         /***/
-        BEGINNER(p -> p.getAvailables().size() < 4, p -> Utility.getRandom(p.getAvailables()), 
-                p -> Utility.getRandom(p.availableQuestions())),
+        BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
+                p -> Utilities.getRandom(p.availableQuestions())),
         /***/
-        ADVANCED(p -> p.getAvailables().size() < 3, p -> Utility.getRandom(p.getAvailables()), 
+        ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()), 
                 p -> findBestQuestion(p));
 
         private final Predicate<Player> guessingCondition;
@@ -62,7 +62,7 @@ public final class Ai {
      *              the new ability level
      */
     public static void setAbility(final Ability ability) {
-        Utility.requireNonNull(ability);
+        Utilities.requireNonNull(ability);
         Ai.ability = ability;
     }
 
@@ -78,7 +78,7 @@ public final class Ai {
      *              a new move in form of Consumer<GuessWho>
      */
     public static Consumer<GuessWho> nextMove(final Player p) {
-        Utility.requireNonNull(p);
+        Utilities.requireNonNull(p);
         return ability.guessingCondition().test(p) 
                 ? controller -> controller.tryToGuess(ability.guessingFunction().apply(p).getName()) 
                 : controller -> controller.askOpponent(ability.askingFunction().apply(p));

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
 
-import utilities.Utility;
+import utilities.Utilities;
 
 class HandlerImpl extends Handler {
 
@@ -16,7 +16,7 @@ class HandlerImpl extends Handler {
 
     @Override
     public void publish(final LogRecord record) {
-        Utility.requireNonNull(record);
+        Utilities.requireNonNull(record);
         strings.add("Player" + record.getParameters()[0] + ": " + record.getMessage());
     }
 

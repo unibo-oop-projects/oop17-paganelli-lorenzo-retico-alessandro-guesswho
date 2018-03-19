@@ -5,14 +5,15 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+
 /**
  * 
  * An utility class that provides some useful methods.
  *
  */
-public final class Utility {
+public final class Utilities {
 
-    private Utility() {
+    private Utilities() {
     }
     /**
      * Return a random collection's element.
@@ -34,9 +35,30 @@ public final class Utility {
      *              the objects to check
      */
     public static void requireNonNull(final Object...objects) {
-        if (Arrays.stream(objects).anyMatch(obj -> obj == null)) {
+        if (Arrays.stream(objects).anyMatch(obj -> Utilities.isNull(obj))) {
             throw new IllegalArgumentException(Messages.NULL_ARGUMENT);
         }
+    }
+
+    /**
+     * Checks if an object is null or, in case it is a Collection or an Array, contains null elements.
+     * Note that if you are using your own made collection class, this won't work.
+     * @param obj
+     *              the object to check
+     * @return a boolean
+     *              true if the object is or contains null element, false otherwise
+     */
+    public static boolean isNull(final Object obj) {
+        if (obj == null) {
+            return true;
+        }
+        if (obj.getClass().isArray()) {
+            return Arrays.stream((Object[]) obj).anyMatch(elem -> Utilities.isNull(elem));
+        }
+        if (obj.getClass().isAssignableFrom(Collections.class)) {
+            return ((Collection<?>) obj).stream().anyMatch(elem -> Utilities.isNull(elem));
+        }
+        return false;
     }
 
 }

@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import utilities.Utility;
+import utilities.Utilities;
 
 /**
  * Implementation of Character Builder.
@@ -20,7 +20,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder setName(final String name) {
-        Utility.requireNonNull(name);
+        Utilities.requireNonNull(name);
         this.check();
         this.name = name;
         return this;
@@ -31,7 +31,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder add(final Attribute attribute) {
-        Utility.requireNonNull(attribute);
+        Utilities.requireNonNull(attribute);
         if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
             throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
         }

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import utilities.Utility;
+import utilities.Utilities;
 
 /**
  * Implement class for Player.
@@ -28,7 +28,7 @@ public class PlayerImpl implements Player {
      * @param attempts available
      */
     public PlayerImpl(final Set<Character> characters, final Integer attempts) {
-        Utility.requireNonNull(characters, attempts);
+        Utilities.requireNonNull(characters, attempts);
         if (characters.size() < 2 || attempts < 1) {
             throw new IllegalArgumentException("Characters or attempts are less than the minimum to play");
         }
@@ -71,7 +71,7 @@ public class PlayerImpl implements Player {
         if (hasSelected) {
             throw new IllegalStateException("Player has already selected");
         }
-        Utility.requireNonNull(name);
+        Utilities.requireNonNull(name);
         this.checkContains(name);
         this.selected = characters.stream().filter(c -> c.getName().equals(name)).findFirst().get();
         hasSelected = true;
@@ -104,7 +104,7 @@ public class PlayerImpl implements Player {
      */
     @Override
     public void filter(final Attribute attribute, final Boolean b) {
-        Utility.requireNonNull(attribute, b);
+        Utilities.requireNonNull(attribute, b);
         characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
@@ -113,7 +113,7 @@ public class PlayerImpl implements Player {
      */
     @Override
     public void remove(final String name) {
-        Utility.requireNonNull(name);
+        Utilities.requireNonNull(name);
         this.checkContains(name);
         characters.removeIf(character -> character.getName().equals(name));
     }

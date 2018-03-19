@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-import utilities.Utility;
+import utilities.Utilities;
 
 class CharacterImpl implements Character {
 
@@ -12,7 +12,7 @@ class CharacterImpl implements Character {
     private final Set<Attribute> attributes;
 
     CharacterImpl(final String name, final Set<Attribute> attributes) {
-        Utility.requireNonNull(name, attributes);
+        Utilities.requireNonNull(name, attributes);
         if (attributes.isEmpty()) {
             throw new IllegalArgumentException("Characters shall have at least one Attribute");
         }
@@ -32,7 +32,7 @@ class CharacterImpl implements Character {
 
     @Override
     public boolean has(final Attribute attribute) {
-        Utility.requireNonNull(attribute);
+        Utilities.requireNonNull(attribute);
         return attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()) 
                 && attr.getFeatures().containsAll(attribute.getFeatures()));
     }

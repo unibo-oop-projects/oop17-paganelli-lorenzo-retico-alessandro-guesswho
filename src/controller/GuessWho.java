@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 import utilities.Messages;
 import utilities.Pair;
 import utilities.Resources;
-import utilities.Utility;
+import utilities.Utilities;
 import view.PlayerView;
 import view.PlayerViewImpl;
 import model.Player;
@@ -39,7 +39,7 @@ public class GuessWho implements PlayerViewObserver {
 
 
     GuessWho(final Mode mode, final Difficulty difficulty) {
-        Utility.requireNonNull(mode, difficulty);
+        Utilities.requireNonNull(mode, difficulty);
         Ai.setAbility(difficulty.getCpuAbility());
         LOG.addHandler(new HandlerImpl());
         numberOfHumans = mode.getNumberOfHumans();
@@ -55,7 +55,7 @@ public class GuessWho implements PlayerViewObserver {
                   return new Pair<>(player, n + 1 > numberOfHumans ? Optional.empty() : Optional.of(new PlayerViewImpl(difficulty, this, player))); 
                   }).collect(Collectors.toList());
         players.stream().filter(p -> !p.getY().isPresent()).forEach(p -> {
-            final String character = Utility.getRandom(p.getX().getAvailables()).getName();
+            final String character = Utilities.getRandom(p.getX().getAvailables()).getName();
             p.getX().select(character);
             LOG.log(Level.INFO, Messages.HAS_SELECTED + character, getPlayerLabel(p));
         });
@@ -68,7 +68,7 @@ public class GuessWho implements PlayerViewObserver {
      */
     @Override
     public void askOpponent(final String question) {
-        Utility.requireNonNull(question);
+        Utilities.requireNonNull(question);
         actionGUI(currentPlayer, view -> view.setEnabled(false));
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.askPlayer(opponent, question);
@@ -85,7 +85,7 @@ public class GuessWho implements PlayerViewObserver {
      */
     @Override
     public void tryToGuess(final String character) {
-        Utility.requireNonNull(character);
+        Utilities.requireNonNull(character);
         actionGUI(currentPlayer, view -> view.setEnabled(false));
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.hasGuessed(opponent, character);
@@ -107,7 +107,7 @@ public class GuessWho implements PlayerViewObserver {
      */
     @Override
     public synchronized void hasSelected(final String character, final Player player) {
-       Utility.requireNonNull(character, player);
+       Utilities.requireNonNull(character, player);
        if (numberOfHumansReady == numberOfHumans) {
            throw new IllegalStateException("All Human Players has yet selected its player");
        }

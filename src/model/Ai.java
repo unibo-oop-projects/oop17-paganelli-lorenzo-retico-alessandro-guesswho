@@ -4,7 +4,8 @@ import java.util.Collections;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import controller.GuessWho;
+import controller.GuessWhoController;
+import utilities.Messages;
 import utilities.Utilities;
 
 /**
@@ -74,13 +75,13 @@ public final class Ai {
      *              in case of null argument
      * @param p
      *              the Player that Ai replaces
-     * @return Consumer<GuessWho>
-     *              a new move in form of Consumer<GuessWho>
+     * @return Consumer<GuessWhoController>
+     *              a new move in form of Consumer<GuessWhoController>
      */
-    public static Consumer<GuessWho> nextMove(final Player p) {
+    public static Consumer<GuessWhoController> nextMove(final Player p) {
         Utilities.requireNonNull(p);
         return ability.guessingCondition().test(p) 
-                ? controller -> controller.tryToGuess(ability.guessingFunction().apply(p).getName()) 
+                ? controller -> controller.askOpponent(Messages.CHARACTER_QUESTION + ability.guessingFunction().apply(p).getName() + Messages.QUESTION_SUFFIX) 
                 : controller -> controller.askOpponent(ability.askingFunction().apply(p));
     }
 

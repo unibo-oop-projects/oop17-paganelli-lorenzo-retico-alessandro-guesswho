@@ -3,21 +3,25 @@ package controller;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
+import controller.GuessWhoController.PlayerName;
 
 import utilities.Utilities;
 
 class HandlerImpl extends Handler {
 
     private final List<String> strings = new LinkedList<>();
+    private final Map<PlayerName, String> players = new HashMap<>();
 
     @Override
     public void publish(final LogRecord record) {
         Utilities.requireNonNull(record);
-        strings.add("Player" + record.getParameters()[0] + ": " + record.getMessage());
+        strings.add(players.get(record.getParameters()[0]) + ": " + record.getMessage());
     }
 
     @Override
@@ -35,5 +39,8 @@ class HandlerImpl extends Handler {
         }
         flush();
     }
-
+    public void setPlayer(final PlayerName player, final String name) {
+        Utilities.requireNonNull(player, name);
+        players.put(player, name);
+    }
 }

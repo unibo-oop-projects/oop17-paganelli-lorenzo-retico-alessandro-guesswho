@@ -12,8 +12,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import controller.Difficulty;
-import controller.GuessWho;
+import controller.GuessWhoController;
 import model.Player;
+import utilities.Messages;
 /**
  * 
  * PlayerView's implementation.
@@ -26,7 +27,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      */
     private static final long serialVersionUID = 3357417883056518740L;
     private final Difficulty difficulty;
-    private final GuessWho observer;
+    private final GuessWhoController observer;
     private final Player player;
     private Set<JButton> characters;
     private Set<JButton> questions;
@@ -37,7 +38,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @param observer the game's observer
      * @param player the relative player
      */
-    public PlayerViewImpl(final Difficulty difficulty, final GuessWho observer, final Player player) {
+    public PlayerViewImpl(final Difficulty difficulty, final GuessWhoController observer, final Player player) {
+        super();
         final JPanel south = new JPanel(new FlowLayout());
         final JPanel center = new JPanel(new FlowLayout());
         this.difficulty = difficulty;
@@ -46,18 +48,23 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         characters = player.getAvailables().stream().map(c -> new JButton(c.getName())).collect(Collectors.toSet());
         characters.forEach(b -> b.addActionListener(e -> {
             if (hasSelected) {
-                observer.tryToGuess(b.getText());
+                setEnabled(false);
+                observer.askOpponent(Messages.CHARACTER_QUESTION + b.getText() + Messages.QUESTION_SUFFIX);
             } else {
                 characterSelected(b.getText());
             }
         }));
         questions = player.availableQuestions().stream().map(q -> new JButton(q)).collect(Collectors.toSet());
-        questions.forEach(b -> b.addActionListener(e -> observer.askOpponent(b.getText())));
+        questions.forEach(b -> b.addActionListener(e -> {
+            setEnabled(false);
+            observer.askOpponent(b.getText());
+        }));
         questions.forEach(q -> q.setEnabled(false));
         characters.forEach(c -> center.add(c));
         questions.forEach(q -> south.add(q));
         this.getContentPane().add(BorderLayout.SOUTH, south);
         this.getContentPane().add(BorderLayout.CENTER, center);
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.dispose();
         this.pack();
         this.setVisible(true);
@@ -103,7 +110,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         characters.forEach(b -> b.setEnabled(false));
         hasSelected = true;
         player.select(name);
-        observer.hasSelected(name, player);
+        observer.select(name, player);
     }
     /**
      * {@inheritDoc}

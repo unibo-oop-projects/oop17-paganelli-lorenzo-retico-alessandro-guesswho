@@ -27,12 +27,12 @@ public final class ControllerFactory {
      * @param controller .
      * @return .
      */
-    public PlayerController withView(final Set<Character> characters, final Difficulty difficulty, final GuessWho controller) {
+    public PlayerController withView(final Set<Character> characters, final Difficulty difficulty, final GuessWhoController controller) {
         return new BasicPlayerController(new PlayerImpl(characters, difficulty.getAttempts())) {
 
             private final PlayerView view = new PlayerViewImpl(difficulty, controller, super.getPlayer());
             @Override
-            public void play(final GuessWho controller) {
+            public void play(final GuessWhoController controller) {
                 view.setEnabled(true);
             }
             @Override
@@ -47,11 +47,10 @@ public final class ControllerFactory {
                 super.registerAnswer(question, answer);
                 view.showMessage(question.concat(EMPTY_LINE + (answer ? YES : NO)));
                 view.update();
-                view.setEnabled(false);
             }
             @Override
             public void endGame(final Status status) {
-                view.showMessage("you " + status.name());
+                view.gameFinished("you " + status.name());
             }
         };
     }
@@ -61,7 +60,7 @@ public final class ControllerFactory {
         private final Player player;
         private boolean hasGuessed;
 
-        BasicPlayerController(final Player p) {
+       BasicPlayerController(final Player p) {
             Utilities.requireNonNull(p);
             player = p;
         }
@@ -70,7 +69,7 @@ public final class ControllerFactory {
             return player;
         }
         @Override
-        public void play(final GuessWho controller) {
+        public void play(final GuessWhoController controller) {
             Utilities.requireNonNull(controller);
             Ai.nextMove(player).accept(controller);
         }
@@ -103,6 +102,11 @@ public final class ControllerFactory {
         }
         @Override
         public void endGame(final Status status) {
+        }
+
+        @Override
+        public int getRemainingAttempts() {
+            return player.getRemainingAttempts();
         }
 
         private String nameFromQuestion(final String question) {

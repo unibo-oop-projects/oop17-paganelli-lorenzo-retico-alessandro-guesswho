@@ -13,7 +13,7 @@ public interface PlayerController {
     /**
      * @param controller .
      */
-    void play(GuessWho controller);
+    void play(GuessWhoController controller);
     /**
      * @param name .
      */
@@ -36,5 +36,10 @@ public interface PlayerController {
      * @param status .
      */
     void endGame(Status status);
+    /**
+     * 
+     * @return number of remaining attempts
+     */
+    int getRemainingAttempts();
 
 }

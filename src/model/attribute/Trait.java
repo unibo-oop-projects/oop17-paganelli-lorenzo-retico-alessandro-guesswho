@@ -1,12 +1,8 @@
-package model;
+package model.attribute;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
+import static model.attribute.Feature.*;
 import utilities.ToString;
-import static model.Feature.*;
 
 /**
  * Enum representing possible Traits, each one has a Set of possible Features.

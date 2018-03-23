@@ -1,4 +1,4 @@
-package model;
+package model.attribute;
 
 /**
  * Collects all the supported features.

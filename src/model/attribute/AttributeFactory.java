@@ -1,20 +1,17 @@
-package model;
+package model.attribute;
 
 import java.util.stream.Collectors;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
 import utilities.Messages;
 
 /**
- * Utility class for Attributes.
+ * Factory for Attributes.
  * Note that there is no way to include Features that do not belong to the Trait you are describing,
  * in that case an IllegalArgumentException will be thrown.
  */
-public final class Attributes {
+public final class AttributeFactory {
 
-    private Attributes() {
+    private AttributeFactory() {
     }
 
     /**
@@ -25,7 +22,7 @@ public final class Attributes {
      *              the features of the Attribute
      * @return the Attribute 
      */
-    public static Attribute build(final Trait trait, final Set<Enum<?>> features) {
+    public static Attribute from(final Trait trait, final Set<Enum<?>> features) {
         return new AttributeImpl(trait, features);
     }
 
@@ -37,18 +34,18 @@ public final class Attributes {
      *              the features of the Attribute
      * @return the Attribute 
      */
-    public static Attribute build(final Trait trait, final Enum<?>... features) {
-        return Attributes.build(trait, new HashSet<>(Arrays.asList(features)));
+    public static Attribute from(final Trait trait, final Enum<?>... features) {
+        return AttributeFactory.from(trait, new HashSet<>(Arrays.asList(features)));
     }
 
     /**
-     * Allows to get an Attribute from a question.
+     * Allows to get an Attribute from the String representation of a question.
      * @param question
-     *              the question
-     * @return the Attribute the question represents
+     *              the String representing the question
+     * @return the Attribute
      */
     public static Attribute fromQuestion(final String question) {
-        return Attributes.valueOf(question.replace(Messages.QUESTION_SUFFIX, "")
+        return AttributeFactory.fromString(question.replace(Messages.QUESTION_SUFFIX, "")
                 .replace(Messages.QUESTION_PREFIX, "")
                 .replace(Messages.GENDER_QUESTION_PREFIX, ""));
     }
@@ -56,18 +53,18 @@ public final class Attributes {
     /**
      * Allows to get an Attribute from a String, words order does not matter.
      * @throws IllegalArgumentException 
-     *              in case the String does not match with any Attribute
+     *              in case the String is not an Attribute
      * @param string
      *              the String representing the Attribute
      * @return the Attribute
      */
-    public static Attribute valueOf(final String string) {
+    public static Attribute fromString(final String string) {
         switch (string) {
-            case "male" : return Attributes.build(Trait.GENDER, Feature.Gender.MALE);
-            case "female" : return Attributes.build(Trait.GENDER, Feature.Gender.FEMALE);
+            case "male" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE);
+            case "female" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.FEMALE);
             default : 
-                final Trait trait = Attributes.getTrait(string); 
-                return Attributes.build(trait, Attributes.getFeatures(string, trait));
+                final Trait trait = AttributeFactory.getTrait(string); 
+                return AttributeFactory.from(trait, AttributeFactory.getFeatures(string, trait));
         }
     }
 

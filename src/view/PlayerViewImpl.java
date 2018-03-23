@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 
 import controller.Difficulty;
 import controller.GuessWho;
-import model.Player;
+import model.player.Player;
 /**
  * 
  * PlayerView's implementation.
@@ -51,7 +51,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
                 characterSelected(b.getText());
             }
         }));
-        questions = player.availableQuestions().stream().map(q -> new JButton(q)).collect(Collectors.toSet());
+        questions = player.availableQuestions().stream().map(q -> new JButton(q.toString())).collect(Collectors.toSet());
         questions.forEach(b -> b.addActionListener(e -> observer.askOpponent(b.getText())));
         questions.forEach(q -> q.setEnabled(false));
         characters.forEach(c -> center.add(c));
@@ -69,7 +69,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     @Override
     public void update() {
         if (difficulty == Difficulty.NORMAL) {
-            final List<String> remainingQuestions = player.availableQuestions();
+            final List<String> remainingQuestions = player.availableQuestions().stream().map(q -> q.toString()).collect(Collectors.toList());
             questions = questions.stream().filter(b -> remainingQuestions.contains(b.getText())).collect(Collectors.toSet());
         }
         final Set<String> remainingCharacters = player.getAvailables().stream().map(c -> c.getName()).collect(Collectors.toSet());

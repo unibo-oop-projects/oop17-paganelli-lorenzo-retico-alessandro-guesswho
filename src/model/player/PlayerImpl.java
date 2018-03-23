@@ -1,33 +1,20 @@
-package model;
+package model.player;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
-
+import model.attribute.Attribute;
+import model.character.Character;
+import model.question.Question;
 import utilities.Utilities;
 
-/**
- * Implement class for Player.
- */
-public class PlayerImpl implements Player {
+class PlayerImpl implements Player {
 
     private Character selected;
     private final Set<Character> characters;
     private int remainingAttempts;
     private boolean hasSelected;
 
-    /**
-     * Allows to create a Player given a Set of Characters and a number of attempts.
-     * @throws IllegalArgumentException 
-     *                  in case of null argument or
-     *                  in case the characters are less than the minimum to play, i.e. 2 or
-     *                  in case the attempts are less than the minimum to play, i.e. 1
-     * @param characters to play with
-     * @param attempts available
-     */
-    public PlayerImpl(final Set<Character> characters, final Integer attempts) {
+    PlayerImpl(final Set<Character> characters, final Integer attempts) {
         Utilities.requireNonNull(characters, attempts);
         if (characters.size() < 2 || attempts < 1) {
             throw new IllegalArgumentException("Characters or attempts are less than the minimum to play");
@@ -36,9 +23,6 @@ public class PlayerImpl implements Player {
         this.remainingAttempts = attempts;
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public Character getSelected() {
         if (!hasSelected) {
@@ -47,25 +31,16 @@ public class PlayerImpl implements Player {
         return this.selected;
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public Set<Character> getAvailables() {
         return Collections.unmodifiableSet(characters);
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public int getRemainingAttempts() {
         return this.remainingAttempts;
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public void select(final String name) {
         if (hasSelected) {
@@ -77,20 +52,14 @@ public class PlayerImpl implements Player {
         hasSelected = true;
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
-    public List<String> availableQuestions() {
+    public List<Question> availableQuestions() {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
-                .flatMap(attribute -> attribute.toQuestions().stream())
-                .filter(question -> characters.stream().anyMatch(c -> !c.has(Attributes.fromQuestion(question))))
+                .flatMap(attribute -> attribute.possibleQuestions().stream())
+                .filter(question -> characters.stream().anyMatch(c -> !c.has(question.toAttribute())))
                 .collect(Collectors.toList());
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public void decreaseAttempts() {
         if (remainingAttempts == 0) {
@@ -99,29 +68,17 @@ public class PlayerImpl implements Player {
         this.remainingAttempts--;
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public void filter(final Attribute attribute, final Boolean b) {
         Utilities.requireNonNull(attribute, b);
         characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
-    /**
-     * @inheritDoc
-     */
     @Override
     public void remove(final String name) {
         Utilities.requireNonNull(name);
         this.checkContains(name);
         characters.removeIf(character -> character.getName().equals(name));
-    }
-
-    /***/
-    @Override
-    public String toString() {
-        return "player";
     }
 
     private void checkContains(final String name) {

@@ -17,11 +17,12 @@ import utilities.Resources;
 import utilities.Utilities;
 import view.PlayerView;
 import view.PlayerViewImpl;
-import model.Player;
-import model.PlayerImpl;
-import model.Ai;
-import model.Attributes;
-import model.Character;
+import model.ai.Ai;
+import model.attribute.AttributeFactory;
+import model.character.Character;
+import model.player.Player;
+import model.player.PlayerImpl;
+import model.question.Question;
 /**
  * 
  * PlayerViewObserver's implementation.
@@ -73,7 +74,7 @@ public class GuessWho implements PlayerViewObserver {
         final Pair<Player, Optional<PlayerView>> opponent = rounds.next();
         final boolean answer = this.askPlayer(opponent, question);
         actionGUI(currentPlayer, view -> view.showMessage(question.concat(Messages.EMPTY_LINE + (answer ? Messages.YES : Messages.NO)))); 
-        currentPlayer.getX().filter(Attributes.fromQuestion(question), answer);
+        currentPlayer.getX().filter(AttributeFactory.fromQuestion(question), answer);
         actionGUI(currentPlayer, view -> view.update());
         LOG.log(Level.INFO, question, getPlayerLabel(currentPlayer));
         LOG.log(Level.INFO, answer ? Messages.YES : Messages.NO, getPlayerLabel(opponent));
@@ -156,7 +157,7 @@ public class GuessWho implements PlayerViewObserver {
     }
 
     private boolean askPlayer(final Pair<Player, Optional<PlayerView>> player, final String question) {
-        final boolean answer = player.getX().getSelected().has(Attributes.fromQuestion(question));
+        final boolean answer = player.getX().getSelected().has(AttributeFactory.fromQuestion(question));
         actionGUI(player, view -> checkAnswer(player, view.showQuestion(question), answer));
         return answer;
     }
@@ -178,6 +179,11 @@ public class GuessWho implements PlayerViewObserver {
     private String getPlayerLabel(final Pair<Player, Optional<PlayerView>> player) {
       final String number = player1.equals(player.getX()) ? "1" : "2";
       return number + (player.getY().isPresent() ? "[HumanPlayer]" : "[CPU]");
+    }
+    @Override
+    public void askOpponent(Question question) {
+        // TODO Auto-generated method stub
+        
     }
 
 }

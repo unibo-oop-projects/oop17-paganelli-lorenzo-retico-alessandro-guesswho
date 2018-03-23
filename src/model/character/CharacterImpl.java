@@ -1,9 +1,8 @@
-package model;
+package model.character;
 
-import java.util.Collections;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
+import model.attribute.Attribute;
 import utilities.Utilities;
 
 class CharacterImpl implements Character {

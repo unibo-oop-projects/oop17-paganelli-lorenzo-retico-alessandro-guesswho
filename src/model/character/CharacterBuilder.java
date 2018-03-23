@@ -1,4 +1,6 @@
-package model;
+package model.character;
+
+import model.attribute.Attribute;
 
 /**
  * Modeling interface for Character Builder.

@@ -1,6 +1,7 @@
 package controller;
 
-import model.Player;
+import model.player.Player;
+import model.question.Question;
 
 /**
  * 
@@ -13,7 +14,7 @@ public interface PlayerViewObserver {
      * @param question the question
      * @throws IllegalArgumentException in case of null argument
      */
-    void askOpponent(String question);
+    void askOpponent(Question question);
     /**
      * Try to guess opponent's character.
      * @param character the character the player thinks is the opponent's character

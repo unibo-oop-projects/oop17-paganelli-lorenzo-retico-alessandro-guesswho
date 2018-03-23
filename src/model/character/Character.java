@@ -1,9 +1,11 @@
-package model;
+package model.character;
 
 import java.util.Set;
+import model.attribute.Attribute;
 
 /**
  * Modeling interface for a Character, composed by a Name and a Set of Attribute.
+ * Characters can be obtained using CharacterBuilder.
  */
 public interface Character {
 

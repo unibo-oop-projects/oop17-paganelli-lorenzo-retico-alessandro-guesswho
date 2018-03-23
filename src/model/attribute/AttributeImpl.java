@@ -1,15 +1,9 @@
-package model;
+package model.attribute;
 
-import java.util.Collections;
-import java.util.Set;
+import java.util.*;
+import model.question.*;
+import utilities.*;
 import java.util.stream.Collectors;
-
-import utilities.Messages;
-import utilities.ToString;
-import utilities.Utilities;
-
-import java.util.Locale;
-import java.util.Objects;
 
 class AttributeImpl implements Attribute {
 
@@ -36,17 +30,13 @@ class AttributeImpl implements Attribute {
     }
 
     @Override
-    public Set<String> toQuestions() {
-        return features.stream().map(feature -> 
-                (trait.equals(Trait.GENDER) ? Messages.GENDER_QUESTION_PREFIX : Messages.QUESTION_PREFIX) 
-                + this.getArticle() + feature.toString().toLowerCase(Locale.ITALIAN) 
-                + (trait.equals(Trait.GENDER) ? "" : (" " + trait.toString())) + Messages.QUESTION_SUFFIX)
-                .collect(Collectors.toSet());
+    public Set<Question> possibleQuestions() {
+        return features.stream().map(feature -> QuestionFactory.from(trait, feature)).collect(Collectors.toSet());
     }
 
     @Override
     public String toString() {
-        return this.getArticle() + features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
+        return features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
                 .collect(Collectors.joining(", ")) + " " + trait.toString();
     }
 
@@ -59,12 +49,6 @@ class AttributeImpl implements Attribute {
     public boolean equals(final Object obj) {
         return obj instanceof Attribute ? trait.equals(((Attribute) obj).getTrait()) 
                 && features.equals(((Attribute) obj).getFeatures()) : false;
-    }
-
-    private String getArticle() {
-        return trait.getDeclaringClass().isAnnotationPresent(ToString.class)
-                ? trait.getDeclaringClass().getAnnotation(ToString.class).article() + " "
-                : "";
     }
 
 }

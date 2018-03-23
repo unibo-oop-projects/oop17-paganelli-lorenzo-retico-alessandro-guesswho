@@ -1,15 +1,19 @@
-package model;
+package model.player;
 
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import model.attribute.Attribute;
+import model.character.Character;
+import model.question.Question;
 
 /**
  * Modeling interface for a Player.
+ * Players can be obtained using PlayerBuilder.
  */
 public interface Player {
 
     /**
      * Getter method.
+     * @throws IllegalStateException in case the Player has not selected yet
      * @return the Character selected by the Player
      */
     Character getSelected();
@@ -31,7 +35,8 @@ public interface Player {
      * @throws IllegalStateException 
      *              in case the Character has already been selected
      *         IllegalArgumentException 
-     *              in case of null argument or if the name does not match any Character
+     *              in case of null argument or 
+     *              in case the name does not match any Character
      * @param name 
      *              the Character's name
      */
@@ -42,7 +47,7 @@ public interface Player {
      * Note that some questions may appear several times
      * @return a List of String, each one a possible question
      */
-    List<String> availableQuestions();
+    List<Question> availableQuestions();
 
     /**
      * Allows to decrease the number of remaining attempts.

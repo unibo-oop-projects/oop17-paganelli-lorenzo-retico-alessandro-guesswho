@@ -1,6 +1,6 @@
 package controller;
 
-import model.Ai.Ability;
+import model.ai.Ability;
 
 /**
  * An enumeration representing different game's difficulties.

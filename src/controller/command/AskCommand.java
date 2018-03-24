@@ -1,6 +1,6 @@
 package controller.command;
 
-import controller.Controller;
+import controller.PlayerViewObserver;
 import model.question.Question;
 import utilities.Utilities;
 
@@ -24,7 +24,7 @@ public class AskCommand implements Command {
      * @inheritDoc
      */
     @Override
-    public void execute(final Controller controller) {
+    public void execute(final PlayerViewObserver controller) {
         controller.askOpponent(question);
     }
 

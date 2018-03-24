@@ -4,9 +4,8 @@ import controller.*;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
-import view.PlayerViewImpl2;
 import view.PlayerView;
-
+import view.PlayerViewImpl;
 import static utilities.Messages.*;
 
 /**
@@ -20,14 +19,14 @@ public class HumanController extends AbstractPlayerController implements PlayerC
      * @param diff .
      * @param controller .
      */
-    public HumanController(final Difficulty diff, final Controller controller) {
+    public HumanController(final Difficulty diff, final PlayerViewObserver controller) {
         this(diff, new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.demoPack()).build(), 
                 controller);
     }
 
-    HumanController(final Difficulty diff, final Player player, final Controller controller) {
+    HumanController(final Difficulty diff, final Player player, final PlayerViewObserver controller) {
         super(player);
-        view = new PlayerViewImpl2(diff, controller, player);
+        view = new PlayerViewImpl(diff, controller, player);
         view.showMessage("please select your character");
     }
 
@@ -35,7 +34,7 @@ public class HumanController extends AbstractPlayerController implements PlayerC
      * @inheritDoc
      */
     @Override
-    public void play(final Controller controller) {
+    public void play(final PlayerViewObserver controller) {
         view.setEnabled(true);
     }
 

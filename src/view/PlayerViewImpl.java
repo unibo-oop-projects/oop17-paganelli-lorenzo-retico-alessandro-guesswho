@@ -1,19 +1,15 @@
 package view;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.util.List;
-import java.util.Set;
+import java.awt.*;
+import java.util.*;
 import java.util.stream.Collectors;
-
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-
+import java.util.List;
+import javax.swing.*;
 import controller.Difficulty;
-import controller.GuessWho;
 import model.player.Player;
+import model.question.Question;
+import controller.PlayerViewObserver;
+
 /**
  * 
  * PlayerView's implementation.
@@ -26,10 +22,10 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      */
     private static final long serialVersionUID = 3357417883056518740L;
     private final Difficulty difficulty;
-    private final GuessWho observer;
+    private final PlayerViewObserver observer;
     private final Player player;
     private Set<JButton> characters;
-    private Set<JButton> questions;
+    private Set<QuestionButton> questions;
     private boolean hasSelected;
     /**
      * PlayerViewImpl's constructor.
@@ -37,7 +33,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @param observer the game's observer
      * @param player the relative player
      */
-    public PlayerViewImpl(final Difficulty difficulty, final GuessWho observer, final Player player) {
+    public PlayerViewImpl(final Difficulty difficulty, final PlayerViewObserver observer, final Player player) {
+        super();
         final JPanel south = new JPanel(new FlowLayout());
         final JPanel center = new JPanel(new FlowLayout());
         this.difficulty = difficulty;
@@ -46,18 +43,25 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         characters = player.getAvailables().stream().map(c -> new JButton(c.getName())).collect(Collectors.toSet());
         characters.forEach(b -> b.addActionListener(e -> {
             if (hasSelected) {
-                observer.tryToGuess(b.getText());
+                setEnabled(false);
+                observer.guessCharacter(b.getText());
             } else {
                 characterSelected(b.getText());
             }
         }));
-        questions = player.availableQuestions().stream().map(q -> new JButton(q.toString())).collect(Collectors.toSet());
-        questions.forEach(b -> b.addActionListener(e -> observer.askOpponent(b.getText())));
+        questions = player.availableQuestions().stream().map(q -> new QuestionButton(q)).collect(Collectors.toSet());
+        questions.forEach(b -> b.addActionListener(e -> observer.askOpponent(b.getQuestion())));
+        questions = player.availableQuestions().stream().map(q -> new QuestionButton(q)).collect(Collectors.toSet());
+        questions.forEach(b -> b.addActionListener(e -> {
+            setEnabled(false);
+            observer.askOpponent(b.getQuestion());
+        }));
         questions.forEach(q -> q.setEnabled(false));
         characters.forEach(c -> center.add(c));
         questions.forEach(q -> south.add(q));
         this.getContentPane().add(BorderLayout.SOUTH, south);
         this.getContentPane().add(BorderLayout.CENTER, center);
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.dispose();
         this.pack();
         this.setVisible(true);
@@ -69,8 +73,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     @Override
     public void update() {
         if (difficulty == Difficulty.NORMAL) {
-            final List<String> remainingQuestions = player.availableQuestions().stream().map(q -> q.toString()).collect(Collectors.toList());
-            questions = questions.stream().filter(b -> remainingQuestions.contains(b.getText())).collect(Collectors.toSet());
+            final List<Question> remainingQuestions = player.availableQuestions().stream().collect(Collectors.toList());
+            questions = questions.stream().filter(b -> remainingQuestions.contains(b.getQuestion())).collect(Collectors.toSet());
         }
         final Set<String> remainingCharacters = player.getAvailables().stream().map(c -> c.getName()).collect(Collectors.toSet());
         characters = characters.stream().filter(b -> remainingCharacters.contains(b.getText())).collect(Collectors.toSet());
@@ -103,7 +107,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         characters.forEach(b -> b.setEnabled(false));
         hasSelected = true;
         player.select(name);
-        observer.hasSelected(name, player);
+        observer.select(player, name);
     }
     /**
      * {@inheritDoc}
@@ -113,4 +117,23 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         JOptionPane.showMessageDialog(this, message, "Game is finished", JOptionPane.CLOSED_OPTION);
         this.setVisible(false);
     }
+
+    static class QuestionButton extends JButton {
+
+        /***/
+        private static final long serialVersionUID = 1L;
+
+        private final Question question;
+
+        QuestionButton(final Question question) {
+            super(question.toString());
+            this.question = question;
+        }
+
+        public Question getQuestion() {
+            return question;
+        }
+
+    }
+
 }

@@ -24,7 +24,7 @@ public interface PlayerController {
     /**
      * @param controller .
      */
-    void play(Controller controller);
+    void play(PlayerViewObserver controller);
 
     /**
      * @param question .

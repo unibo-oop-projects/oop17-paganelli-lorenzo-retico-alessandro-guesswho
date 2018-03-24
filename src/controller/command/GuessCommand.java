@@ -1,7 +1,7 @@
 package controller.command;
 
 import utilities.Utilities;
-import controller.Controller;
+import controller.PlayerViewObserver;
 import model.character.Character;
 
 /**
@@ -24,7 +24,7 @@ public class GuessCommand implements Command {
      * @inheritDoc
      */
     @Override
-    public void execute(final Controller controller) {
+    public void execute(final PlayerViewObserver controller) {
         controller.guessCharacter(character.getName());
     }
 

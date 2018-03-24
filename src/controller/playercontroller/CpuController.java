@@ -25,7 +25,7 @@ public class CpuController extends AbstractPlayerController implements PlayerCon
      * @inheritDoc
      */
     @Override
-    public void play(final Controller controller) {
+    public void play(final PlayerViewObserver controller) {
         Utilities.requireNonNull(controller);
         new Ai(cpuAbility).apply(getPlayer()).execute(controller);
     }

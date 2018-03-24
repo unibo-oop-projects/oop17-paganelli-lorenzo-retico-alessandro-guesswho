@@ -1,6 +1,6 @@
 package controller.playercontroller;
 
-import controller.Controller;
+import controller.PlayerViewObserver;
 import model.player.Player;
 import model.question.Question;
 import utilities.Utilities;
@@ -17,7 +17,7 @@ abstract class AbstractPlayerController implements PlayerController {
     }
 
     @Override
-    public abstract void play(Controller controller);
+    public abstract void play(PlayerViewObserver controller);
 
     @Override
     public boolean ask(final Question question) {

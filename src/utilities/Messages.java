@@ -64,6 +64,30 @@ public final class Messages {
 
     /***/
     public static final String NULL_ARGUMENT = "null argument";
+    /**
+     * A string representing the game's exit.
+     */
+    public static final String EXIT = "has left the game";
+    /**
+     * A string representing the selecting message.
+     */
+    public static final String SELECT = "Please select your character";
+    /**
+     * A string representing question dialog's title.
+     */
+    public static final String OPPONTENT_ASK = "Opponent's question";
+    /**
+     * A string representing message dialog's title.
+     */
+    public static final String MESSAGE = "Message";
+    /**
+     * A string representing ok.
+     */
+    public static final String OK = "Ok";
+    /**
+     * A string representing game ending.
+     */
+    public static final String GAME_FINISHED = "Game finished";
 
     private Messages() {
     }

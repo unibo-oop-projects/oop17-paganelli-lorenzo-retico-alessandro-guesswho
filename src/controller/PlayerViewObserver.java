@@ -1,6 +1,6 @@
 package controller;
 
-import model.player.Player;
+import controller.playercontroller.PlayerController;
 import model.question.Question;
 
 /**
@@ -18,6 +18,7 @@ public interface PlayerViewObserver {
     /**
      * Allows to try to guess by giving a Character's name.
      * @param name the name
+     * @throws IllegalArgumentException in case of null argument
      */
     void guessCharacter(String name);
 
@@ -26,8 +27,18 @@ public interface PlayerViewObserver {
      * @param characterName the name of the character selected
      * @param player the player that has selected the character
      * @throws IllegalArgumentException in case of null argument
-     * @throws IllegalStateException in case all Human Players has yet selected its player
      */
-    void select(Player player, String characterName);
+    void select(PlayerController player, String characterName);
+
+    /**
+     * Players communicate that has left the game.
+     * @param player the player that has left the game
+     */
+    void close(PlayerController player);
+
+    /**
+     * Players communicate that has close their windows.
+     */
+    void finish();
 
 }

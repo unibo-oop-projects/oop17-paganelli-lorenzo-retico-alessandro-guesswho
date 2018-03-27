@@ -14,9 +14,10 @@ public class CpuController extends AbstractPlayerController implements PlayerCon
 
     /**
      * @param difficulty .
+     * @param controller .
      */
-    public CpuController(final Difficulty difficulty) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build());
+    public CpuController(final Difficulty difficulty, final PlayerViewObserver controller) {
+        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build(), controller);
         this.cpuAbility = difficulty.getCpuAbility();
         super.getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
     }
@@ -25,9 +26,8 @@ public class CpuController extends AbstractPlayerController implements PlayerCon
      * @inheritDoc
      */
     @Override
-    public void play(final PlayerViewObserver controller) {
-        Utilities.requireNonNull(controller);
-        new Ai(cpuAbility).apply(getPlayer()).execute(controller);
+    public void play() {
+        new Ai(cpuAbility).apply(getPlayer()).execute(getController());
     }
 
 }

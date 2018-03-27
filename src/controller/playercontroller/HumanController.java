@@ -1,12 +1,17 @@
 package controller.playercontroller;
 
 import controller.*;
+import controller.command.Command;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
 import view.PlayerView;
 import view.PlayerViewImpl;
 import static utilities.Messages.*;
+
+import java.lang.reflect.InvocationTargetException;
+
+import javax.swing.SwingUtilities;
 
 /**
  * 
@@ -25,70 +30,96 @@ public class HumanController extends AbstractPlayerController implements PlayerC
     }
 
     HumanController(final Difficulty diff, final Player player, final PlayerViewObserver controller) {
-        super(player);
-        view = new PlayerViewImpl(diff, controller, player);
-        view.showMessage("please select your character");
+        super(player, controller);
+        view = new PlayerViewImpl(diff, this, player);
+        SwingUtilities.invokeLater(() -> view.showMessage(SELECT));
     }
 
     /**
+     *
      * @inheritDoc
      */
     @Override
-    public void play(final PlayerViewObserver controller) {
-        view.setEnabled(true);
+    public void play() throws InvocationTargetException, InterruptedException {
+        SwingUtilities.invokeAndWait(() -> view.setEnabled(true));
     }
 
     /**
-     * @inheritDoc
+     * 
+     *@{inheritDoc}
+     *
      */
     @Override
-    public boolean ask(final Question question) {
-        if (view.showQuestion(question.toString()) != super.ask(question)) {
-            view.showMessage(LIAR);
+    public boolean ask(final Question question) throws InvocationTargetException, InterruptedException {
+        final Answer answer = new Answer();
+        SwingUtilities.invokeAndWait(() -> {
+            answer.setAnswer(view.showQuestion(question.toString()));
+        });
+        if (answer.isTrue() != super.ask(question)) {
+            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
         }
         return super.ask(question);
     }
 
     /**
-     * @param name .
-     * @return .
+     * 
+     * @{inheritDoc}
+     * 
      */
-    public boolean guess(final String name) {
-        if (view.showQuestion(CHARACTER_QUESTION + name + QUESTION_SUFFIX) != super.guess(name)) {
-            view.showMessage(LIAR);
+    @Override
+    public boolean guess(final String name) throws InvocationTargetException, InterruptedException {
+        final Answer answer = new Answer();
+        SwingUtilities.invokeAndWait(() -> answer.setAnswer(view.showQuestion(CHARACTER_QUESTION + name + QUESTION_SUFFIX)));
+        if (answer.isTrue() != super.guess(name)) {
+            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
         }
         return super.guess(name);
     }
 
     /**
-     * @param question . 
-     * @param answer .
+     *
+     *@{inheritDoc}
+     *
      */
-    public void registerAnswer(final Question question, final boolean answer) {
+    @Override
+    public void registerAnswer(final Question question, final boolean answer) throws InvocationTargetException, InterruptedException {
         super.registerAnswer(question, answer);
-        this.registerView(answer);
+        SwingUtilities.invokeAndWait(() -> this.registerView(answer));
     }
 
     /**
-     * @param name .
-     * @param answer .
+     *
+     *@{inheritDoc}
+     *
      */
-    public void registerAnswer(final String name, final boolean answer) {
+    @Override
+    public void registerAnswer(final String name, final boolean answer) throws InvocationTargetException, InterruptedException {
         super.registerAnswer(name, answer);
-        this.registerView(answer);
+        SwingUtilities.invokeAndWait(() -> this.registerView(answer));
     }
 
     /**
-     * @param status .
+     * 
+     * @{inheritDoc}
+     * 
      */
-    public void endGame(final Status status) {
-        view.showMessage(status.toString());
+    @Override
+    public void endGame(final Status status) throws InvocationTargetException, InterruptedException {
+        SwingUtilities.invokeAndWait(() -> view.gameFinished(status.toString()));
+        getController().finish();
+    }
+    /**
+     * Executes the command.
+     * @param command the command to execute.
+     */
+    public void execute(final Command command) {
+        SwingUtilities.invokeLater(() -> view.setEnabled(false));
+        new Thread(() -> command.execute(getController())).start();
     }
 
     private void registerView(final boolean answer) {
-        view.showMessage(answer ? "yes" : "no");
+        view.showMessage(answer ? YES : NO);
         view.update();
-        view.setEnabled(false);
     }
 
 }

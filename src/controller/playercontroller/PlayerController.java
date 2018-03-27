@@ -1,6 +1,7 @@
 package controller.playercontroller;
 
-import controller.*;
+import java.lang.reflect.InvocationTargetException;
+
 import model.player.Player;
 import model.question.Question;
 
@@ -13,7 +14,7 @@ public interface PlayerController {
     /***/
     enum Status {
         /***/
-        WON, LOST, PLAYING;
+        WON, LOST, PLAYING, OPPONENT_EXIT;
     }
 
     /**
@@ -22,33 +23,42 @@ public interface PlayerController {
     Player getPlayer();
 
     /**
-     * @param controller .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    void play(PlayerViewObserver controller);
+    void play() throws InvocationTargetException, InterruptedException;
 
     /**
      * @param question .
      * @return .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    boolean ask(Question question);
+    boolean ask(Question question) throws InvocationTargetException, InterruptedException;
 
     /**
      * @param name .
      * @return .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    boolean guess(String name);
+    boolean guess(String name) throws InvocationTargetException, InterruptedException;
 
     /**
      * @param question .
      * @param answer .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    void registerAnswer(Question question, boolean answer);
+    void registerAnswer(Question question, boolean answer) throws InvocationTargetException, InterruptedException;
 
     /**
      * @param name .
      * @param answer .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    void registerAnswer(String name, boolean answer);
+    void registerAnswer(String name, boolean answer) throws InvocationTargetException, InterruptedException;
 
     /**
      * @return .
@@ -57,7 +67,9 @@ public interface PlayerController {
 
     /**
      * @param status .
+     * @throws InterruptedException 
+     * @throws InvocationTargetException 
      */
-    void endGame(Status status);
+    void endGame(Status status) throws InvocationTargetException, InterruptedException;
 
 }

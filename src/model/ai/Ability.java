@@ -2,7 +2,6 @@ package model.ai;
 
 import java.util.Collections;
 import java.util.function.*;
-import model.character.Character;
 import model.player.Player;
 import model.question.Question;
 import utilities.Utilities;
@@ -14,17 +13,17 @@ import utilities.Utilities;
  */
 public enum Ability {
     /***/
-    BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
+    BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()).getName(), 
             p -> Utilities.getRandom(p.availableQuestions())),
     /***/
-    ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()), 
+    ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()).getName(), 
             p -> findBestQuestion(p));
 
     private final Predicate<Player> guessingCondition;
-    private final Function<Player, Character> guessingFunction;
+    private final Function<Player, String> guessingFunction;
     private final Function<Player, Question> askingFunction;
 
-    Ability(final Predicate<Player> guessingCondition, final Function<Player, Character> guessingFunction,
+    Ability(final Predicate<Player> guessingCondition, final Function<Player, String> guessingFunction,
             final Function<Player, Question> askingFunction) {
         this.guessingCondition = guessingCondition;
         this.guessingFunction = guessingFunction;
@@ -39,7 +38,7 @@ public enum Ability {
         return askingFunction;
     }
 
-    Function<Player, Character> guessingFunction() {
+    Function<Player, String> guessingFunction() {
         return guessingFunction;
     }
 

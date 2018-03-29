@@ -15,10 +15,9 @@ public class ControllerImpl implements Controller {
     private static final int NUMBER_OF_PLAYERS = 2;
 
     private static final Logger LOG = Logger.getAnonymousLogger();
-    private final Mode mode;
     private final List<PlayerController> players = new ArrayList<>();
     private PlayerController current;
-    private Integer numberOfHumansReady = 0;
+    private Integer numberOfPlayersReady = 0;
 
     /**
      * @param mode .
@@ -26,11 +25,10 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl(final Mode mode, final Difficulty difficulty) {
         Utilities.requireNonNull(mode, difficulty);
-        this.mode = mode;
         LOG.addHandler(new HandlerImpl());
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < mode.getNumberOfHumans() 
                 ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));
-        current = players.get(0);
+        current = Utilities.getRandom(players);
         this.checkReady();
     }
 
@@ -41,7 +39,7 @@ public class ControllerImpl implements Controller {
     public void selected(final PlayerController player, final String characterName) {
         Utilities.requireNonNull(player, characterName);
         this.logg(player, HAS_SELECTED + characterName);
-        numberOfHumansReady++;
+        numberOfPlayersReady++;
         this.checkReady();
     }
 
@@ -82,6 +80,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void quitGame(final PlayerController player) {
+        Utilities.requireNonNull(player);
         this.logg(player.equals(current) ? current : getOpponent(), "has left the game");
         (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT);
         LOG.getHandlers()[0].close();
@@ -89,7 +88,6 @@ public class ControllerImpl implements Controller {
     }
 
     private void endTurn(final Status status) {
-        Utilities.requireNonNull(status);
         if (status != Status.PLAYING) {
             this.logg(current, status.name().toLowerCase(Locale.ITALIAN));
             current.endGame(status);
@@ -109,7 +107,7 @@ public class ControllerImpl implements Controller {
     }
 
     private void checkReady() {
-        if (numberOfHumansReady == mode.getNumberOfHumans()) {
+        if (numberOfPlayersReady == NUMBER_OF_PLAYERS && players.size() == NUMBER_OF_PLAYERS) {
             current.play();
         }
     } 

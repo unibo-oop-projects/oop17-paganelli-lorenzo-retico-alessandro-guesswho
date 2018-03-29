@@ -31,11 +31,13 @@ abstract class AbstractController implements PlayerController {
 
     @Override
     public void registerAnswer(final Question question, final boolean answer) throws InterruptedException {
+        Utilities.requireNonNull(question, answer);
         player.filter(question.toAttribute(), answer);
     }
 
     @Override
     public void registerAnswer(final String name, final boolean answer) throws InterruptedException {
+        Utilities.requireNonNull(name, answer);
         player.decreaseAttempts();
         if (!answer) {
             player.remove(name);

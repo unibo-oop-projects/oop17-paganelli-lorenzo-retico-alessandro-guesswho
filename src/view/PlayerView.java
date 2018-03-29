@@ -18,9 +18,9 @@ public interface PlayerView {
     void updateQuestions(Set<Question> remaining);
 
     /**
-     * @param bool .
+     * @param b .
      */
-    void setEnabled(boolean bool);
+    void setEnabled(boolean b);
 
     /**
      * @param question .

@@ -11,6 +11,7 @@ import controller.PlayerViewObserver;
 import model.player.*;
 import model.question.Question;
 import utilities.Resources;
+import utilities.Utilities;
 import view.PlayerView;
 import view.PlayerViewImpl;
 
@@ -28,11 +29,13 @@ public class HumanController extends AbstractController implements PlayerControl
     public HumanController(final Difficulty diff, final Controller controller) {
         this(new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.demoPack()).build(), 
                 controller);
+        Utilities.requireNonNull(diff);
         this.difficulty = diff;
     }
 
     HumanController(final Player player, final Controller controller) {
         super(player);
+        Utilities.requireNonNull(controller);
         this.controller = controller;
         view = new PlayerViewImpl(this, player.availableQuestions().stream().collect(Collectors.toSet()), player.getAvailables());
         try {
@@ -54,6 +57,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public boolean askPlayer(final Question question) throws InterruptedException {
+        Utilities.requireNonNull(question);
         if (view.showQuestion(question.toString()) != super.askPlayer(question)) {
             view.showMessage(LIAR, true);
         }
@@ -65,6 +69,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public boolean guessPlayerCharacter(final String name) throws InterruptedException {
+        Utilities.requireNonNull(name);
         if (view.showQuestion("Is it " + name + "?") != super.guessPlayerCharacter(name)) {
             view.showMessage(LIAR, true);
         }
@@ -94,6 +99,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public void endGame(final Status status) {
+        Utilities.requireNonNull(status);
         view.close(status.name().toLowerCase(Locale.ITALIAN), status == Status.OPPONENT_QUIT ? true : false);
     }
 
@@ -102,6 +108,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public void askOpponent(final Question question) {
+        Utilities.requireNonNull(question);
         view.setEnabled(false);
         controller.askOpponent(question);
     }
@@ -111,6 +118,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public void guessOpponentCharacter(final String name) {
+        Utilities.requireNonNull(name);
         view.setEnabled(false);
         controller.guessOpponentCharacter(name);
     }
@@ -120,6 +128,7 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public void select(final String name) {
+        Utilities.requireNonNull(name);
         view.setEnabled(false);
         getPlayer().select(name);
         controller.selected(this, name);

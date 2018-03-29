@@ -1,8 +1,8 @@
-package controller.playercontroller;
+package concurrentcontroller.playercontroller;
 
 import java.lang.reflect.InvocationTargetException;
 
-import controller.PlayerViewObserver;
+import concurrentcontroller.PlayerViewObserver;
 import model.player.Player;
 import model.question.Question;
 import utilities.Utilities;

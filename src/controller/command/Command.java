@@ -1,6 +1,6 @@
 package controller.command;
 
-import controller.PlayerViewObserver;
+import controller.Controller;
 
 /**
  * Modeling interface for a Command of the Controller.
@@ -13,6 +13,6 @@ public interface Command {
      * @param controller
      *                  the controller
      */
-    void execute(PlayerViewObserver controller);
+    void execute(Controller controller);
 
 }

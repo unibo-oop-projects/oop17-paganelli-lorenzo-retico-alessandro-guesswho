@@ -3,7 +3,7 @@ package controller;
 /** 
  * An enumeration representing possible game's modalities.
  */
-enum Mode {
+public enum Mode {
     /**
      * Player versus computer mode.
      */
@@ -23,6 +23,9 @@ enum Mode {
        this.numberOfHumans = numberOfHumans;
     }
 
+    /**
+     * @return .
+     */
     public int getNumberOfHumans() {
         return this.numberOfHumans;
     }

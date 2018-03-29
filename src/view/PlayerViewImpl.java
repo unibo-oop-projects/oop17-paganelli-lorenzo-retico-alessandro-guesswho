@@ -1,197 +1,138 @@
 package view;
 
 import java.awt.*;
-import java.awt.Dialog.ModalityType;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.util.*;
+import java.awt.event.*;
+import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.List;
 import javax.swing.*;
-import controller.Difficulty;
-import model.player.Player;
+import controller.*;
+import model.character.Character;
 import model.question.Question;
-import controller.command.AskCommand;
-import controller.command.ExitCommand;
-import controller.command.GuessCommand;
-import controller.command.SelectCommand;
-import controller.playercontroller.HumanController;
-import static utilities.Messages.*;
 
-/**
- * 
- * PlayerView's implementation.
- *
- */
+/***/
 public class PlayerViewImpl extends JFrame implements PlayerView {
+
+    /***/
+    private static final long serialVersionUID = 1L;
+
+    private final Set<JButton> characterButtons;
+    private final JComboBox<Question> questions;
+    private final JButton jAsk = new JButton("ask");
+    private final ActionListener characterSelector;
+    private final ActionListener characterGuesser;
+
     /**
-     * 
+     * @param observer .
+     * @param startingQuestions .
+     * @param startingCharacters .
      */
-    private static final long serialVersionUID = 3357417883056518740L;
-    private final List<MessageDialog> openedWindows = new LinkedList<>();
-    private final Difficulty difficulty;
-    private final HumanController observer;
-    private final Player player;
-    private Set<JButton> characters;
-    private Set<QuestionButton> questions;
-    private boolean hasSelected;
-    /**
-     * PlayerViewImpl's constructor.
-     * @param difficulty the game's difficulty
-     * @param observer the game's observer
-     * @param player the relative player
-     */
-    public PlayerViewImpl(final Difficulty difficulty, final HumanController observer, final Player player) {
+    public PlayerViewImpl(final PlayerViewObserver observer, final Set<Question> startingQuestions, final Set<Character> startingCharacters) {
         super();
-        final JPanel south = new JPanel(new FlowLayout());
+        final JPanel north = new JPanel(new FlowLayout());
         final JPanel center = new JPanel(new FlowLayout());
-        this.difficulty = difficulty;
-        this.observer = observer;
-        this.player = player;
-        this.addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(final WindowEvent e) {
-                dispose();
-                observer.execute(new ExitCommand(observer));
-            }
-        });
-        characters = player.getAvailables().stream().map(c -> new JButton(c.getName())).collect(Collectors.toSet());
-        characters.forEach(b -> b.addActionListener(e -> {
-            if (hasSelected) {
-                observer.execute(new GuessCommand(b.getText()));
-            } else {
-              characterSelected(b.getText());
-            }
-        }));
-        questions = player.availableQuestions().stream().map(q -> new QuestionButton(q)).collect(Collectors.toSet());
-        questions.forEach(b -> {
-            b.addActionListener(e -> {
-                observer.execute(new AskCommand(b.getQuestion()));
-            });
-        });
-        questions.forEach(q -> q.setEnabled(false));
-        characters.forEach(c -> center.add(c));
-        questions.forEach(q -> south.add(q));
-        this.getContentPane().add(BorderLayout.SOUTH, south);
+        final JPanel south = new JPanel(new FlowLayout());
+        final JLabel selected = new JLabel("Selected: ?");
+        questions = new JComboBox<>(startingQuestions.toArray(new Question[startingQuestions.size()]));
+        characterSelector = e -> { 
+            this.setEnabled(false);
+            selected.setText("Selected: " + ((JButton) e.getSource()).getText());
+            observer.select(((JButton) e.getSource()).getText()); 
+            this.changeActionListener(); 
+        };
+        characterGuesser = e -> observer.guessOpponentCharacter(((JButton) e.getSource()).getText());
+        final ActionListener questionAsker = e -> observer.askOpponent(questions.getItemAt(questions.getSelectedIndex()));
+        characterButtons = startingCharacters.stream().map(c -> new JButton(c.getName()))
+                .peek(cb -> { 
+                    cb.addActionListener(characterSelector); 
+                    cb.setEnabled(true); 
+                })
+                .peek(center::add)
+                .collect(Collectors.toSet());
+        jAsk.addActionListener(questionAsker);
+        jAsk.setEnabled(false);
+        south.add(questions);
+        south.add(jAsk);
+        north.add(selected);
+        this.getContentPane().add(BorderLayout.NORTH, north);
         this.getContentPane().add(BorderLayout.CENTER, center);
+        this.getContentPane().add(BorderLayout.SOUTH, south);
         this.pack();
         this.setVisible(true);
+        this.setDefaultCloseOperation(HIDE_ON_CLOSE);
+        this.addWindowListener(new WindowAdapter() {
+            public void windowClosing(final WindowEvent e) throws RuntimeException {
+                closeWindow();
+                observer.quit();
+            }
+        });
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
-    public void update() {
-        if (difficulty == Difficulty.NORMAL) {
-            final List<Question> remainingQuestions = player.availableQuestions().stream().collect(Collectors.toList());
-            questions = questions.stream().filter(b -> remainingQuestions.contains(b.getQuestion())).collect(Collectors.toSet());
-        }
-        final Set<String> remainingCharacters = player.getAvailables().stream().map(c -> c.getName()).collect(Collectors.toSet());
-        characters = characters.stream().filter(b -> remainingCharacters.contains(b.getText())).collect(Collectors.toSet());
+    public void updateCharacters(final Set<Character> remaining) {
+        characterButtons.removeIf(cb -> !remaining.stream().map(c -> c.getName()).anyMatch(c -> c.equals(cb.getText())));
     }
+
     /**
-     * {@inheritDoc}
+     * @inheritDoc
+     */
+    @Override
+    public void updateQuestions(final Set<Question> remaining) {
+        questions.removeAllItems();
+        remaining.forEach(q -> questions.addItem(q));
+        if (remaining.isEmpty()) {
+            jAsk.setVisible(false);
+        }
+    }
+
+    /**
+     * @inheritDoc
      */
     @Override
     public void setEnabled(final boolean bool) {
-        characters.forEach(c -> c.setEnabled(bool));
-        questions.forEach(c -> c.setEnabled(bool));
+        characterButtons.forEach(c -> c.setEnabled(bool));
+        jAsk.setEnabled(bool);
     }
+
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
-    public boolean showQuestion(final String question) {
-        final MessageDialog dialog = new MessageDialog(this, OPPONTENT_ASK, ModalityType.DOCUMENT_MODAL);
-        final JButton yesButton = new JButton(YES);
-        final JButton noButton = new JButton(NO);
-
-         yesButton.addActionListener(e -> {
-                 dialog.setAnswer(true);
-                 openedWindows.remove(dialog);
-                 dialog.remove();
-         });
-
-         noButton.addActionListener(e -> {
-                 dialog.setAnswer(false);
-                 openedWindows.remove(dialog);
-                 dialog.remove();
-         });
-
-         dialog.addButtons(BorderLayout.SOUTH, yesButton, noButton);
-         dialog.addButtons(BorderLayout.CENTER, new JLabel(question));
-
-         openedWindows.add(dialog);
-         dialog.show(this);
-
-         return dialog.getAnswer().orElseThrow(IllegalStateException::new);
+    public boolean showQuestion(final String question) throws InterruptedException {
+        return DialogFactory.showQuestionDialog(this, question);
     }
+
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
-    public void showMessage(final String message) {
-        final MessageDialog dialog = new MessageDialog(this, MESSAGE, ModalityType.DOCUMENT_MODAL);
+    public void showMessage(final String message, final boolean waitForHuman) throws InterruptedException {
+        DialogFactory.showMessageDialog(this, message, waitForHuman);
+    }
 
-        final JButton okButton = new JButton(OK);
-
-         okButton.addActionListener(e -> {
-             openedWindows.remove(dialog);
-             dialog.setAnswer(true);
-             dialog.remove();
-         });
-
-         dialog.addButtons(BorderLayout.SOUTH, okButton);
-         dialog.addButtons(BorderLayout.CENTER, new JLabel(message));
-
-         openedWindows.add(dialog);
-         dialog.show(this);
-         if (hasSelected) {
-             dialog.getAnswer().orElseThrow(IllegalStateException::new);
-         }
-} 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     @Override
-    public void gameFinished(final String message) {
-        if (!openedWindows.isEmpty()) {
-            openedWindows.stream().forEach(e -> e.remove());
-            openedWindows.clear();
+    public void close(final String message, final boolean waitForHuman) {
+        try {
+            DialogFactory.showMessageDialog(this, message, waitForHuman, e -> closeWindow());
+        } catch (InterruptedException e) {
         }
-        final MessageDialog dialog = new MessageDialog(this, GAME_FINISHED, ModalityType.DOCUMENT_MODAL);
-        final JButton okButton = new JButton("OK");
+    }
 
-        okButton.addActionListener(e -> {
-            dialog.remove();
-            this.dispose();
+    private void changeActionListener() {
+        characterButtons.forEach(cb -> { 
+            cb.removeActionListener(characterSelector); 
+            cb.addActionListener(characterGuesser); 
         });
-
-        dialog.addButtons(BorderLayout.SOUTH, okButton);
-        dialog.addButtons(BorderLayout.CENTER, new JLabel(message));
-        dialog.show(this);
     }
 
-    private void characterSelected(final String name) {
-        hasSelected = true;
-        observer.execute(new SelectCommand(name, observer));
+    private void closeWindow() {
+        this.dispose();
+        this.setVisible(false);
     }
 
-    static class QuestionButton extends JButton {
-
-        /***/
-        private static final long serialVersionUID = 1L;
-
-        private final Question question;
-
-        QuestionButton(final Question question) {
-            super(question.toString());
-            this.question = question;
-        }
-
-        public Question getQuestion() {
-            return question;
-        }
-    }
 }

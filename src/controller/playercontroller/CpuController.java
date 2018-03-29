@@ -1,25 +1,27 @@
 package controller.playercontroller;
 
-import controller.*;
+import controller.Controller;
+import controller.Difficulty;
 import model.ai.*;
-import model.player.*;
+import model.player.PlayerBuilderImpl;
 import utilities.*;
 
-/**
- * 
- */
-public class CpuController extends AbstractPlayerController implements PlayerController {
+/***/
+public class CpuController extends AbstractController implements PlayerController {
 
     private final Ability cpuAbility;
+    private final Controller controller;
 
     /**
      * @param difficulty .
      * @param controller .
      */
-    public CpuController(final Difficulty difficulty, final PlayerViewObserver controller) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build(), controller);
+    public CpuController(final Difficulty difficulty, final Controller controller) {
+        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build());
         this.cpuAbility = difficulty.getCpuAbility();
-        super.getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
+        this.controller = controller;
+        getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
+        controller.selected(this, getPlayer().getSelected().getName());
     }
 
     /**
@@ -27,7 +29,11 @@ public class CpuController extends AbstractPlayerController implements PlayerCon
      */
     @Override
     public void play() {
-        new Ai(cpuAbility).apply(getPlayer()).execute(getController());
+        new Ai(cpuAbility).apply(getPlayer()).execute(controller);
+    }
+
+    @Override
+    public void endGame(final Status status) {
     }
 
 }

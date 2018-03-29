@@ -1,20 +1,21 @@
 package controller.command;
 
 import utilities.Utilities;
-import controller.PlayerViewObserver;
+import controller.Controller;
+import model.character.Character;
 
 /**
  * Guessing Command.
  */
 public class GuessCommand implements Command {
 
-    private final String character;
+    private final Character character;
 
     /**
-     * Guessing Commands can be created by giving a String.
-     * @param character the String representing the name of the character to guess
+     * Guessing Commands can be created by giving a Character.
+     * @param character the Character to guess
      */
-    public GuessCommand(final String character) {
+    public GuessCommand(final Character character) {
         Utilities.requireNonNull(character);
         this.character = character;
     }
@@ -23,8 +24,8 @@ public class GuessCommand implements Command {
      * @inheritDoc
      */
     @Override
-    public void execute(final PlayerViewObserver controller) {
-        controller.guessCharacter(character);
+    public void execute(final Controller controller) {
+        controller.guessOpponentCharacter(character.getName());
     }
 
 }

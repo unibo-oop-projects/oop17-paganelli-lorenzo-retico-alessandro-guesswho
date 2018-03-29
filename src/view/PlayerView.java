@@ -1,33 +1,45 @@
 package view;
-/**
- * 
- * Modeling interface for game's view.
- *
- */
+
+import java.util.Set;
+import model.character.Character;
+import model.question.Question;
+
+/***/
 public interface PlayerView {
+
     /**
-     * Update the GUI.
+     * @param remaining .
      */
-    void update();
+    void updateCharacters(Set<Character> remaining);
+
     /**
-     * Allows to change remaining buttons state.
-     * @param bool true to enable, false to disable
+     * @param remaining .
+     */
+    void updateQuestions(Set<Question> remaining);
+
+    /**
+     * @param bool .
      */
     void setEnabled(boolean bool);
+
     /**
-     * Show the question that the opponent ask for.
-     * @param question the opponent's question
-     * @return the answer
+     * @param question .
+     * @return .
+     * @throws InterruptedException .
      */
-    boolean showQuestion(String question);
+    boolean showQuestion(String question) throws InterruptedException;
+
     /**
-     * Show a message.
-     * @param message the message
+     * @param message .
+     * @param waitForHuman .
+     * @throws InterruptedException .
      */
-    void showMessage(String message);
+    void showMessage(String message, boolean waitForHuman) throws InterruptedException;
+
     /**
-     * Show endGame message and close the view.
-     * @param message the message
+     * @param message .
+     * @param waitForHuman .
      */
-    void gameFinished(String message);
+    void close(String message, boolean waitForHuman);
+
 }

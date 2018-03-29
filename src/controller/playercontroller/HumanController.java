@@ -1,125 +1,144 @@
 package controller.playercontroller;
 
-import controller.*;
-import controller.command.Command;
-import model.player.*;
-import model.question.Question;
-import utilities.*;
-import view.PlayerView;
-import view.PlayerViewImpl;
 import static utilities.Messages.*;
 
-import java.lang.reflect.InvocationTargetException;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
-import javax.swing.SwingUtilities;
+import controller.Controller;
+import controller.Difficulty;
+import controller.PlayerViewObserver;
+import model.player.*;
+import model.question.Question;
+import utilities.Resources;
+import view.PlayerView;
+import view.PlayerViewImpl;
 
-/**
- * 
- */
-public class HumanController extends AbstractPlayerController implements PlayerController {
+/***/
+public class HumanController extends AbstractController implements PlayerController, PlayerViewObserver {
 
     private final PlayerView view;
+    private final Controller controller;
+    private Difficulty difficulty;
 
     /**
      * @param diff .
      * @param controller .
      */
-    public HumanController(final Difficulty diff, final PlayerViewObserver controller) {
-        this(diff, new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.demoPack()).build(), 
+    public HumanController(final Difficulty diff, final Controller controller) {
+        this(new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.demoPack()).build(), 
                 controller);
+        this.difficulty = diff;
     }
 
-    HumanController(final Difficulty diff, final Player player, final PlayerViewObserver controller) {
-        super(player, controller);
-        view = new PlayerViewImpl(diff, this, player);
-        SwingUtilities.invokeLater(() -> view.showMessage(SELECT));
-    }
-
-    /**
-     *
-     * @inheritDoc
-     */
-    @Override
-    public void play() throws InvocationTargetException, InterruptedException {
-        SwingUtilities.invokeAndWait(() -> view.setEnabled(true));
-    }
-
-    /**
-     * 
-     *@{inheritDoc}
-     *
-     */
-    @Override
-    public boolean ask(final Question question) throws InvocationTargetException, InterruptedException {
-        final Answer answer = new Answer();
-        SwingUtilities.invokeAndWait(() -> {
-            answer.setAnswer(view.showQuestion(question.toString()));
-        });
-        if (answer.isTrue() != super.ask(question)) {
-            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
+    HumanController(final Player player, final Controller controller) {
+        super(player);
+        this.controller = controller;
+        view = new PlayerViewImpl(this, player.availableQuestions().stream().collect(Collectors.toSet()), player.getAvailables());
+        try {
+            view.showMessage("please select your character", false);
+        } catch (InterruptedException e) {
         }
-        return super.ask(question);
     }
 
     /**
-     * 
-     * @{inheritDoc}
-     * 
+     * @iheritDoc
      */
     @Override
-    public boolean guess(final String name) throws InvocationTargetException, InterruptedException {
-        final Answer answer = new Answer();
-        SwingUtilities.invokeAndWait(() -> answer.setAnswer(view.showQuestion(CHARACTER_QUESTION + name + QUESTION_SUFFIX)));
-        if (answer.isTrue() != super.guess(name)) {
-            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
+    public void play() {
+        view.setEnabled(true);
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public boolean askPlayer(final Question question) throws InterruptedException {
+        if (view.showQuestion(question.toString()) != super.askPlayer(question)) {
+            view.showMessage(LIAR, true);
         }
-        return super.guess(name);
+        return super.askPlayer(question);
     }
 
     /**
-     *
-     *@{inheritDoc}
-     *
+     * @iheritDoc
      */
     @Override
-    public void registerAnswer(final Question question, final boolean answer) throws InvocationTargetException, InterruptedException {
+    public boolean guessPlayerCharacter(final String name) throws InterruptedException {
+        if (view.showQuestion("Is it " + name + "?") != super.guessPlayerCharacter(name)) {
+            view.showMessage(LIAR, true);
+        }
+        return super.guessPlayerCharacter(name);
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void registerAnswer(final Question question, final boolean answer) throws InterruptedException {
         super.registerAnswer(question, answer);
-        SwingUtilities.invokeAndWait(() -> this.registerView(answer));
+        this.updateView(answer);
     }
 
     /**
-     *
-     *@{inheritDoc}
-     *
+     * @iheritDoc
      */
     @Override
-    public void registerAnswer(final String name, final boolean answer) throws InvocationTargetException, InterruptedException {
+    public void registerAnswer(final String name, final boolean answer) throws InterruptedException {
         super.registerAnswer(name, answer);
-        SwingUtilities.invokeAndWait(() -> this.registerView(answer));
+        this.updateView(answer);
     }
 
     /**
-     * 
-     * @{inheritDoc}
-     * 
+     * @iheritDoc
      */
     @Override
-    public void endGame(final Status status) throws InvocationTargetException, InterruptedException {
-        SwingUtilities.invokeAndWait(() -> view.gameFinished(status.toString()));
-        getController().finish();
-    }
-    /**
-     * Executes the command.
-     * @param command the command to execute.
-     */
-    public void execute(final Command command) {
-        SwingUtilities.invokeLater(() -> view.setEnabled(false));
-        new Thread(() -> command.execute(getController())).start();
+    public void endGame(final Status status) {
+        view.close(status.name().toLowerCase(Locale.ITALIAN), status == Status.OPPONENT_QUIT ? true : false);
     }
 
-    private void registerView(final boolean answer) {
-        view.showMessage(answer ? YES : NO);
-        view.update();
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void askOpponent(final Question question) {
+        view.setEnabled(false);
+        controller.askOpponent(question);
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void guessOpponentCharacter(final String name) {
+        view.setEnabled(false);
+        controller.guessOpponentCharacter(name);
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void select(final String name) {
+        view.setEnabled(false);
+        getPlayer().select(name);
+        controller.selected(this, name);
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void quit() {
+        controller.quitGame(this);
+    }
+
+    private void updateView(final boolean answer) throws InterruptedException {
+        view.showMessage(answer ? "yes" : "no", true);
+        view.updateCharacters(getPlayer().getAvailables());
+        if (difficulty != Difficulty.HARD) {
+            view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
+        }
     }
 
 }

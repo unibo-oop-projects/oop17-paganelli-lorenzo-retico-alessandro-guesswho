@@ -1,11 +1,8 @@
 package controller;
 
-import controller.playercontroller.PlayerController;
 import model.question.Question;
 
-/**
- * Modeling interface for game's Controller.
- */
+/***/
 public interface PlayerViewObserver {
 
     /**
@@ -18,27 +15,17 @@ public interface PlayerViewObserver {
     /**
      * Allows to try to guess by giving a Character's name.
      * @param name the name
-     * @throws IllegalArgumentException in case of null argument
      */
-    void guessCharacter(String name);
+    void guessOpponentCharacter(String name);
 
     /**
-     * Players communicate that they had selected their characters.
-     * @param characterName the name of the character selected
-     * @param player the player that has selected the character
-     * @throws IllegalArgumentException in case of null argument
+     * @param name .
      */
-    void select(PlayerController player, String characterName);
+    void select(String name);
 
     /**
-     * Players communicate that has left the game.
-     * @param player the player that has left the game
+     * 
      */
-    void close(PlayerController player);
-
-    /**
-     * Players communicate that has close their windows.
-     */
-    void finish();
+    void quit();
 
 }

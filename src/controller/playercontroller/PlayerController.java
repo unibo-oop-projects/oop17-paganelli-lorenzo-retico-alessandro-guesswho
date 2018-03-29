@@ -1,75 +1,55 @@
 package controller.playercontroller;
 
-import java.lang.reflect.InvocationTargetException;
-
-import model.player.Player;
 import model.question.Question;
 
-/**
- * Modeling interface for Player Controller.
- * Allows to communicate with Player in the same way, human or cpu.
- */
+/***/
 public interface PlayerController {
 
     /***/
     enum Status {
         /***/
-        WON, LOST, PLAYING, OPPONENT_EXIT;
+        WON, LOST,  PLAYING, OPPONENT_QUIT;
     }
 
-    /**
-     * @return .
-     */
-    Player getPlayer();
-
-    /**
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
-     */
-    void play() throws InvocationTargetException, InterruptedException;
-
+    /***/
+    void play();
     /**
      * @param question .
      * @return .
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
+     * @throws InterruptedException
+     *                              in case of interruption (for instance: opponent's quit)
      */
-    boolean ask(Question question) throws InvocationTargetException, InterruptedException;
+    boolean askPlayer(Question question) throws InterruptedException;
 
     /**
      * @param name .
      * @return .
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
+     * @throws InterruptedException .
      */
-    boolean guess(String name) throws InvocationTargetException, InterruptedException;
+    boolean guessPlayerCharacter(String name) throws InterruptedException;
 
     /**
      * @param question .
      * @param answer .
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
+     * @throws InterruptedException .
      */
-    void registerAnswer(Question question, boolean answer) throws InvocationTargetException, InterruptedException;
+    void registerAnswer(Question question, boolean answer) throws InterruptedException;
 
     /**
      * @param name .
      * @param answer .
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
+     * @throws InterruptedException .
      */
-    void registerAnswer(String name, boolean answer) throws InvocationTargetException, InterruptedException;
+    void registerAnswer(String name, boolean answer) throws InterruptedException;
 
     /**
      * @return .
      */
-    Status checkStatus();
+    Status getStatus();
 
     /**
      * @param status .
-     * @throws InterruptedException 
-     * @throws InvocationTargetException 
      */
-    void endGame(Status status) throws InvocationTargetException, InterruptedException;
+    void endGame(Status status);
 
 }

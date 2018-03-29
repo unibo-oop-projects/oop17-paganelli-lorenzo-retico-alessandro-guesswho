@@ -11,7 +11,7 @@ public final class GuessWhoApp {
      * @param args ignored
      */
     public static void main(final String[] args) {
-        new Controller(Mode.MULTIPLAYER, Difficulty.NORMAL);
+        new ControllerImpl(Mode.MULTIPLAYER, Difficulty.NORMAL);
     }
 
     private GuessWhoApp() {

@@ -5,6 +5,7 @@ import java.util.function.*;
 import model.player.Player;
 import model.question.Question;
 import utilities.Utilities;
+import model.character.Character;
 
 /**
  * Enum representing different levels of ability.
@@ -13,17 +14,17 @@ import utilities.Utilities;
  */
 public enum Ability {
     /***/
-    BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()).getName(), 
+    BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
             p -> Utilities.getRandom(p.availableQuestions())),
     /***/
-    ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()).getName(), 
+    ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()), 
             p -> findBestQuestion(p));
 
     private final Predicate<Player> guessingCondition;
-    private final Function<Player, String> guessingFunction;
+    private final Function<Player, Character> guessingFunction;
     private final Function<Player, Question> askingFunction;
 
-    Ability(final Predicate<Player> guessingCondition, final Function<Player, String> guessingFunction,
+    Ability(final Predicate<Player> guessingCondition, final Function<Player, Character> guessingFunction,
             final Function<Player, Question> askingFunction) {
         this.guessingCondition = guessingCondition;
         this.guessingFunction = guessingFunction;
@@ -38,7 +39,7 @@ public enum Ability {
         return askingFunction;
     }
 
-    Function<Player, String> guessingFunction() {
+    Function<Player, Character> guessingFunction() {
         return guessingFunction;
     }
 

@@ -1,4 +1,4 @@
-package view;
+package concurrentview;
 
 import java.awt.Component;
 import java.awt.Dialog.ModalityType;

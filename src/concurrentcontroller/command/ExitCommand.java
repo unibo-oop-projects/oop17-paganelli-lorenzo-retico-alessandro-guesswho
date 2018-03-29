@@ -1,7 +1,7 @@
-package controller.command;
+package concurrentcontroller.command;
 
-import controller.PlayerViewObserver;
-import controller.playercontroller.PlayerController;
+import concurrentcontroller.PlayerViewObserver;
+import concurrentcontroller.playercontroller.PlayerController;
 import utilities.Utilities;
 
 /**

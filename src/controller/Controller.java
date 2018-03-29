@@ -45,16 +45,16 @@ public class Controller implements PlayerViewObserver {
      */
     @Override
     public void askOpponent(final Question question) {
-            try {
-                Utilities.requireNonNull(question);
-                this.logg(current, question.toString());
-                final boolean answer = getOpponent().ask(question);
-                this.logg(getOpponent(), answer ? YES : NO);
-                current.registerAnswer(question, answer);
-                this.proceed();
-            } catch (InvocationTargetException | InterruptedException e) {
-                System.out.println(EXIT);
-            }
+        try {
+            Utilities.requireNonNull(question);
+            this.logg(current, question.toString());
+            final boolean answer = getOpponent().ask(question);
+            this.logg(getOpponent(), answer ? YES : NO);
+            current.registerAnswer(question, answer);
+            this.proceed();
+        } catch (InvocationTargetException | InterruptedException e) {
+            System.out.println(EXIT);
+        }
     }
 
     /**

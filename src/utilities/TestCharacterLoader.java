@@ -24,8 +24,10 @@ class TestCharacterLoader {
 
     @Test
     public void testLoader() {
-        assertThrows(IllegalArgumentException.class, () -> new CharacterLoader(null));
-        final CharacterLoader loader = new CharacterLoader("/characters.xml");
+        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacter(null));
+        assertThrows(LoadCharacterException.class, () -> CharacterLoader.loadCharacter("prova.xml"));
+        assertThrows(UnsupportedOperationException.class, () -> CharacterLoader.getCharacters());
+        CharacterLoader.loadCharacter("characters.xml");
         final CharacterBuilderImpl builder = new CharacterBuilderImpl();
 
         builder.add(AttributeFactory.fromString("hairs long straight white"));
@@ -42,7 +44,7 @@ class TestCharacterLoader {
         final Character prova = builder2.build();
 
         final Character susana = builder.build();
-        final Set<Character> characters = loader.getCharacters();
+        final Set<Character> characters = CharacterLoader.getCharacters();
         assertTrue(characters.size() == CHARACTERS);
         assertTrue(characters.stream().filter(c -> c.getName().equals("Alejandro")).count() == 1);
         assertTrue(characters.contains(susana));

@@ -1,4 +1,5 @@
 package utilities;
+import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -25,40 +26,56 @@ import model.character.Character;
 import model.character.CharacterBuilder;
 import model.character.CharacterBuilderImpl;
 
-class CharacterLoader {
+/**
+ * 
+ * An utility class that allows to load and obtain a set of characters by an XML file.
+ *
+ */
+public final class CharacterLoader {
 
     private static final List<String> TRAITS_NAME = Arrays.stream(Trait.values()).map(t -> t.toString()).collect(Collectors.toList());
-    private final Set<Character> characters = new HashSet<>();
+    private static final Set<Character> CHARACTERS = new HashSet<>();
 
-     CharacterLoader(final String file) {
-         Utilities.requireNonNull(file);
-         final DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
-         try {
-             final DocumentBuilder dBuilder = builderFactory.newDocumentBuilder();
-             final Document document = dBuilder.parse(CharacterLoader.class.getResourceAsStream("/characters.xml"));
-             document.normalize();
-             final NodeList rootNodes = document.getElementsByTagName("characters");
-             final Node rootNode = rootNodes.item(0);
-             final Element rootElement = (Element) rootNode;
-             final NodeList charactersList = rootElement.getElementsByTagName("character");
-             for (int i = 0; i < charactersList.getLength(); i++) {
-                 final Node node = charactersList.item(i);
-                 final Element character = (Element) node;
-                 final CharacterBuilder builder = new CharacterBuilderImpl();
-                 builder.setName(character.getAttribute("name"));
-                 final List<Attribute> attributes = getAttributes(character);
-                 attributes.forEach(a -> builder.add(a));
-                 characters.add(builder.build());
-             }
-         } catch (ParserConfigurationException e1) {
-             e1.printStackTrace();
-         } catch (SAXException | IOException e) {
-             e.printStackTrace();
-         }
-     }
-
-    public Set<Character> getCharacters() {
-        return Collections.unmodifiableSet(characters);
+    private CharacterLoader() {
+    }
+    /**
+     * Loads characters by fileName file.
+     * @param fileName the name of the file by which load the characters
+     * @throws LoadCharacterException in case of error during character loading
+     */
+    public static void loadCharacter(final String fileName) throws LoadCharacterException {
+        Utilities.requireNonNull(fileName);
+        CHARACTERS.clear();
+        final DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
+        try {
+            final DocumentBuilder dBuilder = builderFactory.newDocumentBuilder();
+            final Document document = dBuilder.parse(new File("res" + System.getProperty("file.separator") + fileName));
+            final NodeList rootNodes = document.getElementsByTagName("characters");
+            final Node rootNode = rootNodes.item(0);
+            final Element rootElement = (Element) rootNode;
+            final NodeList charactersList = rootElement.getElementsByTagName("character");
+            for (int i = 0; i < charactersList.getLength(); i++) {
+                final Node node = charactersList.item(i);
+                final Element character = (Element) node;
+                final CharacterBuilder builder = new CharacterBuilderImpl();
+                builder.setName(character.getAttribute("name"));
+                final List<Attribute> attributes = getAttributes(character);
+                attributes.forEach(a -> builder.add(a));
+                CHARACTERS.add(builder.build());
+            }
+        } catch (ParserConfigurationException | SAXException | IOException e) {
+            throw new LoadCharacterException();
+        } 
+    }
+    /**
+     * Gets characters loaded.
+     * @return the characters
+     */
+    public static Set<Character> getCharacters() {
+        if (CHARACTERS.isEmpty()) {
+            throw new UnsupportedOperationException();
+        }
+        return Collections.unmodifiableSet(CHARACTERS);
     }
 
     private static List<Attribute> getAttributes(final Element characterElement) {

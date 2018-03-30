@@ -1,0 +1,4 @@
+<characters>
+	<character name="Mario" hairs="curly long brown" beard= "green" glasses="yes" gender="male"></character>
+	<character name="Angelo" hairs="straight short noir" beard= "brown" moustache="yes" hat="yes"  gender="female"></character>
+</characters>

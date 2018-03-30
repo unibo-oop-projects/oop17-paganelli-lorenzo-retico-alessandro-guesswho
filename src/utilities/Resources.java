@@ -33,8 +33,7 @@ public final class Resources {
      * @return characters'set
      */
     public static Set<Character> loadCharacters() {
-        // TODO Auto-generated method stub
-        return null;
+        return demoPack();
     }
 
     /**

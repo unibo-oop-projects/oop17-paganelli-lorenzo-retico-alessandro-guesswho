@@ -4,14 +4,12 @@ import static utilities.Messages.*;
 
 import java.util.Locale;
 import java.util.stream.Collectors;
-
 import controller.Controller;
 import controller.Difficulty;
 import controller.PlayerViewObserver;
 import model.player.*;
 import model.question.Question;
-import utilities.Resources;
-import utilities.Utilities;
+import utilities.*;
 import view.PlayerView;
 import view.PlayerViewImpl;
 
@@ -38,10 +36,6 @@ public class HumanController extends AbstractController implements PlayerControl
         Utilities.requireNonNull(controller);
         this.controller = controller;
         view = new PlayerViewImpl(this, player.availableQuestions().stream().collect(Collectors.toSet()), player.getAvailables());
-        try {
-            view.showMessage("please select your character", false);
-        } catch (InterruptedException e) {
-        }
     }
 
     /**
@@ -59,7 +53,7 @@ public class HumanController extends AbstractController implements PlayerControl
     public boolean askPlayer(final Question question) throws InterruptedException {
         Utilities.requireNonNull(question);
         if (view.showQuestion(question.toString()) != super.askPlayer(question)) {
-            view.showMessage(LIAR, true);
+            view.showMessage(LIAR);
         }
         return super.askPlayer(question);
     }
@@ -71,7 +65,7 @@ public class HumanController extends AbstractController implements PlayerControl
     public boolean guessPlayerCharacter(final String name) throws InterruptedException {
         Utilities.requireNonNull(name);
         if (view.showQuestion("Is it " + name + "?") != super.guessPlayerCharacter(name)) {
-            view.showMessage(LIAR, true);
+            view.showMessage(LIAR);
         }
         return super.guessPlayerCharacter(name);
     }
@@ -100,7 +94,11 @@ public class HumanController extends AbstractController implements PlayerControl
     @Override
     public void endGame(final Status status) {
         Utilities.requireNonNull(status);
-        view.close(status.name().toLowerCase(Locale.ITALIAN), status == Status.OPPONENT_QUIT ? true : false);
+        if (status == Status.OPPONENT_QUIT) {
+            view.showErrorMessage("Opponent's quit");
+        } else {
+            view.close(status.name().toLowerCase(Locale.ITALIAN));
+        }
     }
 
     /**
@@ -143,7 +141,7 @@ public class HumanController extends AbstractController implements PlayerControl
     }
 
     private void updateView(final boolean answer) throws InterruptedException {
-        view.showMessage(answer ? "yes" : "no", true);
+        view.showMessage(answer ? "yes" : "no");
         view.updateCharacters(getPlayer().getAvailables());
         if (difficulty != Difficulty.HARD) {
             view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));

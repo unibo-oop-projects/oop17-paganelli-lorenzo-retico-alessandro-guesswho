@@ -85,13 +85,20 @@ public class ControllerImpl implements Controller {
         (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT);
         LOG.getHandlers()[0].close();
         System.out.println("new game..");
+        System.exit(0);
     }
 
     private void endTurn(final Status status) {
         if (status != Status.PLAYING) {
             this.logg(current, status.name().toLowerCase(Locale.ITALIAN));
+            /*---------- PER ASPETTARE CHE ENTRAMBI SIANO USCITI ----------*/
+            //Deccommenta:
+            //SwingUtilities.invokeLater(() -> current.endGame(status));
+            //e commenta:
             current.endGame(status);
+            //+ nel metodo "close" della view setta il boolean modal di DialogFactory.showMessageDialog() a "true"
             getOpponent().endGame(status == Status.WON ? Status.LOST : Status.WON);
+            //System.exit(0);
         } else {
             current = getOpponent();
             current.play();

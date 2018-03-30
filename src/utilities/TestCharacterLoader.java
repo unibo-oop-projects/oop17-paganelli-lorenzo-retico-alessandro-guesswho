@@ -1,5 +1,6 @@
 package utilities;
 
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,7 +28,11 @@ class TestCharacterLoader {
         assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacter(null));
         assertThrows(LoadCharacterException.class, () -> CharacterLoader.loadCharacter("prova.xml"));
         assertThrows(UnsupportedOperationException.class, () -> CharacterLoader.getCharacters());
-        CharacterLoader.loadCharacter("characters.xml");
+        try {
+            CharacterLoader.loadCharacter("res" + System.getProperty("file.separator") + "characters.xml");
+        } catch (LoadCharacterException e) {
+            fail();
+        }
         final CharacterBuilderImpl builder = new CharacterBuilderImpl();
 
         builder.add(AttributeFactory.fromString("hairs long straight white"));

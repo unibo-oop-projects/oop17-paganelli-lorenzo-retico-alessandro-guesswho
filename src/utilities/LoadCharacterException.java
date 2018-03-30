@@ -4,7 +4,7 @@ package utilities;
  *Error occurred while loading character.
  *
  */
-public class LoadCharacterException extends RuntimeException {
+public class LoadCharacterException extends Exception {
 
     /***/
     private static final long serialVersionUID = 1L;

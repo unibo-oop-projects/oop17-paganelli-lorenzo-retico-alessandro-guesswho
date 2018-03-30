@@ -49,7 +49,7 @@ public final class CharacterLoader {
         final DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
         try {
             final DocumentBuilder dBuilder = builderFactory.newDocumentBuilder();
-            final Document document = dBuilder.parse(new File("res" + System.getProperty("file.separator") + fileName));
+            final Document document = dBuilder.parse(new File(fileName));
             final NodeList rootNodes = document.getElementsByTagName("characters");
             final Node rootNode = rootNodes.item(0);
             final Element rootElement = (Element) rootNode;

@@ -1,6 +1,7 @@
 package model.attribute;
 
 import java.util.*;
+
 import static model.attribute.Feature.*;
 import utilities.ToString;
 
@@ -23,7 +24,15 @@ public enum Trait {
     /***/
     GLASSES(), 
     /***/
-    GENDER(Gender.class);
+    GENDER(Gender.class),
+    /***/
+    @ToString(article = "a")
+    NOSE(Dimension.class),
+    /***/
+    EYES(EyesColor.class),
+    /***/
+    @ToString(article = "a")
+    MOUTH(Dimension.class);
 
     private final Set<Class<?>> features;
 

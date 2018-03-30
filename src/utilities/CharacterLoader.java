@@ -1,10 +1,10 @@
 package utilities;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -27,14 +27,15 @@ import model.character.CharacterBuilderImpl;
 
 class CharacterLoader {
 
-    private static final List<String> TRAITS_NAME = Arrays.stream(Trait.values()).map(t -> t.toString().toLowerCase(Locale.ITALIAN)).collect(Collectors.toList());
+    private static final List<String> TRAITS_NAME = Arrays.stream(Trait.values()).map(t -> t.toString()).collect(Collectors.toList());
     private final Set<Character> characters = new HashSet<>();
 
      CharacterLoader(final String file) {
+         Utilities.requireNonNull(file);
          final DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
          try {
              final DocumentBuilder dBuilder = builderFactory.newDocumentBuilder();
-             final Document document = dBuilder.parse(CharacterLoader.class.getResourceAsStream(file));
+             final Document document = dBuilder.parse(CharacterLoader.class.getResourceAsStream("/characters.xml"));
              document.normalize();
              final NodeList rootNodes = document.getElementsByTagName("characters");
              final Node rootNode = rootNodes.item(0);
@@ -57,7 +58,7 @@ class CharacterLoader {
      }
 
     public Set<Character> getCharacters() {
-        return characters;
+        return Collections.unmodifiableSet(characters);
     }
 
     private static List<Attribute> getAttributes(final Element characterElement) {

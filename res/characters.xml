@@ -2,26 +2,25 @@
 	<character name="Samuel" hairs="straight short white" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
 	<character name="Pepe" hairs="curly short blonde" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
     <character name="Pablo" hairs="straight short white" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
-     <character name="Jorge" hairs="straight short white" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
-     <character name="Felipe" hairs="curly short black" eyes="brown" nose="small" mouth="big" beard="black" gender="male"></character>
-      <character name="Clara" hairs="straight short orange" eyes="brown" nose="small" mouth="small" hat="yes" glasses="yes" gender="female"></character>
-      <character name="Anita" hairs="straight long blonde" eyes="blue" nose="small" mouth="small" gender="female"></character>
-      <character name="Alfredo" hairs="straight long orange" eyes="blue" nose="small" mouth="small" moustache="orange" gender="male"></character>
-      <character name="Susana" hairs="straight long white" eyes="brown" nose="small" mouth="big" gender="female"></character>
-      <character name="Ricardo" hairs="straight short brown" eyes="brown" nose="small" mouth="small" moustache="brown" beard="brown" gender="male"></character>
-      <character name="Paco" hairs="curly short orange" eyes="brown" nose="small" mouth="small" gender="male"></character>
-      <character name="Manuel" hairs="curly short brown" eyes="brown" nose="big" mouth="big" moustache="brown" gender="male"></character>
-      <character name="German" hairs="curly short orange" eyes="brown" nose="big" mouth="small" gender="male"></character>
-      <character name="David" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" beard="blonde" gender="male"></character>
-      <character name="Bernardo" hairs="straight short brown" eyes="brown" nose="big" mouth="small" hat="yes" gender="male"></character>
-      <character name="Alejandro" hairs="straight short black" eyes="brown" nose="small" mouth="big" moustache="black" gender="male"></character>
-      <character name="Tomas" hairs="straight short black" eyes="blue" nose="small" mouth="small" glasses="yes" gender="male"></character>
-      <character name="Roberto" hairs="straight short brown" eyes="blue" nose="big" mouth="big" gender="male"></character>
-      <character name="Pedro" hairs="straight short white" eyes="blue" nose="big" mouth="big" gender="male"></character>
-      <character name="Maria" hairs="straight long brown" eyes="brown" nose="small" mouth="small" gender="female"></character>
-      <character name="Guillermo" hairs="straight short orange" eyes="brown" nose="small" mouth="small" beard="orange" gender="male"></character>
-      <character name="Ernesto" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
-      <character name="Carlos" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" moustache="blonde" gender="male"></character>
-      <character name="Ana" hairs="curly short black" eyes="brown" nose="big" mouth="small" gender="female"></character>
-      
+    <character name="Jorge" hairs="straight short white" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
+    <character name="Felipe" hairs="curly short black" eyes="brown" nose="small" mouth="big" beard="black" gender="male"></character>
+    <character name="Clara" hairs="straight short orange" eyes="brown" nose="small" mouth="small" hat="yes" glasses="yes" gender="female"></character>
+    <character name="Anita" hairs="straight long blonde" eyes="blue" nose="small" mouth="small" gender="female"></character>
+    <character name="Alfredo" hairs="straight long orange" eyes="blue" nose="small" mouth="small" moustache="orange" gender="male"></character>
+    <character name="Susana" hairs="straight long white" eyes="brown" nose="small" mouth="big" gender="female"></character>
+    <character name="Ricardo" hairs="straight short brown" eyes="brown" nose="small" mouth="small" moustache="brown" beard="brown" gender="male"></character>
+    <character name="Paco" hairs="curly short orange" eyes="brown" nose="small" mouth="small" gender="male"></character>
+    <character name="Manuel" hairs="curly short brown" eyes="brown" nose="big" mouth="big" moustache="brown" gender="male"></character>
+    <character name="German" hairs="curly short orange" eyes="brown" nose="big" mouth="small" gender="male"></character>
+    <character name="David" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" beard="blonde" gender="male"></character>
+    <character name="Bernardo" hairs="straight short brown" eyes="brown" nose="big" mouth="small" hat="yes" gender="male"></character>
+    <character name="Alejandro" hairs="straight short black" eyes="brown" nose="small" mouth="big" moustache="black" gender="male"></character>
+    <character name="Tomas" hairs="straight short black" eyes="blue" nose="small" mouth="small" glasses="yes" gender="male"></character>
+    <character name="Roberto" hairs="straight short brown" eyes="blue" nose="big" mouth="big" gender="male"></character>
+    <character name="Pedro" hairs="straight short white" eyes="blue" nose="big" mouth="big" gender="male"></character>
+    <character name="Maria" hairs="straight long brown" eyes="brown" nose="small" mouth="small" gender="female"></character>
+    <character name="Guillermo" hairs="straight short orange" eyes="brown" nose="small" mouth="small" beard="orange" gender="male"></character>
+    <character name="Ernesto" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
+    <character name="Carlos" hairs="straight short blonde" eyes="brown" nose="small" mouth="big" moustache="blonde" gender="male"></character>
+    <character name="Ana" hairs="curly short black" eyes="brown" nose="big" mouth="small" gender="female"></character>
 </characters>

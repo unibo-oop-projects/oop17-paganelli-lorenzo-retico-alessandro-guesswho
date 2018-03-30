@@ -17,7 +17,7 @@ public enum Ability {
     BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
             p -> Utilities.getRandom(p.availableQuestions())),
     /***/
-    ADVANCED(p -> p.getAvailables().size() < 3, p -> Utilities.getRandom(p.getAvailables()), 
+    ADVANCED(p -> p.getAvailables().size() < 2, p -> Utilities.getRandom(p.getAvailables()), 
             p -> findBestQuestion(p));
 
     private final Predicate<Player> guessingCondition;

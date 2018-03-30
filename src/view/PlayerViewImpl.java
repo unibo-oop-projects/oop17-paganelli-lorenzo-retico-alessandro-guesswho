@@ -31,7 +31,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         final JPanel north = new JPanel(new FlowLayout());
         final JPanel center = new JPanel(new FlowLayout());
         final JPanel south = new JPanel(new FlowLayout());
-        final JLabel selected = new JLabel("Selected: ?");
+        final JLabel selected = new JLabel("Please select your character");
         questions = new JComboBox<>(startingQuestions.toArray(new Question[startingQuestions.size()]));
         characterSelector = e -> { 
             this.setEnabled(false);
@@ -61,7 +61,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.setDefaultCloseOperation(HIDE_ON_CLOSE);
         this.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) throws RuntimeException {
-                closeWindow();
+                dispose();
                 observer.quit();
             }
         });
@@ -108,17 +108,25 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     @Override
-    public void showMessage(final String message, final boolean waitForHuman) throws InterruptedException {
-        DialogFactory.showMessageDialog(this, message, waitForHuman);
+    public void showMessage(final String message) throws InterruptedException {
+        DialogFactory.showMessageDialog(this, message, true);
+    }
+
+    /**
+     * @param message .
+     */
+    public void showErrorMessage(final String message) {
+        DialogFactory.showErrorDialog(this, message);
+        dispose();
     }
 
     /**
      * @inheritDoc
      */
     @Override
-    public void close(final String message, final boolean waitForHuman) {
+    public void close(final String message) {
         try {
-            DialogFactory.showMessageDialog(this, message, waitForHuman, e -> closeWindow());
+            DialogFactory.showMessageDialog(this, message, false, e -> dispose());
         } catch (InterruptedException e) {
         }
     }
@@ -128,11 +136,6 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
             cb.removeActionListener(characterSelector); 
             cb.addActionListener(characterGuesser); 
         });
-    }
-
-    private void closeWindow() {
-        this.dispose();
-        this.setVisible(false);
     }
 
 }

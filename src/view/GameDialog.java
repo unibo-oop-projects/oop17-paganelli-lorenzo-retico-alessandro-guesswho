@@ -30,6 +30,10 @@ class GameDialog {
         }
     }
 
+    public JDialog getDialog() {
+        return dialog;
+    }
+
     public void show(final Window parent) {
         setDialog(parent);
         dialog.setVisible(true);

@@ -18,6 +18,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     public CpuController(final Difficulty difficulty, final Controller controller) {
         super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build());
+        Utilities.requireNonNull(controller);
         this.cpuAbility = difficulty.getCpuAbility();
         this.controller = controller;
         getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());

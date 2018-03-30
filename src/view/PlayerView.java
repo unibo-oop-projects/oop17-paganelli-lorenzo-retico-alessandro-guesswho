@@ -8,6 +8,11 @@ import model.question.Question;
 public interface PlayerView {
 
     /**
+     * @param b .
+     */
+    void setEnabled(boolean b);
+
+    /**
      * @param remaining .
      */
     void updateCharacters(Set<Character> remaining);
@@ -18,11 +23,6 @@ public interface PlayerView {
     void updateQuestions(Set<Question> remaining);
 
     /**
-     * @param bool .
-     */
-    void setEnabled(boolean bool);
-
-    /**
      * @param question .
      * @return .
      * @throws InterruptedException .
@@ -31,15 +31,18 @@ public interface PlayerView {
 
     /**
      * @param message .
-     * @param waitForHuman .
      * @throws InterruptedException .
      */
-    void showMessage(String message, boolean waitForHuman) throws InterruptedException;
+    void showMessage(String message) throws InterruptedException;
 
     /**
      * @param message .
-     * @param waitForHuman .
      */
-    void close(String message, boolean waitForHuman);
+    void showErrorMessage(String message);
+
+    /**
+     * @param message .
+     */
+    void close(String message);
 
 }

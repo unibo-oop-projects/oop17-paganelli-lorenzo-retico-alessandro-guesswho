@@ -64,6 +64,17 @@ public final class DialogFactory {
         return dialog.getAnswer().orElseThrow(InterruptedException::new);
     }
 
+    /**
+     * @param owner .
+     * @param message .
+     */
+    public static void showErrorDialog(final Window owner, final String message) {
+        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> {
+        });
+        dialog.getDialog().setAlwaysOnTop(true);
+        dialog.show(owner);
+    }
+
     /*------------------- NOT USED -------------------*/
 
     /**

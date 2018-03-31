@@ -1,5 +1,9 @@
 package controller.playercontroller;
 
+import model.character.Character;
+
+import java.util.Optional;
+
 import controller.Controller;
 import controller.Difficulty;
 import model.ai.*;
@@ -17,7 +21,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      * @param controller .
      */
     public CpuController(final Difficulty difficulty, final Controller controller) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build());
+        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
         Utilities.requireNonNull(controller);
         this.cpuAbility = difficulty.getCpuAbility();
         this.controller = controller;
@@ -34,7 +38,7 @@ public class CpuController extends AbstractController implements PlayerControlle
     }
 
     @Override
-    public void endGame(final Status status) {
+    public void endGame(final Status status, final Optional<Character> opponentCharacter) {
     }
 
 }

@@ -8,6 +8,7 @@ import controller.playercontroller.*;
 import controller.playercontroller.PlayerController.Status;
 import model.question.Question;
 import utilities.Utilities;
+import view.StartingView;
 
 /***/
 public class ControllerImpl implements Controller {
@@ -23,7 +24,7 @@ public class ControllerImpl implements Controller {
      * @param mode .
      * @param difficulty .
      */
-    public ControllerImpl(final Mode mode, final Difficulty difficulty) {
+    public ControllerImpl(final Modality mode, final Difficulty difficulty) {
         Utilities.requireNonNull(mode, difficulty);
         LOG.addHandler(new HandlerImpl());
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < mode.getNumberOfHumans() 
@@ -52,7 +53,7 @@ public class ControllerImpl implements Controller {
             Utilities.requireNonNull(question);
             this.logg(current, question.toString());
             final boolean answer = getOpponent().askPlayer(question);
-            this.logg(getOpponent(), answer ? "yes" : "no");
+            this.logg(getOpponent(), answer ? YES : NO);
             current.registerAnswer(question, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
@@ -66,9 +67,9 @@ public class ControllerImpl implements Controller {
     public void guessOpponentCharacter(final String name) {
         try {
             Utilities.requireNonNull(name);
-            this.logg(current, CHARACTER_QUESTION + name + "?");
+            this.logg(current, CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX);
             final boolean answer = getOpponent().guessPlayerCharacter(name);
-            this.logg(getOpponent(), answer ? "yes" : "no");
+            this.logg(getOpponent(), answer ? YES : NO);
             current.registerAnswer(name, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
@@ -81,11 +82,11 @@ public class ControllerImpl implements Controller {
     @Override
     public void quitGame(final PlayerController player) {
         Utilities.requireNonNull(player);
-        this.logg(player.equals(current) ? current : getOpponent(), "has left the game");
-        (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT);
+        this.logg(player.equals(current) ? current : getOpponent(), EXIT);
+        (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
+                Optional.empty());
         LOG.getHandlers()[0].close();
-        System.out.println("new game..");
-        System.exit(0);
+        new StartingView();
     }
 
     private void endTurn(final Status status) {
@@ -95,10 +96,11 @@ public class ControllerImpl implements Controller {
             //Deccommenta:
             //SwingUtilities.invokeLater(() -> current.endGame(status));
             //e commenta:
-            current.endGame(status);
+            current.endGame(status, Optional.of(getOpponent().getSelected()));
             //+ nel metodo "close" della view setta il boolean modal di DialogFactory.showMessageDialog() a "true"
-            getOpponent().endGame(status == Status.WON ? Status.LOST : Status.WON);
-            //System.exit(0);
+            getOpponent().endGame(status == Status.WON ? Status.LOST : Status.WON, Optional.of(current.getSelected()));
+            LOG.getHandlers()[0].close();
+            //new StartingView();
         } else {
             current = getOpponent();
             current.play();
@@ -110,7 +112,8 @@ public class ControllerImpl implements Controller {
     }
 
     private String getName(final PlayerController player) {
-        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + players.indexOf(player);
+        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
+                + (players.indexOf(player) == -1 ? players.size() : players.indexOf(player));
     }
 
     private void checkReady() {

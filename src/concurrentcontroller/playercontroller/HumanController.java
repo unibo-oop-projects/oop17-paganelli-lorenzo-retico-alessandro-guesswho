@@ -27,7 +27,7 @@ public class HumanController extends AbstractPlayerController implements PlayerC
      * @param controller .
      */
     public HumanController(final Difficulty diff, final PlayerViewObserver controller) {
-        this(diff, new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.demoPack()).build(), 
+        this(diff, new PlayerBuilderImpl().setAttempts(diff.getAttempts()).setCharacters(Resources.getCharacters()).build(), 
                 controller);
     }
 
@@ -58,7 +58,7 @@ public class HumanController extends AbstractPlayerController implements PlayerC
             answer.setAnswer(view.showQuestion(question.toString()));
         });
         if (answer.isTrue() != super.ask(question)) {
-            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
+            SwingUtilities.invokeAndWait(() -> view.showMessage(HUMAN_LIED));
         }
         return super.ask(question);
     }
@@ -73,7 +73,7 @@ public class HumanController extends AbstractPlayerController implements PlayerC
         final Answer answer = new Answer();
         SwingUtilities.invokeAndWait(() -> answer.setAnswer(view.showQuestion(CHARACTER_QUESTION + name + QUESTION_SUFFIX)));
         if (answer.isTrue() != super.guess(name)) {
-            SwingUtilities.invokeAndWait(() -> view.showMessage(LIAR));
+            SwingUtilities.invokeAndWait(() -> view.showMessage(HUMAN_LIED));
         }
         return super.guess(name);
     }

@@ -1,5 +1,8 @@
 package view;
 
+/**
+ * 
+ */
 public class OpponentQuitException extends RuntimeException {
 
     /***/

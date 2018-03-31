@@ -1,0 +1,46 @@
+package view.playerview;
+
+import java.awt.*;
+import javax.swing.*;
+import utilities.*;
+
+class SelectedPanel extends JPanel {
+
+    private static final long serialVersionUID = 1L;
+    private static final int GAP = 13;
+    private static final int SELECTED_FONT_SIZE = 17;
+    private static final int ATTEMPTS_FONT_SIZE = 32;
+
+    private final JLabel selectedLabel;
+    private final JLabel attemptsLabel;
+
+    SelectedPanel(final Integer startingAttempts) {
+        super();
+        Utilities.requireNonNull(startingAttempts);
+        selectedLabel = new JLabel("Please select" + "  ");
+        final Font defaultFont = selectedLabel.getFont();
+        final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
+        selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
+        selectedLabel.setIcon(icon);
+        selectedLabel.setIconTextGap(GAP);
+        selectedLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Selected"));
+        attemptsLabel = new JLabel(" " + startingAttempts, JLabel.CENTER); 
+        attemptsLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), ATTEMPTS_FONT_SIZE));
+        attemptsLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Attempts"));
+        this.setLayout(new GridLayout(1, 2));
+        this.add(selectedLabel);
+        this.add(attemptsLabel);
+        //this.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, PlayerViewImpl.BORD_THICKNESS));
+    }
+
+    public void setSelected(final String name) {
+        Utilities.requireNonNull(name);
+        selectedLabel.setText(name + "  ");
+        selectedLabel.setIcon(new ImageIcon(Resources.getCharacterImage(name)));
+    }
+
+    public void decreaseAttempts() {
+        attemptsLabel.setText("  " + Integer.valueOf(attemptsLabel.getText()) + 1);
+    }
+
+}

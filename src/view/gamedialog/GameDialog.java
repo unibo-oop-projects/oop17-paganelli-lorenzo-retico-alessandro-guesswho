@@ -1,4 +1,4 @@
-package view;
+package view.gamedialog;
 
 import java.awt.*;
 import java.awt.Dialog.ModalityType;
@@ -11,11 +11,17 @@ class GameDialog {
     private static final int HEIGHT_PROPORTION = 3;
 
     private final JDialog dialog; 
+    private final JLabel label;
     private Optional<Boolean> answer = Optional.empty();
     private final Map<String, JPanel> panels = new HashMap<>();
 
-    GameDialog(final Window owner, final String title, final ModalityType modality) {
+    GameDialog(final Window owner, final String title, final String msg, final ModalityType modality) {
         dialog = new JDialog(owner, title, modality);
+        label = new JLabel(msg);
+        final JPanel p = new JPanel();
+        p.add(label);
+        dialog.add(p, BorderLayout.CENTER);
+        panels.put(BorderLayout.CENTER, p);
     }
 
     public void addComponents(final String position, final Component... components) {
@@ -30,8 +36,20 @@ class GameDialog {
         }
     }
 
+    public void setAnswer(final boolean answer) {
+        this.answer = Optional.of(answer);
+    }
+
+    public Optional<Boolean> getAnswer() {
+        return answer;
+    }
+
     public JDialog getDialog() {
         return dialog;
+    }
+
+    public void setIcon(final Icon icon) {
+        label.setIcon(icon);
     }
 
     public void show(final Window parent) {
@@ -42,14 +60,6 @@ class GameDialog {
 
     public void remove() {
         dialog.dispose();
-    }
-
-    public Optional<Boolean> getAnswer() {
-        return answer;
-    }
-
-    public void setAnswer(final boolean answer) {
-        this.answer = Optional.of(answer);
     }
 
     private void setDialog(final Window parent) {

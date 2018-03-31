@@ -14,10 +14,10 @@ class TestPlayer {
 
     @Test
     public void testPlayer() {
-        assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(Resources.demoPack(), null));
+        assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(Resources.getCharacters(), null));
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(null, 1));
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(new HashSet<>(), 1));
-        final Player p = new PlayerImpl(Resources.demoPack(), 3);
+        final Player p = new PlayerImpl(Resources.getCharacters(), 3);
         assertThrows(IllegalStateException.class, () -> p.getSelected());
         assertThrows(IllegalArgumentException.class, () -> p.select(null));
         p.select("rufy");
@@ -31,7 +31,7 @@ class TestPlayer {
         final Character rufy = new CharacterBuilderImpl().setName("rufy")
                 .addAll(rufyHairs, AttributeFactory.from(GENDER, Gender.MALE), AttributeFactory.fromString("a hat")).build();
         assertTrue(p.getSelected().equals(rufy));
-        assertTrue(p.getAvailables().equals(Resources.demoPack()));
+        assertTrue(p.getAvailables().equals(Resources.getCharacters()));
         p.filter(AttributeFactory.from(HAIRS, Length.SHORT), true);
         System.out.println("Filter from short hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());

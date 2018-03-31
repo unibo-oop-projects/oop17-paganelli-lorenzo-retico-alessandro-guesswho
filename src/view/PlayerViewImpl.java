@@ -20,7 +20,6 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private final JButton jAsk = new JButton("ask");
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
-
     /**
      * @param observer .
      * @param startingQuestions .
@@ -31,7 +30,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         final JPanel north = new JPanel(new FlowLayout());
         final JPanel center = new JPanel(new FlowLayout());
         final JPanel south = new JPanel(new FlowLayout());
-        final JLabel selected = new JLabel("Please select your character");
+        final JLabel selected = new JLabel("Please select your character"); 
+
         questions = new JComboBox<>(startingQuestions.toArray(new Question[startingQuestions.size()]));
         characterSelector = e -> { 
             this.setEnabled(false);
@@ -137,5 +137,4 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
             cb.addActionListener(characterGuesser); 
         });
     }
-
 }

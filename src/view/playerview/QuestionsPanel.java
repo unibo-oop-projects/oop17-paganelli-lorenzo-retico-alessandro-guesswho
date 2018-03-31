@@ -19,6 +19,7 @@ class QuestionsPanel extends JPanel {
     QuestionsPanel() {
         super();
         this.setLayout(new FlowLayout());
+        jAsk.setEnabled(false);
         questions = new JComboBox<>();
         this.add(questions);
         this.add(jAsk);

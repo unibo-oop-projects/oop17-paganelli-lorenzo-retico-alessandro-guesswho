@@ -26,6 +26,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private final QuestionsPanel questionsPanel = new QuestionsPanel();
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
+
     /**
      * @param observer .
      * @param startingAttempts .
@@ -34,7 +35,6 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         super();
         Utilities.requireNonNull(observer, startingAttempts);
         selectedPanel = new SelectedPanel(startingAttempts);
-
         characterSelector = e -> { 
             charactersPanel.setEnabled(false);
             selectedPanel.setSelected(((JButton) e.getSource()).getText());
@@ -93,6 +93,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     public void decreaseAttempts() {
+        selectedPanel.decreaseAttempts();
     }
 
     /**
@@ -134,4 +135,5 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         charactersPanel.removeActionListener(characterSelector);
         charactersPanel.addActionListener(characterGuesser);
     }
+
 }

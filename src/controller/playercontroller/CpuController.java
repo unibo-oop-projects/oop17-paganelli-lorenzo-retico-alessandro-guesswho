@@ -9,6 +9,7 @@ import controller.Difficulty;
 import model.ai.*;
 import model.player.PlayerBuilderImpl;
 import utilities.*;
+import utilities.resources.Resources;
 
 /***/
 public class CpuController extends AbstractController implements PlayerController {

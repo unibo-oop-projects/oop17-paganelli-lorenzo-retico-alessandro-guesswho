@@ -11,6 +11,7 @@ import controller.PlayerViewObserver;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
+import utilities.resources.Resources;
 import view.playerview.PlayerView;
 import view.playerview.PlayerViewImpl;
 

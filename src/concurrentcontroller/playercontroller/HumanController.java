@@ -3,6 +3,7 @@ package concurrentcontroller.playercontroller;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
+import utilities.resources.Resources;
 
 import static utilities.Messages.*;
 

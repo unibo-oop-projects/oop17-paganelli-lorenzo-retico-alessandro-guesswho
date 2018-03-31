@@ -8,7 +8,7 @@ import model.attribute.*;
 import static model.attribute.Feature.*;
 import model.character.*;
 import model.character.Character;
-import utilities.Resources;
+import utilities.resources.Resources;
 
 class TestPlayer {
 

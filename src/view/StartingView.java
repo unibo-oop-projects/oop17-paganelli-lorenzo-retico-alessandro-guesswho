@@ -3,8 +3,8 @@ package view;
 import java.awt.*;
 import javax.swing.*;
 import controller.*;
-import utilities.Messages;
-import utilities.Utilities;
+import utilities.*;
+import utilities.resources.LoadCharacterException;
 
 /***/
 public class StartingView extends JFrame {
@@ -21,8 +21,13 @@ public class StartingView extends JFrame {
         final Selection<Modality> modalities = new Selection<>("modality", Modality.values());
         final Selection<Difficulty> difficulties = new Selection<>("difficulty", Difficulty.values());
         jStart.addActionListener(e -> {
-            dispose();
-            new ControllerImpl(modalities.getSelected(), difficulties.getSelected());
+            try {
+                new ControllerImpl(modalities.getSelected(), difficulties.getSelected());
+                dispose();
+            } catch (LoadCharacterException ex) {
+                JOptionPane.showMessageDialog(this, "Couldn't load resources", "Error", JOptionPane.ERROR_MESSAGE);
+                dispose();
+            }
         });
         final JPanel center = new JPanel();
         final JPanel south = new JPanel();

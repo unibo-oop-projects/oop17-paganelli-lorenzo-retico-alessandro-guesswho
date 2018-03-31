@@ -1,4 +1,4 @@
-package utilities;
+package utilities.resources;
 
 import static marvin.MarvinPluginCollection.scale;
 import java.awt.Image;
@@ -8,6 +8,7 @@ import marvin.io.MarvinImageIO;
 import model.attribute.*;
 import model.character.Character;
 import model.character.CharacterBuilderImpl;
+import utilities.Utilities;
 /**
  * 
  * An utility class that allow to load resources.
@@ -20,6 +21,7 @@ public final class Resources {
     private static final String DEFAULT_IMAGE_NAME = "?";
     //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;
     private static final int CHARACTER_IMAGE_WIDTH_PROPORTION = 15;
+    //private static final String CHARACTERS_FILE_NAME = "characters.xml";
 
     private static Map<Character, Image> res = new HashMap<>();
 
@@ -64,16 +66,20 @@ public final class Resources {
         return Collections.unmodifiableSet(res.keySet());
     }
 
-    private static void checkLoaded() {
-        if (res.isEmpty()) {
-            Resources.loadResource();
-        }
-    }
-
-    private static void loadResource() {
+    /**
+     * @throws LoadCharacterException .
+     */
+    public static void loadResource() throws LoadCharacterException {
         Resources.demoPack().forEach(character -> res.put(character, 
                 Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
-        //
+//        CharacterLoader.loadCharacters(CHARACTERS_FILE_NAME).forEach(character -> res.put(character, 
+//                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
+    }
+
+    private static void checkLoaded() {
+        if (res.isEmpty()) {
+            throw new IllegalStateException("Resources not loaded: call loadResources method in order to get them");
+        }
     }
 
     private static Image loadAndResize(final String name, final int proportion) {

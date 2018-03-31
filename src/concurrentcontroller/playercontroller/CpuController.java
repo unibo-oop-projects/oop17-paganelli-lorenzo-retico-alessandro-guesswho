@@ -4,6 +4,7 @@ import concurrentcontroller.*;
 import model.ai.*;
 import model.player.*;
 import utilities.*;
+import utilities.resources.Resources;
 
 /**
  * 
@@ -17,7 +18,7 @@ public class CpuController extends AbstractPlayerController implements PlayerCon
      * @param controller .
      */
     public CpuController(final Difficulty difficulty, final PlayerViewObserver controller) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.demoPack()).build(), controller);
+        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build(), controller);
         this.cpuAbility = difficulty.getCpuAbility();
         super.getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
     }

@@ -29,7 +29,7 @@ public enum Trait {
     @ToString(article = "a")
     NOSE(Dimension.class),
     /***/
-    EYES(EyesColor.class),
+    EYES(EyeColor.class),
     /***/
     @ToString(article = "a")
     MOUTH(Dimension.class);

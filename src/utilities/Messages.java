@@ -1,18 +1,61 @@
 package utilities;
 /**
- * 
- * An utility class provider of game's messages.
- *
+ * Collects application's messages. 
  */
 public final class Messages {
+
+    /*---------------------- USED ----------------------*/
+
+    /**
+     * View messages.
+     */
+    /***/
+    public static final String TITLE = "Guess Who?";
+    /***/
+    public static final String PLEASE_SELECT = "Please select your character";
+    /***/
+    public static final String PLAYER_WON = "Congratulations, you won!";
+    /***/
+    public static final String PLAYER_LOST = "You lost.. ";
+    /***/
+    public static final String OPPONENT_CHARACTER_WAS = "Opponent's character was ";
+    /***/
+    public static final String OPPONENT_QUIT = "Opponent's quit";
+    /***/
+    public static final String HUMAN_LIED = "You lied";
+    /***/
+    public static final String YES = "Yes";
+    /***/
+    public static final String NO = "No"; 
+
+    /**
+     * Log messages.
+     */
+    /***/
+    public static final String HAS_SELECTED = "Has selected ";
+    /***/
+    public static final String EXIT = "Has left the game";
+    /***/
+    public static final String NULL_ARGUMENT = "Null argument";
+
+    /**
+     * Questions messages.
+     */
+    /***/
+    public static final String QUESTION_PREFIX = "Does he/she have ";
+    /***/
+    public static final String CHARACTER_QUESTION_PREFIX = "Is your character ";
+    /***/
+    public static final String GENDER_QUESTION_PREFIX = "Is it a ";
+    /***/
+    public static final String QUESTION_SUFFIX = "?";
+
+    /*---------------------- NOT USED ----------------------*/
+
     /**
      * A String representing an empty line.
      */
     public static final String EMPTY_LINE = "\n\n";
-    /**
-     * A String representing player's selection message.
-     */
-    public static final String HAS_SELECTED = "I have selected ";
     /**
      * A String representing win message.
      */
@@ -28,46 +71,15 @@ public final class Messages {
     /**
      * A String representing lose message.
      */
-    public static final String LOSE = "You lose!" + EMPTY_LINE + OPPONENT_CHARACTER;
+    public static final String LOSE = "You lose!" + OPPONENT_CHARACTER;
     /**
      * A String representing wrong attempt message.
      */
-    public static final String DIDNT_GUESS = "You did not guess!";
-    /**
-     * A String representing that the player lied.
-     */
-    public static final String LIAR = "You lied!";
+    public static final String DIDNT_GUESS = "You did not guess";
     /**
      * A String representing question's prefix about guessing opponent's character.
      */
     public static final String CHARACTER_QUESTION = "Is your character ";
-    /**
-     * A String representing question's prefix about attributes.
-     */
-    public static final String QUESTION_PREFIX = "Does he/she have ";
-    /**
-     * A String representing question's suffix.
-     */
-    public static final String QUESTION_SUFFIX = "?";
-    /**
-     * A String representing question's prefix about gender.
-     */
-    public static final String GENDER_QUESTION_PREFIX = "Is it a ";
-    /**
-     * A String representing affirmative answer.
-     */
-    public static final String YES = "Yes";
-    /**
-     * A String representing negative answer.
-     */
-    public static final String NO = "No";
-
-    /***/
-    public static final String NULL_ARGUMENT = "null argument";
-    /**
-     * A string representing the game's exit.
-     */
-    public static final String EXIT = "has left the game";
     /**
      * A string representing the selecting message.
      */

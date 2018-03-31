@@ -98,8 +98,8 @@ public class Controller implements PlayerViewObserver {
     public void finish() {
         playerFinished++;
         if (playerFinished == mode.getNumberOfHumans()) {
-            //Thread.getAllStackTraces().entrySet().forEach(e -> e.getKey().interrupt());
-            System.exit(0);
+            Thread.getAllStackTraces().entrySet().forEach(e -> e.getKey().interrupt());
+            //System.exit(0);
         }
     }
 

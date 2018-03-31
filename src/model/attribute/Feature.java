@@ -22,7 +22,7 @@ public interface Feature {
         MALE, FEMALE;
     }
     /***/
-    enum EyesColor {
+    enum EyeColor {
         BROWN, BLUE;
     }
     /***/

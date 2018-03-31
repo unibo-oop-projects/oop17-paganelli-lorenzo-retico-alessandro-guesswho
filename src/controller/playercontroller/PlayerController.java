@@ -1,5 +1,8 @@
 package controller.playercontroller;
 
+import java.util.Optional;
+
+import model.character.Character;
 import model.question.Question;
 
 /***/
@@ -10,6 +13,11 @@ public interface PlayerController {
         /***/
         WON, LOST,  PLAYING, OPPONENT_QUIT;
     }
+
+    /**
+     * @return .
+     */
+    Character getSelected();
 
     /***/
     void play();
@@ -49,7 +57,8 @@ public interface PlayerController {
 
     /**
      * @param status .
+     * @param opponentCharacter .
      */
-    void endGame(Status status);
+    void endGame(Status status, Optional<Character> opponentCharacter);
 
 }

@@ -1,4 +1,4 @@
-package utilities;
+package utilities.resources;
 /**
  * 
  *Error occurred while loading character.

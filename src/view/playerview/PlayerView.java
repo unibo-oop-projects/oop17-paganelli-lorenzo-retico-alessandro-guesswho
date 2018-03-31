@@ -1,4 +1,4 @@
-package view;
+package view.playerview;
 
 import java.util.Set;
 import model.character.Character;
@@ -21,6 +21,9 @@ public interface PlayerView {
      * @param remaining .
      */
     void updateQuestions(Set<Question> remaining);
+
+    /***/
+    void decreaseAttempts();
 
     /**
      * @param question .

@@ -1,5 +1,7 @@
 package utilities;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -59,6 +61,14 @@ public final class Utilities {
             return ((Collection<?>) obj).stream().anyMatch(elem -> Utilities.isNull(elem));
         }
         return false;
+    }
+
+    /**
+     * Allows to get the screen dimension.
+     * @return the screen dimension
+     */
+    public static Dimension getScreenDimension() {
+        return Toolkit.getDefaultToolkit().getScreenSize();
     }
 
 }

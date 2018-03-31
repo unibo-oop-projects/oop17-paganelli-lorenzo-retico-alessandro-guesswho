@@ -1,8 +1,9 @@
-package view;
+package view.gamedialog;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
 import javax.swing.*;
+
 import static javax.swing.JOptionPane.*;
 import static java.awt.Dialog.ModalityType.*;
 
@@ -36,6 +37,7 @@ public final class DialogFactory {
      */
     public static void showMessageDialog(final Window owner, final String message, final boolean modal, final ActionListener onClose) throws InterruptedException {
         final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, modal, onClose);
+        dialog.setIcon(UIManager.getIcon("OptionPane.informationIcon"));
         dialog.show(owner);
         dialog.getAnswer().orElseThrow(InterruptedException::new);
     }
@@ -60,6 +62,7 @@ public final class DialogFactory {
         });
         dialog.addComponents(BorderLayout.SOUTH, jYes);
         dialog.addComponents(BorderLayout.SOUTH, jNo);
+        dialog.setIcon(UIManager.getIcon("OptionPane.questionIcon"));
         dialog.show(owner);
         return dialog.getAnswer().orElseThrow(InterruptedException::new);
     }
@@ -72,6 +75,7 @@ public final class DialogFactory {
         final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> {
         });
         dialog.getDialog().setAlwaysOnTop(true);
+        dialog.setIcon(UIManager.getIcon("OptionPane.errorIcon"));
         dialog.show(owner);
     }
 
@@ -132,9 +136,7 @@ public final class DialogFactory {
     }
 
     private static GameDialog createDialog(final Window owner, final String title, final String msg, final boolean modal) {
-        final GameDialog dialog = new GameDialog(owner, title, modal ? DOCUMENT_MODAL : MODELESS);
-        dialog.addComponents(BorderLayout.CENTER, new JLabel(msg));
-        return dialog;
+        return new GameDialog(owner, title, msg, modal ? DOCUMENT_MODAL : MODELESS);
     }
 
 }

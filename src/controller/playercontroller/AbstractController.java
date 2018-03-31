@@ -1,5 +1,8 @@
 package controller.playercontroller;
 
+import java.util.Optional;
+
+import model.character.Character;
 import model.player.Player;
 import model.question.Question;
 import utilities.Utilities;
@@ -12,6 +15,11 @@ abstract class AbstractController implements PlayerController {
     AbstractController(final Player player) {
         Utilities.requireNonNull(player);
         this.player = player;
+    }
+
+    @Override
+    public Character getSelected() {
+        return player.getSelected();
     }
 
     @Override
@@ -52,7 +60,7 @@ abstract class AbstractController implements PlayerController {
     }
 
     @Override
-    public abstract void endGame(Status status);
+    public abstract void endGame(Status status, Optional<Character> opponentCharacter);
 
     protected Player getPlayer() {
         return player;

@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.Locale;
+
 import model.ai.Ability;
 
 /**
@@ -44,5 +46,13 @@ public enum Difficulty {
      */
     public boolean questionsDoUpdate() {
         return questionsDoUpdate;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase(Locale.ITALIAN);
     }
 }

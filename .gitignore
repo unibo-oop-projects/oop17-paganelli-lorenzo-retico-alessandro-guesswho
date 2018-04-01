@@ -3,4 +3,4 @@
 .settings
 bin/
 Log.txt
-*_resized.png
+res/resized_images/

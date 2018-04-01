@@ -16,9 +16,10 @@ import utilities.Utilities;
  */
 public final class Resources {
 
-    private static final String RES_PATH = "res/";
+    private static final String RES_PATH = "res" + System.getProperty("file.separator");
     private static final String IMAGE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_NAME = "?";
+    private static final String RESIZED_FOLDER = "resized_images" + System.getProperty("file.separator");
     //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;
     private static final int CHARACTER_IMAGE_WIDTH_PROPORTION = 15;
     //private static final String CHARACTERS_FILE_NAME = "characters.xml";
@@ -85,7 +86,7 @@ public final class Resources {
     private static Image loadAndResize(final String name, final int proportion) {
         final MarvinImage image = MarvinImageIO.loadImage(RES_PATH + name + IMAGE_EXTENSION);
         scale(image.clone(), image, Utilities.getScreenDimension().width / proportion);
-        MarvinImageIO.saveImage(image, RES_PATH + name + "_resized" + IMAGE_EXTENSION);
+        MarvinImageIO.saveImage(image, RES_PATH + RESIZED_FOLDER + name + "_resized" + IMAGE_EXTENSION);
         return image.getBufferedImage();
     }
 

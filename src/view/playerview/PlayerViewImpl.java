@@ -93,6 +93,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     public void decreaseAttempts() {
+        selectedPanel.decreaseAttempts();
     }
 
     /**

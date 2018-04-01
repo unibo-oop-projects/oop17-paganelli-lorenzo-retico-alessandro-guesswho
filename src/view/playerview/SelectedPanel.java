@@ -25,7 +25,7 @@ class SelectedPanel extends JPanel {
         selectedLabel.setIcon(icon);
         selectedLabel.setIconTextGap(GAP);
         selectedLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Selected"));
-        attemptsLabel = new JLabel(" " + startingAttempts, JLabel.CENTER); 
+        attemptsLabel = new JLabel(String.valueOf(startingAttempts), JLabel.CENTER); 
         attemptsLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), ATTEMPTS_FONT_SIZE));
         attemptsLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Attempts"));
         this.setLayout(new GridLayout(1, 2));
@@ -41,7 +41,7 @@ class SelectedPanel extends JPanel {
     }
 
     public void decreaseAttempts() {
-        attemptsLabel.setText("  " + Integer.valueOf(attemptsLabel.getText()) + 1);
+        attemptsLabel.setText(String.valueOf(Integer.parseInt(attemptsLabel.getText()) - 1));
     }
 
 }

@@ -2,8 +2,16 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+
 import javax.swing.*;
+
+import model.attribute.Trait;
 import model.question.Question;
 
 class QuestionsPanel extends JPanel {
@@ -14,14 +22,19 @@ class QuestionsPanel extends JPanel {
     private static final long serialVersionUID = 1L;
 
     private final JButton jAsk = new JButton("ask");
-    private final JComboBox<Question> questions;
+    private final Map<String, TabPanel> questions = new HashMap<>();
+    private final JTabbedPane  tabbedPane = new JTabbedPane();
 
     QuestionsPanel() {
         super();
         this.setLayout(new FlowLayout());
+        Arrays.stream(Trait.values()).forEach(e -> {
+            final TabPanel tab = new TabPanel();
+            tabbedPane.add(e.toString(), tab);
+            questions.put(e.toString(), tab);
+        });
         jAsk.setEnabled(false);
-        questions = new JComboBox<>();
-        this.add(questions);
+        this.add(tabbedPane);
         this.add(jAsk);
         //this.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, PlayerViewImpl.BORD_THICKNESS));
     }
@@ -35,16 +48,27 @@ class QuestionsPanel extends JPanel {
     }
 
     public void update(final Set<Question> remaining) {
-        questions.removeAllItems();
-        remaining.forEach(q -> questions.addItem(q));
-        if (remaining.isEmpty()) {
-            questions.setEnabled(false);
+        final Set<String> removeTrait = new HashSet<>();
+        questions.entrySet().forEach(e -> {
+            final Set<Question> traitQuestions = remaining.stream().filter(q -> q.toAttribute()
+                    .getTrait().toString().equals(e.getKey())).collect(Collectors.toSet());
+            if (traitQuestions.isEmpty()) {
+                removeTrait.add(e.getKey());
+            } else {
+                e.getValue().update(traitQuestions);
+            }
+        });
+        removeTrait.stream().forEach(t -> {
+            tabbedPane.remove(questions.get(t));
+            questions.remove(t);
+        });
+        if (questions.isEmpty()) {
             jAsk.setVisible(false);
         }
     }
 
     public Question getSelectedQuestion() {
-        return questions.getItemAt(questions.getSelectedIndex());
+        return ((TabPanel) tabbedPane.getSelectedComponent()).getQuestion();
     }
 
 }

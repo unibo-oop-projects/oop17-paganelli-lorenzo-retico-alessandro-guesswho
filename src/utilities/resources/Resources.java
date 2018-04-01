@@ -16,7 +16,7 @@ import utilities.Utilities;
  */
 public final class Resources {
 
-    private static final String RES_PATH = "res/";
+    private static final String RES_PATH = "res" + System.getProperty("file.separator");
     private static final String IMAGE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_NAME = "?";
     //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;

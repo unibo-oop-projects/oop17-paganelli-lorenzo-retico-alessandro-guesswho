@@ -33,6 +33,7 @@ public class HumanController extends AbstractController implements PlayerControl
         this.controller = controller;
         view = new PlayerViewImpl(this, difficulty.getAttempts());
         view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
+        System.out.println(getPlayer().availableQuestions());
     }
 
     /**

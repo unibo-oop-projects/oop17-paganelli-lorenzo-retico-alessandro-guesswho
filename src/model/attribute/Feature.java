@@ -7,15 +7,15 @@ public interface Feature {
 
     /***/
     enum HairStyle {
-        CURLY, STRAIGHT;
+        CURLY, STRAIGHT, BRAIDED;
     }
     /***/
     enum Length {
-        SHORT, LONG;
+        SHAVED, SHORT, LONG;
     }
     /***/
     enum Color {
-        BLACK, WHITE, BROWN, BLONDE, GREEN, ORANGE;
+        BLACK, WHITE, BROWN, BLONDE, GREEN, GINGER;
     }
     /***/
     enum Gender {

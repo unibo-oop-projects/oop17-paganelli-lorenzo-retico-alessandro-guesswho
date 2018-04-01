@@ -31,13 +31,14 @@ class AttributeImpl implements Attribute {
 
     @Override
     public Set<Question> possibleQuestions() {
-        return features.stream().map(feature -> QuestionFactory.from(trait, feature)).collect(Collectors.toSet());
+        return features.isEmpty() ? new HashSet<>(Arrays.asList(QuestionFactory.from(trait)))
+                : features.stream().map(feature -> QuestionFactory.from(trait, feature)).collect(Collectors.toSet());
     }
 
     @Override
     public String toString() {
         return features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
-                .collect(Collectors.joining(", ")) + " " + trait.toString();
+                .collect(Collectors.joining(", ")) + (features.isEmpty() ? "" : " ") + trait.toString();
     }
 
     @Override

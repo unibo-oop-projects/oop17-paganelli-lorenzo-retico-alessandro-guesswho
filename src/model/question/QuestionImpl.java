@@ -37,9 +37,13 @@ class QuestionImpl implements Question {
     }
 
     private String getArticle() {
-        return attribute.getTrait().getDeclaringClass().isAnnotationPresent(ToString.class)
-                ? attribute.getTrait().getDeclaringClass().getAnnotation(ToString.class).article() + " "
-                : "";
+        try {
+            return attribute.getTrait().getClass().getField(attribute.getTrait().name()).isAnnotationPresent(ToString.class) 
+                    ? attribute.getTrait().getClass().getField(attribute.getTrait().name()).getAnnotation(ToString.class).article() + " "
+                    : "";
+        } catch (NoSuchFieldException | SecurityException ingored) {
+            return "";
+        }
     }
 
 }

@@ -8,6 +8,7 @@ import controller.playercontroller.*;
 import controller.playercontroller.PlayerController.Status;
 import model.question.Question;
 import utilities.Utilities;
+import utilities.ViewPosition;
 import utilities.resources.LoadCharacterException;
 import utilities.resources.Resources;
 import view.StartingView;
@@ -37,6 +38,7 @@ public class ControllerImpl implements Controller {
         Utilities.requireNonNull(mode, difficulty);
         LOG.addHandler(new HandlerImpl());
         Resources.loadResource();
+        ViewPosition.createPositions(mode);
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < mode.getNumberOfHumans() 
                 ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));
         current = Utilities.getRandom(players);

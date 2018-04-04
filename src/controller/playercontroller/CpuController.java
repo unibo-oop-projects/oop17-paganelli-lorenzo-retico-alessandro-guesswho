@@ -11,15 +11,20 @@ import model.player.PlayerBuilderImpl;
 import utilities.*;
 import utilities.resources.Resources;
 
-/***/
+/**
+ * 
+ * Implementation of a CPU PlayerController.
+ *
+ */
 public class CpuController extends AbstractController implements PlayerController {
 
     private final Ability cpuAbility;
     private final Controller controller;
 
     /**
-     * @param difficulty .
-     * @param controller .
+     * Constructor.
+     * @param difficulty the game's difficulty.
+     * @param controller the main controller of the game.
      */
     public CpuController(final Difficulty difficulty, final Controller controller) {
         super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
@@ -38,8 +43,12 @@ public class CpuController extends AbstractController implements PlayerControlle
         new Ai(cpuAbility).apply(getPlayer()).execute(controller);
     }
 
+    /**
+     * @inheritDoc
+     */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
+        controller.finishedGame();
     }
 
 }

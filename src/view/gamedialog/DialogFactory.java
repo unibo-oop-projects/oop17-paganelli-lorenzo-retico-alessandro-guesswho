@@ -22,10 +22,7 @@ public final class DialogFactory {
      * @throws InterruptedException .
      */
     public static void showMessageDialog(final Window owner, final String message, final boolean modal) throws InterruptedException {
-        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, modal, e -> {
-        });
-        dialog.show(owner);
-        dialog.getAnswer().orElseThrow(InterruptedException::new);
+        DialogFactory.showMessageDialog(owner, message, modal, e -> { });
     }
 
     /**

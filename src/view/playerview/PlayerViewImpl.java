@@ -2,6 +2,7 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.util.Arrays;
 import java.util.Set;
 import javax.swing.*;
 import controller.*;
@@ -124,9 +125,14 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     @Override
-    public void close(final String message) {
+    public void close(final String message, final Controller mainController) {
+        Arrays.stream(getWindowListeners()).forEach(l -> removeWindowListener(l));
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         try {
-            DialogFactory.showMessageDialog(this, message, false, e -> dispose());
+            DialogFactory.showMessageDialog(this, message, false, e -> {
+                dispose();
+                mainController.finishedGame();
+            });
         } catch (InterruptedException e) {
         }
     }

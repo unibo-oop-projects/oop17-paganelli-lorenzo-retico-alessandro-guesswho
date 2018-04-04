@@ -12,7 +12,11 @@ import utilities.resources.LoadCharacterException;
 import utilities.resources.Resources;
 import view.StartingView;
 
-/***/
+/**
+ * 
+ * Controller implementation.
+ *
+ */
 public class ControllerImpl implements Controller {
 
     private static final int NUMBER_OF_PLAYERS = 2;
@@ -20,12 +24,14 @@ public class ControllerImpl implements Controller {
     private static final Logger LOG = Logger.getAnonymousLogger();
     private final List<PlayerController> players = new ArrayList<>();
     private PlayerController current;
-    private Integer numberOfPlayersReady = 0;
+    private int numberOfPlayersReady;
+    private int numberOfPlayersFinish;
 
     /**
-     * @param mode .
-     * @param difficulty .
-     * @throws LoadCharacterException .
+     * Constructor.
+     * @param mode the game's mode.
+     * @param difficulty the game's difficulty.
+     * @throws LoadCharacterException in case of error during character loading.
      */
     public ControllerImpl(final Modality mode, final Difficulty difficulty) throws LoadCharacterException {
         Utilities.requireNonNull(mode, difficulty);
@@ -92,19 +98,25 @@ public class ControllerImpl implements Controller {
         LOG.getHandlers()[0].close();
         new StartingView();
     }
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public void finishedGame() {
+        numberOfPlayersFinish++;
+        if (numberOfPlayersFinish == NUMBER_OF_PLAYERS) {
+            new StartingView();
+        }
+    }
 
     private void endTurn(final Status status) {
         if (status != Status.PLAYING) {
+            final Status opponentStatus = status == Status.WON ? Status.LOST : Status.WON;
             this.logg(current, status.name().toLowerCase(Locale.ITALIAN));
-            /*---------- PER ASPETTARE CHE ENTRAMBI SIANO USCITI ----------*/
-            //Deccommenta:
-            //SwingUtilities.invokeLater(() -> current.endGame(status));
-            //e commenta:
+            this.logg(getOpponent(), opponentStatus.name().toLowerCase(Locale.ITALIAN));
             current.endGame(status, Optional.of(getOpponent().getSelected()));
-            //+ nel metodo "close" della view setta il boolean modal di DialogFactory.showMessageDialog() a "true"
-            getOpponent().endGame(status == Status.WON ? Status.LOST : Status.WON, Optional.of(current.getSelected()));
+            getOpponent().endGame(opponentStatus, Optional.of(current.getSelected()));
             LOG.getHandlers()[0].close();
-            //new StartingView();
         } else {
             current = getOpponent();
             current.play();

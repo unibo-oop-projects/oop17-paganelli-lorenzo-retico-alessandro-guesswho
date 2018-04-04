@@ -2,7 +2,11 @@ package controller;
 
 import model.question.Question;
 
-/***/
+/**
+ * 
+ * Allows to have PlayerController and PlayerView interact whit each other. 
+ *
+ */
 public interface PlayerViewObserver {
 
     /**
@@ -19,12 +23,13 @@ public interface PlayerViewObserver {
     void guessOpponentCharacter(String name);
 
     /**
-     * @param name .
+     * Allows to select player's character.
+     * @param name the character's name.
      */
     void select(String name);
 
     /**
-     * 
+     * Allows to quit the game before it's finish.
      */
     void quit();
 

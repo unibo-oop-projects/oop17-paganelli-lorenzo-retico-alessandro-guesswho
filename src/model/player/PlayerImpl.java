@@ -56,8 +56,7 @@ class PlayerImpl implements Player {
     public List<Question> availableQuestions() {
         return characters.stream().flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> attribute.possibleQuestions().stream())
-                //.filter(question -> characters.stream().anyMatch(c -> !c.has(question.toAttribute())))
-                .collect(Collectors.toList());
+                .filter(question -> characters.stream().anyMatch(c -> !c.has(question.toAttribute()))).collect(Collectors.toList());
     }
 
     @Override

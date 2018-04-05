@@ -8,10 +8,10 @@ import controller.playercontroller.*;
 import controller.playercontroller.PlayerController.Status;
 import model.question.Question;
 import utilities.Utilities;
-import utilities.ViewPosition;
 import utilities.resources.LoadCharacterException;
 import utilities.resources.Resources;
 import view.StartingView;
+import view.playerview.ViewPosition;
 
 /**
  * 

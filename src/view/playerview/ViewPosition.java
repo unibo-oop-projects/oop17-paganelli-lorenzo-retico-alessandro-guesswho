@@ -1,4 +1,4 @@
-package utilities;
+package view.playerview;
 
 import java.awt.Dimension;
 import java.awt.Point;
@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.stream.Stream;
 
 import controller.Modality;
+import utilities.Utilities;
 
 /**
  * 
@@ -39,7 +40,9 @@ public final class ViewPosition {
             throw new UnsupportedOperationException();
         }
         final Position parent = positions.next();
-        return Utilities.centerPositionRelativeTo(parent.point, parent.dimension, childrenDimension);
+        final Point newPoint = parent.point;
+        newPoint.translate((parent.dimension.width - childrenDimension.width) / 2, (parent.dimension.height - childrenDimension.height) / 2);
+        return newPoint;
     }
 
     private enum Position {

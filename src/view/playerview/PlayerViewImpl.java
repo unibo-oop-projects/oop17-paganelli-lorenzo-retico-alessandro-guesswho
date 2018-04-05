@@ -10,7 +10,6 @@ import model.character.Character;
 import model.question.Question;
 import utilities.Messages;
 import utilities.Utilities;
-import utilities.ViewPosition;
 import view.gamedialog.DialogFactory;
 import static java.awt.BorderLayout.*;
 

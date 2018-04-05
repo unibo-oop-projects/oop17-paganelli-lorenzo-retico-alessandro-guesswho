@@ -1,7 +1,6 @@
 package utilities;
 
 import java.awt.Dimension;
-import java.awt.Point;
 import java.awt.Toolkit;
 import java.util.Arrays;
 import java.util.Collection;
@@ -70,19 +69,6 @@ public final class Utilities {
      */
     public static Dimension getScreenDimension() {
         return Toolkit.getDefaultToolkit().getScreenSize();
-    }
-
-    /**
-     * Allows to calculate center position of a component relative to another.
-     * @param parentPosition the position of the parent component
-     * @param parentDimension the dimension of the parent component
-     * @param childrenDimension the dimension of the children component
-     * @return the position of the top-left corner point in order to have the children in the center of the parent
-     */
-    public static Point centerPositionRelativeTo(final Point parentPosition, final Dimension parentDimension, final Dimension childrenDimension) {
-        final Point newPoint = new Point(parentPosition);
-        newPoint.translate((parentDimension.width - childrenDimension.width) / 2, (parentDimension.height - childrenDimension.height) / 2);
-        return newPoint;
     }
 
 }

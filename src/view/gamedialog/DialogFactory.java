@@ -51,11 +51,11 @@ public final class DialogFactory {
         final JButton jNo = new JButton("no");
         jYes.addActionListener(e -> { 
             dialog.setAnswer(true); 
-            dialog.remove(); 
+            dialog.dispose(); 
         });
         jNo.addActionListener(e -> { 
             dialog.setAnswer(false); 
-            dialog.remove(); 
+            dialog.dispose(); 
         });
         dialog.addComponents(BorderLayout.SOUTH, jYes);
         dialog.addComponents(BorderLayout.SOUTH, jNo);
@@ -71,7 +71,7 @@ public final class DialogFactory {
     public static void showErrorDialog(final Window owner, final String message) {
         final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> {
         });
-        dialog.getDialog().setAlwaysOnTop(true);
+        dialog.setAlwaysOnTop(true);
         dialog.setIcon(UIManager.getIcon("OptionPane.errorIcon"));
         dialog.show(owner);
     }
@@ -125,7 +125,7 @@ public final class DialogFactory {
         final JButton jOk = new JButton("ok");
         jOk.addActionListener(e -> { 
             dialog.setAnswer(true); 
-            dialog.remove(); 
+            dialog.dispose(); 
             onClose.actionPerformed(e);
         });
         dialog.addComponents(BorderLayout.SOUTH, jOk);

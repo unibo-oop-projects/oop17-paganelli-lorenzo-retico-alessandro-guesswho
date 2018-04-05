@@ -40,7 +40,7 @@ public final class ViewPosition {
             throw new UnsupportedOperationException();
         }
         final Position parent = positions.next();
-        final Point newPoint = parent.point;
+        final Point newPoint = new Point(parent.point);
         newPoint.translate((parent.dimension.width - childrenDimension.width) / 2, (parent.dimension.height - childrenDimension.height) / 2);
         return newPoint;
     }

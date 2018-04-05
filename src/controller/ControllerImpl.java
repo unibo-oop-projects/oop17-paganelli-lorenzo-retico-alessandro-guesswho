@@ -98,7 +98,6 @@ public class ControllerImpl implements Controller {
         (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
                 Optional.empty());
         LOG.getHandlers()[0].close();
-        new StartingView();
     }
     /**
      * @inheritDoc

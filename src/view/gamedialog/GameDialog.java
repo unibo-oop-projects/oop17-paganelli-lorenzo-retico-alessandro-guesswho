@@ -5,6 +5,8 @@ import java.awt.Dialog.ModalityType;
 import java.util.*;
 import javax.swing.*;
 
+import utilities.Utilities;
+
 class GameDialog {
 
     private static final int WIDTH_PROPORTION = 3;
@@ -55,7 +57,6 @@ class GameDialog {
     public void show(final Window parent) {
         setDialog(parent);
         dialog.setVisible(true);
-        //dialog.setAlwaysOnTop(true);
     }
 
     public void remove() {
@@ -67,21 +68,14 @@ class GameDialog {
         dialog.setMinimumSize(dialog.getSize());
         dialog.setSize(calculateSize(parent));
         dialog.setResizable(false);
-        dialog.setLocation(calculateCenterPosition(parent));
+        dialog.setLocation(Utilities.centerPositionRelativeTo(parent.getLocation(), parent.getSize(), dialog.getSize()));
         dialog.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
     }
 
-    private Point calculateCenterPosition(final Window parent) {
-        final Point location = parent.getLocation();
-        location.translate((parent.getWidth() - dialog.getWidth()) / 2, (parent.getHeight() - dialog.getHeight()) / 2);
-        return location;
-    }
-
     private Dimension calculateSize(final Window parent) {
-        final boolean widthBool = dialog.getMinimumSize().getWidth() > parent.getWidth();
-        final boolean heightBool = dialog.getMinimumSize().getHeight() > parent.getHeight();
-        final int width = widthBool ? dialog.getMinimumSize().width : parent.getWidth() / WIDTH_PROPORTION;
-        final int height = heightBool ? dialog.getMinimumSize().height : parent.getHeight() / HEIGHT_PROPORTION;
-        return new Dimension(width, height);
+        final Dimension newDimension = new Dimension(parent.getWidth() / WIDTH_PROPORTION, parent.getHeight() / HEIGHT_PROPORTION);
+        final boolean widthBool = dialog.getMinimumSize().getWidth() < newDimension.getWidth();
+        final boolean heightBool = dialog.getMinimumSize().getHeight() < newDimension.getHeight();
+        return widthBool && heightBool ? newDimension : dialog.getMinimumSize();
     }
 }

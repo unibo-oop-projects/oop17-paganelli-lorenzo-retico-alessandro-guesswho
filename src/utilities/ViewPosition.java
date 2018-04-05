@@ -30,17 +30,16 @@ public final class ViewPosition {
     }
     /**
      * Obtain the Point to place the PlayerView.
-     * @param dimension the dimension of the PlayerView
+     * @param childrenDimension the dimension of the PlayerView
      * @return the Point
      */
-    public static Point getPoint(final Dimension dimension) {
+    public static Point getPoint(final Dimension childrenDimension) {
+        Utilities.requireNonNull(childrenDimension);
         if (!positions.hasNext()) {
             throw new UnsupportedOperationException();
         }
-        final Position position = positions.next();
-        final Point newPoint = position.point;
-        newPoint.translate((position.dimension.width - dimension.width) / 2, (position.dimension.height - dimension.height) / 2);
-        return newPoint;
+        final Position parent = positions.next();
+        return Utilities.centerPositionRelativeTo(parent.point, parent.dimension, childrenDimension);
     }
 
     private enum Position {

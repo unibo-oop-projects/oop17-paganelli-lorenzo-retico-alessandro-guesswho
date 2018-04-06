@@ -26,6 +26,7 @@ public class StartingView extends JFrame {
                 dispose();
             } catch (LoadCharacterException ex) {
                 JOptionPane.showMessageDialog(this, "Couldn't load resources", "Error", JOptionPane.ERROR_MESSAGE);
+                ex.printStackTrace();
                 dispose();
             }
         });

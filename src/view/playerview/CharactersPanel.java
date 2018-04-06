@@ -14,7 +14,7 @@ class CharactersPanel extends JPanel {
 
     /***/
     private static final long serialVersionUID = 1L;
-    private static final int MAX_COLUMNS = 3;
+    private static final int CHARACTERS_PER_ROW = 10;
 
     private final List<CharacterButton> characters;
 
@@ -23,7 +23,7 @@ class CharactersPanel extends JPanel {
      */
     CharactersPanel() {
         super();
-        this.setLayout(new GridLayout(0, MAX_COLUMNS));
+        this.setLayout(new GridLayout(0, CHARACTERS_PER_ROW));
         characters = Resources.getNamesAndImages().entrySet().stream()
                 .map(entry -> new CharacterButton(entry.getKey(), entry.getValue()))
                 .peek(comp -> this.add(comp))

@@ -3,8 +3,11 @@ package utilities.resources;
 import static marvin.MarvinPluginCollection.scale;
 import java.awt.Image;
 import java.util.*;
+
+import marvin.MarvinPluginCollection;
 import marvin.image.MarvinImage;
 import marvin.io.MarvinImageIO;
+import marvin.util.MarvinImageUtils;
 import model.attribute.*;
 import model.character.Character;
 import model.character.CharacterBuilderImpl;
@@ -22,7 +25,7 @@ public final class Resources {
     private static final String RESIZED_FOLDER = "resized_images" + System.getProperty("file.separator");
     //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;
     private static final int CHARACTER_IMAGE_WIDTH_PROPORTION = 15;
-    //private static final String CHARACTERS_FILE_NAME = "characters.xml";
+    private static final String CHARACTERS_FILE_NAME = "characters.xml";
 
     private static Map<Character, Image> res = new HashMap<>();
 
@@ -71,10 +74,10 @@ public final class Resources {
      * @throws LoadCharacterException .
      */
     public static void loadResource() throws LoadCharacterException {
-        Resources.demoPack().forEach(character -> res.put(character, 
-                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
-//        CharacterLoader.loadCharacters(CHARACTERS_FILE_NAME).forEach(character -> res.put(character, 
+//        Resources.demoPack().forEach(character -> res.put(character, 
 //                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
+        CharacterLoader.loadCharacters(RES_PATH + CHARACTERS_FILE_NAME).forEach(character -> res.put(character, 
+                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
     }
 
     private static void checkLoaded() {

@@ -20,9 +20,9 @@ public enum Trait {
     MOUSTACHE(Color.class), 
     /***/
     @ToString(article = "a")
-    HAT(), 
+    HAT, 
     /***/
-    GLASSES(), 
+    GLASSES, 
     /***/
     GENDER(Gender.class),
     /***/
@@ -32,7 +32,14 @@ public enum Trait {
     EYES(EyeColor.class),
     /***/
     @ToString(article = "a")
-    MOUTH(Dimension.class);
+    MOUTH(Dimension.class),
+    /***/
+    SKIN(Complexion.class),
+    /***/
+    @ToString(article = "a")
+    MASK,
+    /***/
+    EARRING;
 
     private final Set<Class<?>> features;
 

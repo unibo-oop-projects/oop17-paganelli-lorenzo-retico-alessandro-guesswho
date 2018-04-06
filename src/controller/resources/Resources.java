@@ -1,31 +1,28 @@
-package utilities.resources;
+package controller.resources;
 
 import static marvin.MarvinPluginCollection.scale;
 import java.awt.Image;
 import java.util.*;
-
-import marvin.MarvinPluginCollection;
 import marvin.image.MarvinImage;
 import marvin.io.MarvinImageIO;
-import marvin.util.MarvinImageUtils;
-import model.attribute.*;
 import model.character.Character;
-import model.character.CharacterBuilderImpl;
 import utilities.Utilities;
+
 /**
- * 
- * An utility class that allow to load resources.
- *
+ * Utility class that allows to load and get the resources for the Game.
+ * Note that to properly use this class "load" method should be called before anything else,
+ * any the getter method throws an IllegalStateException if called before the loading of the resources.
  */
 public final class Resources {
 
     private static final String RES_PATH = "res" + System.getProperty("file.separator");
+    private static final String IMAGES_FOLDER = "images" + System.getProperty("file.separator");
+    private static final String RESIZED_IMAGES_FOLDER = "resized_images" + System.getProperty("file.separator");
     private static final String IMAGE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_NAME = "?";
-    private static final String RESIZED_FOLDER = "resized_images" + System.getProperty("file.separator");
+    private static final String CHARACTERS_FILE_NAME = "characters.xml";
     //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;
     private static final int CHARACTER_IMAGE_WIDTH_PROPORTION = 15;
-    private static final String CHARACTERS_FILE_NAME = "characters.xml";
 
     private static Map<Character, Image> res = new HashMap<>();
 
@@ -33,16 +30,18 @@ public final class Resources {
     }
 
     /**
-     * Allows to load the default image. i.e. "?"
-     * @return the image.
+     * Allows to get the default Image (i.e. "?").
+     * @return the image
      */
     public static Image getDefaultImage() {
         return Resources.loadAndResize(DEFAULT_IMAGE_NAME, CHARACTER_IMAGE_WIDTH_PROPORTION);
     }
 
     /**
-     * @param name .
-     * @return .
+     * Allows to get a Character's Image by giving his/her name.
+     * @param name
+     *              the name
+     * @return the Image
      */
     public static Image getCharacterImage(final String name) {
         Utilities.requireNonNull(name);
@@ -52,8 +51,8 @@ public final class Resources {
     }
 
     /**
-     * Loads images.
-     * @return the images set
+     * Allows to get the Map of all names and Images.
+     * @return the map of names and images
      */
     public static Map<String, Image> getNamesAndImages() {
         Resources.checkLoaded();
@@ -62,8 +61,8 @@ public final class Resources {
         return out;
     }
     /**
-     * Loads characters.
-     * @return characters'set
+     * Allows to get the full Set of Characters.
+     * @return the Set of Character
      */
     public static Set<Character> getCharacters() {
         Resources.checkLoaded();
@@ -71,11 +70,11 @@ public final class Resources {
     }
 
     /**
-     * @throws LoadCharacterException .
+     * Allows to properly load and store resources.
+     * @throws LoadingException
+     *                  in case an error occur during the loading of the resources.
      */
-    public static void loadResource() throws LoadCharacterException {
-//        Resources.demoPack().forEach(character -> res.put(character, 
-//                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
+    public static void load() throws LoadingException {
         CharacterLoader.loadCharacters(RES_PATH + CHARACTERS_FILE_NAME).forEach(character -> res.put(character, 
                 Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
     }
@@ -86,13 +85,18 @@ public final class Resources {
         }
     }
 
+    /*
+     * Allows to load and scale an image, given the name of the image and the proportion.
+     * (It uses the marvin framework)
+     */
     private static Image loadAndResize(final String name, final int proportion) {
-        final MarvinImage image = MarvinImageIO.loadImage(RES_PATH + name + IMAGE_EXTENSION);
+        final MarvinImage image = MarvinImageIO.loadImage(RES_PATH + IMAGES_FOLDER + name + IMAGE_EXTENSION);
         scale(image.clone(), image, Utilities.getScreenDimension().width / proportion);
-        MarvinImageIO.saveImage(image, RES_PATH + RESIZED_FOLDER + name + "_resized" + IMAGE_EXTENSION);
+        MarvinImageIO.saveImage(image, RES_PATH + RESIZED_IMAGES_FOLDER + name + "_resized" + IMAGE_EXTENSION);
         return image.getBufferedImage();
     }
 
+    /*----------- DEMO PACK ------------
     private static Set<Character> demoPack() {
         final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
         final Character rufy = new CharacterBuilderImpl().setName("rufy")
@@ -109,5 +113,6 @@ public final class Resources {
                 .build();
         return new HashSet<>(Arrays.asList(rufy, zoro, robin));
     }
+    ----------------------------------*/
 
 }

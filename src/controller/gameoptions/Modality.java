@@ -1,9 +1,11 @@
-package concurrentcontroller;
+package controller.gameoptions;
+
+import java.util.Locale;
 
 /** 
- * An enumeration representing possible game's modalities.
+ * Enumeration representing possible game's modalities.
  */
-enum Mode {
+public enum Modality {
     /**
      * Player versus computer mode.
      */
@@ -19,11 +21,22 @@ enum Mode {
 
     private final int numberOfHumans;
 
-    Mode(final int numberOfHumans) { 
+    Modality(final int numberOfHumans) { 
        this.numberOfHumans = numberOfHumans;
     }
 
+    /**
+     * @return .
+     */
     public int getNumberOfHumans() {
         return this.numberOfHumans;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase(Locale.ITALIAN).replace("_", " ");
     }
 }

@@ -14,7 +14,7 @@ class TestCharacter {
         final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
         assertThrows(IllegalArgumentException.class, 
                 () -> new CharacterImpl(null, new HashSet<>(Arrays.asList(rufyHairs))));
-        assertThrows(IllegalArgumentException.class, () -> new CharacterImpl("null", null));
+        //assertThrows(IllegalArgumentException.class, () -> new CharacterImpl("null", null));
         final Character rufy = new CharacterImpl("rufy", 
                             new HashSet<>(Arrays.asList(rufyHairs, AttributeFactory.fromString("male"), 
                                     AttributeFactory.fromString("a hat"))));

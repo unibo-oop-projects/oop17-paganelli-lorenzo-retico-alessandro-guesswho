@@ -2,20 +2,22 @@ package controller.playercontroller;
 
 import static utilities.Messages.*;
 import model.character.Character;
-
 import java.util.Optional;
 import java.util.stream.Collectors;
-import controller.Controller;
-import controller.Difficulty;
-import controller.PlayerViewObserver;
+
+import controller.gamecontroller.Controller;
+import controller.gameoptions.Difficulty;
+import controller.resources.Resources;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
-import utilities.resources.Resources;
 import view.playerview.PlayerView;
 import view.playerview.PlayerViewImpl;
+import view.playerview.PlayerViewObserver;
 
-/***/
+/**
+ * Implementation of a Human Player Controller.
+ */
 public class HumanController extends AbstractController implements PlayerController, PlayerViewObserver {
 
     private final PlayerView view;
@@ -23,8 +25,11 @@ public class HumanController extends AbstractController implements PlayerControl
     private final Controller controller;
 
     /**
-     * @param difficulty .
-     * @param controller .
+     * Constructor.
+     * @param difficulty 
+     *              the game's difficulty
+     * @param controller 
+     *              the main controller of the game
      */
     public HumanController(final Difficulty difficulty, final Controller controller) {
         super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
@@ -33,7 +38,6 @@ public class HumanController extends AbstractController implements PlayerControl
         this.controller = controller;
         view = new PlayerViewImpl(this, difficulty.getAttempts());
         view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
-        System.out.println(getPlayer().availableQuestions());
     }
 
     /**
@@ -99,7 +103,7 @@ public class HumanController extends AbstractController implements PlayerControl
             view.showErrorMessage(OPPONENT_QUIT);
         } else {
             view.close(status == Status.WON ? PLAYER_WON : PLAYER_LOST 
-                    + (opponentCharacter.isPresent() ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""));
+                    + (opponentCharacter.isPresent() ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""), controller);
         }
     }
 

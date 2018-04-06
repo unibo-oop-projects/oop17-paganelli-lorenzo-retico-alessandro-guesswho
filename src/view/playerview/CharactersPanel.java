@@ -6,9 +6,10 @@ import java.util.stream.Collectors;
 import java.util.List;
 import java.util.*;
 import model.character.Character;
-import utilities.resources.Resources;
 
 import javax.swing.*;
+
+import controller.resources.Resources;
 
 class CharactersPanel extends JPanel {
 

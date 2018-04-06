@@ -39,18 +39,6 @@ public final class AttributeFactory {
     }
 
     /**
-     * Allows to get an Attribute from the String representation of a question.
-     * @param question
-     *              the String representing the question
-     * @return the Attribute
-     */
-    public static Attribute fromQuestion(final String question) {
-        return AttributeFactory.fromString(question.replace(Messages.QUESTION_SUFFIX, "")
-                .replace(Messages.QUESTION_PREFIX, "")
-                .replace(Messages.GENDER_QUESTION_PREFIX, ""));
-    }
-
-    /**
      * Allows to get an Attribute from a String, words order does not matter.
      * @throws IllegalArgumentException 
      *              in case the String is not an Attribute
@@ -66,6 +54,19 @@ public final class AttributeFactory {
                 final Trait trait = AttributeFactory.getTrait(string); 
                 return AttributeFactory.from(trait, AttributeFactory.getFeatures(string, trait));
         }
+    }
+
+    /*------------ NOT USED ------------*/
+    /**
+     * Allows to get an Attribute from the String representation of a question.
+     * @param question
+     *              the String representing the question
+     * @return the Attribute
+     */
+    public static Attribute fromQuestion(final String question) {
+        return AttributeFactory.fromString(question.replace(Messages.QUESTION_SUFFIX, "")
+                .replace(Messages.QUESTION_PREFIX, "")
+                .replace(Messages.GENDER_QUESTION_PREFIX, ""));
     }
 
     /*

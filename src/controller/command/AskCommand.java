@@ -1,6 +1,6 @@
 package controller.command;
 
-import controller.Controller;
+import controller.gamecontroller.Controller;
 import model.question.Question;
 import utilities.Utilities;
 

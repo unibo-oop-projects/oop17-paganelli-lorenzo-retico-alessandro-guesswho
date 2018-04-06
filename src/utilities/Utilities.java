@@ -1,22 +1,17 @@
 package utilities;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedList;
+import java.awt.*;
+import java.util.*;
 import java.util.List;
 
 /**
- * 
- * An utility class that provides some useful methods.
- *
+ * Utility class that provides useful methods.
  */
 public final class Utilities {
 
     private Utilities() {
     }
+
     /**
      * Return a random collection's element.
      * @param collection the collection by which get the element
@@ -37,7 +32,7 @@ public final class Utilities {
      *              the objects to check
      */
     public static void requireNonNull(final Object...objects) {
-        if (Arrays.stream(objects).anyMatch(obj -> Utilities.isNull(obj))) {
+        if (Arrays.stream(objects).anyMatch(obj -> Utilities.isOrContainsNull(obj))) {
             throw new IllegalArgumentException(Messages.NULL_ARGUMENT);
         }
     }
@@ -50,15 +45,15 @@ public final class Utilities {
      * @return a boolean
      *              true if the object is or contains null element, false otherwise
      */
-    public static boolean isNull(final Object obj) {
+    public static boolean isOrContainsNull(final Object obj) {
         if (obj == null) {
             return true;
         }
         if (obj.getClass().isArray()) {
-            return Arrays.stream((Object[]) obj).anyMatch(elem -> Utilities.isNull(elem));
+            return Arrays.stream((Object[]) obj).anyMatch(elem -> Utilities.isOrContainsNull(elem));
         }
         if (obj.getClass().isAssignableFrom(Collections.class)) {
-            return ((Collection<?>) obj).stream().anyMatch(elem -> Utilities.isNull(elem));
+            return ((Collection<?>) obj).stream().anyMatch(elem -> Utilities.isOrContainsNull(elem));
         }
         return false;
     }

@@ -1,9 +1,11 @@
-package concurrentcontroller;
+package controller.gameoptions;
+
+import java.util.Locale;
 
 import model.ai.Ability;
 
 /**
- * An enumeration representing different game's difficulties.
+ * Enumeration representing different game's difficulties.
  */
 public enum Difficulty {
      /**
@@ -44,5 +46,13 @@ public enum Difficulty {
      */
     public boolean questionsDoUpdate() {
         return questionsDoUpdate;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase(Locale.ITALIAN);
     }
 }

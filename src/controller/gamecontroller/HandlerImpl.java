@@ -1,4 +1,4 @@
-package concurrentcontroller;
+package controller.gamecontroller;
 
 import java.io.*;
 import java.util.*;

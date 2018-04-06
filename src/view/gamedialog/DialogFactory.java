@@ -3,50 +3,59 @@ package view.gamedialog;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import javax.swing.*;
-
-import static javax.swing.JOptionPane.*;
 import static java.awt.Dialog.ModalityType.*;
 
-/***/
+/**
+ * Utility class that allows to show game dialogs.
+ */
 public final class DialogFactory {
 
     private DialogFactory() {
     }
 
-    /*------------------- USED -------------------*/
-
     /**
-     * @param owner .
-     * @param message .
-     * @param modal .
-     * @throws InterruptedException .
+     * Allows to show a message dialog (i.e. with the only "ok" button), by giving:
+     * @param owner
+     *              the owner of the dialog
+     * @param message
+     *              the message to show
+     * @param modal
+     *              a boolean to indicate if the dialog should be modal or not
+     * @throws InterruptedException
+     *              in case of interruption (for instance: opponent's quit)
      */
     public static void showMessageDialog(final Window owner, final String message, final boolean modal) throws InterruptedException {
-        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, modal, e -> {
-        });
-        dialog.show(owner);
-        dialog.getAnswer().orElseThrow(InterruptedException::new);
+        DialogFactory.showMessageDialog(owner, message, modal, e -> { });
     }
 
     /**
-     * @param owner .
-     * @param message .
-     * @param modal .
-     * @param onClose .
-     * @throws InterruptedException .
+     * Allows to show a message dialog (i.e. with the only "ok" button), by giving:
+     * @param owner
+     *              the owner of the dialog
+     * @param message
+     *              the message to show
+     * @param modal
+     *              a boolean to indicate if the dialog should be modal or not
+     * @param onClose
+     *              an ActionListener to notify on close
+     * @throws InterruptedException
+     *              in case of interruption (for instance: opponent's quit)
      */
     public static void showMessageDialog(final Window owner, final String message, final boolean modal, final ActionListener onClose) throws InterruptedException {
         final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, modal, onClose);
-        dialog.setIcon(UIManager.getIcon("OptionPane.informationIcon"));
         dialog.show(owner);
         dialog.getAnswer().orElseThrow(InterruptedException::new);
     }
 
     /**
-     * @param owner .
-     * @param question .
-     * @return .
-     * @throws InterruptedException .
+     * Allows to show a question dialog (i.e. with "yes" and "no" buttons), by giving:
+     * @param owner
+     *              the owner of the dialog
+     * @param question
+     *              the question to show
+     * @throws InterruptedException
+     *              in case of interruption (for instance: opponent's quit)
+     * @return the answer
      */
     public static boolean showQuestionDialog(final Window owner, final String question) throws InterruptedException {
         final GameDialog dialog = DialogFactory.createDialog(owner, "Question", question, true);
@@ -54,89 +63,53 @@ public final class DialogFactory {
         final JButton jNo = new JButton("no");
         jYes.addActionListener(e -> { 
             dialog.setAnswer(true); 
-            dialog.remove(); 
+            dialog.dispose(); 
         });
         jNo.addActionListener(e -> { 
             dialog.setAnswer(false); 
-            dialog.remove(); 
+            dialog.dispose(); 
         });
         dialog.addComponents(BorderLayout.SOUTH, jYes);
         dialog.addComponents(BorderLayout.SOUTH, jNo);
-        dialog.setIcon(UIManager.getIcon("OptionPane.questionIcon"));
         dialog.show(owner);
         return dialog.getAnswer().orElseThrow(InterruptedException::new);
     }
 
     /**
-     * @param owner .
-     * @param message .
+     * Allows to show an error dialog (i.e. a message dialog set always on top), by giving:
+     * @param owner 
+     *              the owner of the dialog
+     * @param message
+     *              the message to show
      */
     public static void showErrorDialog(final Window owner, final String message) {
-        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> {
-        });
-        dialog.getDialog().setAlwaysOnTop(true);
-        dialog.setIcon(UIManager.getIcon("OptionPane.errorIcon"));
+        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> { });
+        dialog.setAlwaysOnTop(true);
         dialog.show(owner);
     }
 
-    /*------------------- NOT USED -------------------*/
-
-    /**
-     * @param owner .
-     * @param message .
+    /*
+     * Allows to create a message Dialog.
      */
-    public static void showMessageDialog(final Window owner, final String message) {
-        DialogFactory.createMessageDialog(owner, message, false, e -> {
-        }).show(owner);
-    }
-
-    /**
-     * @param owner .
-     * @param message .
-     * @param onClose .
-     */
-    public static void showMessageDialog(final Window owner, final String message, final ActionListener onClose) {
-        DialogFactory.createMessageDialog(owner, message, false, onClose).show(owner);
-    }
-
-    /**
-     * @param owner .
-     * @param message .
-     * @return .
-     */
-    public static int showModalMessageDialog(final Window owner, final String message) {
-        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, e -> {
-        });
-        dialog.show(owner);
-        return dialog.getAnswer().isPresent() ? OK_OPTION : CLOSED_OPTION;
-    }
-
-    /**
-     * @param owner .
-     * @param message .
-     * @param onClose .
-     * @return .
-     */
-    public static int showModalMessageDialog(final Window owner, final String message, final ActionListener onClose) {
-        final GameDialog dialog = DialogFactory.createMessageDialog(owner, message, true, onClose);
-        dialog.show(owner);
-        return dialog.getAnswer().isPresent() ? OK_OPTION : CLOSED_OPTION;
-    }
-
     private static GameDialog createMessageDialog(final Window owner, final  String msg, final boolean modal, final ActionListener onClose) {
         final GameDialog dialog = DialogFactory.createDialog(owner, "Message", msg, modal);
         final JButton jOk = new JButton("ok");
         jOk.addActionListener(e -> { 
             dialog.setAnswer(true); 
-            dialog.remove(); 
+            dialog.dispose(); 
             onClose.actionPerformed(e);
         });
         dialog.addComponents(BorderLayout.SOUTH, jOk);
         return dialog;
     }
 
+    /*
+     * Allows to create a GameDialog.
+     */
     private static GameDialog createDialog(final Window owner, final String title, final String msg, final boolean modal) {
-        return new GameDialog(owner, title, msg, modal ? DOCUMENT_MODAL : MODELESS);
+        final GameDialog dialog = new GameDialog(owner, title, modal ? DOCUMENT_MODAL : MODELESS);
+        dialog.addComponents(BorderLayout.CENTER, new JLabel(msg));
+        return dialog;
     }
 
 }

@@ -1,6 +1,6 @@
 package controller.command;
 
-import controller.Controller;
+import controller.gamecontroller.Controller;
 
 /**
  * Modeling interface for a Command of the Controller.

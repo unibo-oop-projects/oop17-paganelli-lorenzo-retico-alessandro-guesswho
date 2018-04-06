@@ -51,7 +51,7 @@ public interface CharacterBuilder {
      * Allows to build the Character, it can be called just once.
      * @throws IllegalStateException 
      *              in case Character has already been built  or
-     *              in case that Name and Attributes have not been set
+     *              in case Name and Attributes have not been set
      * @return the Character
      */
     Character build();

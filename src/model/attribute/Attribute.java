@@ -24,9 +24,8 @@ public interface Attribute {
     Set<Enum<?>> getFeatures();
 
     /**
-     * Allows to get the possible questions from this Attribute.
-     * @return a Set of Question each one a possible question about this Attribute.
-     *          One for each feature.
+     * Allows to get all the possible questions from this Attribute.
+     * @return a Set of Question each one a possible question about this Attribute (one for each feature).
      */
     Set<Question> possibleQuestions();
 

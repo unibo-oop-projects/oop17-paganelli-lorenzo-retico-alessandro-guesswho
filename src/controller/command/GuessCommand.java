@@ -1,7 +1,7 @@
 package controller.command;
 
 import utilities.Utilities;
-import controller.Controller;
+import controller.gamecontroller.Controller;
 import model.character.Character;
 
 /**

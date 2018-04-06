@@ -6,8 +6,7 @@ import static model.attribute.Feature.*;
 import utilities.ToString;
 
 /**
- * Enum representing possible Traits, each one has a Set of possible Features.
- * Note that there is no way to include in an Attribute Features that do not belong to the Trait you are describing.
+ * Enumeration representing supported Traits, each one has a Set of possible Features.
  */
 public enum Trait {
 
@@ -34,7 +33,7 @@ public enum Trait {
     @ToString(article = "a")
     MOUTH(Dimension.class),
     /***/
-    SKIN(Complexion.class),
+    COMPLEXION(Complexion.class),
     /***/
     @ToString(article = "a")
     MASK,

@@ -1,51 +1,75 @@
 package view.playerview;
 
 import java.util.Set;
+import controller.gamecontroller.Controller;
 import model.character.Character;
 import model.question.Question;
 
-/***/
+/**
+ * Modeling interface for a human Player Graphic interface.
+ */
 public interface PlayerView {
 
     /**
-     * @param b .
+     * Allows to enable/disable the GUI.
+     * @param b 
+     *              true to enable, false to disable
      */
     void setEnabled(boolean b);
 
     /**
-     * @param remaining .
+     * Allows to update the displayed Characters.
+     * @param remaining 
+     *              the remaining Characters
      */
     void updateCharacters(Set<Character> remaining);
 
     /**
-     * @param remaining .
+     * Allows to update the displayed Questions.
+     * @param remaining 
+     *              the remaining Questions
      */
     void updateQuestions(Set<Question> remaining);
 
-    /***/
+    /**
+     * Allows to update the displayed remaining attempts.
+     */
     void decreaseAttempts();
 
     /**
-     * @param question .
-     * @return .
-     * @throws InterruptedException .
+     * Allows to show a Question and get an answer.
+     * @throws InterruptedException 
+     *              in case of interruption (for instance: opponent's quit).
+     * @param question 
+     *              the Question.
+     * @return the answer
      */
     boolean showQuestion(String question) throws InterruptedException;
 
     /**
-     * @param message .
-     * @throws InterruptedException .
+     * Allows to show a message.
+     * @throws InterruptedException 
+     *              in case of interruption (for instance: opponent's quit).
+     * @param message 
+     *              the message to show
      */
     void showMessage(String message) throws InterruptedException;
 
     /**
-     * @param message .
+     * Allows to show an error message.
+     * Note that this GUI will be closed with this message.
+     * @param message 
+     *              the message.
      */
     void showErrorMessage(String message);
 
     /**
-     * @param message .
+     * Allows to close the GUI.
+     * @param message 
+     *              the message to show before closing.
+     * @param controller 
+     *              the controller to which communicate the closing.
      */
-    void close(String message);
+    void close(String message, Controller controller);
 
 }

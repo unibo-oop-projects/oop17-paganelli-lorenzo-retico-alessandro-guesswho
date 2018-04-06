@@ -2,8 +2,9 @@ package view.playerview;
 
 import java.awt.*;
 import javax.swing.*;
+
+import controller.resources.Resources;
 import utilities.*;
-import utilities.resources.Resources;
 
 class SelectedPanel extends JPanel {
 

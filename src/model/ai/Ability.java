@@ -8,9 +8,9 @@ import utilities.Utilities;
 import model.character.Character;
 
 /**
- * Enum representing different levels of ability.
+ * Enumeration representing different levels of ability.
  * Each ability has a guessing condition, a guessing function and an asking function, the more
- * the ability level is high the more this functions are tricky
+ * the ability level is high the more this functions are tricky.
  */
 public enum Ability {
     /***/

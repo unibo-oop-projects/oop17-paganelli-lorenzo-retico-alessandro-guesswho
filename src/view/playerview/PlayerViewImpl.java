@@ -2,24 +2,24 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.util.Set;
+import java.util.*;
 import javax.swing.*;
-import controller.*;
+import controller.gamecontroller.Controller;
 import model.character.Character;
 import model.question.Question;
-import utilities.Messages;
-import utilities.Utilities;
+import utilities.*;
 import view.gamedialog.DialogFactory;
 import static java.awt.BorderLayout.*;
 
-/***/
+/**
+ * Implementation of PlayerView. 
+ */
 public class PlayerViewImpl extends JFrame implements PlayerView {
 
     /***/
+    public static final int BORD_THICKNESS = 3;
     private static final long serialVersionUID = 1L;
     private static final int GAP = 0;
-    /***/
-    public static final int BORD_THICKNESS = 3;
 
     private final SelectedPanel selectedPanel;
     private final CharactersPanel charactersPanel = new CharactersPanel();
@@ -28,8 +28,11 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private final ActionListener characterGuesser;
 
     /**
-     * @param observer .
-     * @param startingAttempts .
+     * Constructor.
+     * @param observer
+     *                  the observer
+     * @param startingAttempts
+     *                  the number of starting attempts
      */
     public PlayerViewImpl(final PlayerViewObserver observer, final Integer startingAttempts) {
         super();
@@ -51,9 +54,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.add(SOUTH, questionsPanel);
         this.pack();
         this.setMinimumSize(new Dimension(this.getWidth(), this.getHeight()));
-        this.setLocation(Utilities.getScreenDimension().width / 2 - this.getSize().width / 2, 
-                Utilities.getScreenDimension().height / 2 - this.getSize().height / 2);
-        this.setDefaultCloseOperation(HIDE_ON_CLOSE);
+        this.setLocation(ViewPosition.getPoint(this.getSize()));
         this.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) throws RuntimeException {
                 dispose();
@@ -124,9 +125,14 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     @Override
-    public void close(final String message) {
+    public void close(final String message, final Controller mainController) {
+        Arrays.stream(getWindowListeners()).forEach(l -> removeWindowListener(l));
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         try {
-            DialogFactory.showMessageDialog(this, message, false, e -> dispose());
+            DialogFactory.showMessageDialog(this, message, false, e -> {
+                dispose();
+                mainController.finishedGame();
+            });
         } catch (InterruptedException e) {
         }
     }

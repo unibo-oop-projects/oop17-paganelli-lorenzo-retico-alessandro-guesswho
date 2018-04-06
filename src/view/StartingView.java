@@ -2,9 +2,10 @@ package view;
 
 import java.awt.*;
 import javax.swing.*;
-import controller.*;
+import controller.gamecontroller.ControllerImpl;
+import controller.gameoptions.*;
+import controller.resources.LoadingException;
 import utilities.*;
-import utilities.resources.LoadCharacterException;
 
 /***/
 public class StartingView extends JFrame {
@@ -24,7 +25,7 @@ public class StartingView extends JFrame {
             try {
                 new ControllerImpl(modalities.getSelected(), difficulties.getSelected());
                 dispose();
-            } catch (LoadCharacterException ex) {
+            } catch (LoadingException ex) {
                 JOptionPane.showMessageDialog(this, "Couldn't load resources", "Error", JOptionPane.ERROR_MESSAGE);
                 ex.printStackTrace();
                 dispose();

@@ -4,18 +4,19 @@ import static model.attribute.Trait.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
+
+import controller.resources.Resources;
 import model.attribute.*;
 import static model.attribute.Feature.*;
 import model.character.*;
 import model.character.Character;
-import utilities.resources.Resources;
 
 class TestPlayer {
 
     @Test
     public void testPlayer() {
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(Resources.getCharacters(), null));
-        assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(null, 1));
+        //assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(null, 1));
         assertThrows(IllegalArgumentException.class, () -> new PlayerImpl(new HashSet<>(), 1));
         final Player p = new PlayerImpl(Resources.getCharacters(), 3);
         assertThrows(IllegalStateException.class, () -> p.getSelected());

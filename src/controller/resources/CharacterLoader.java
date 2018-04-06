@@ -1,4 +1,4 @@
-package utilities.resources;
+package controller.resources;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,23 +28,14 @@ import model.character.CharacterBuilder;
 import model.character.CharacterBuilderImpl;
 import utilities.Utilities;
 
-/**
- * 
- * An utility class that allows to load and obtain a set of characters by an XML file.
- *
- */
-public final class CharacterLoader {
+final class CharacterLoader {
 
     private static final List<String> TRAITS_NAME = Arrays.stream(Trait.values()).map(t -> t.toString()).collect(Collectors.toList());
 
     private CharacterLoader() {
     }
-    /**
-     * @param fileName .
-     * @return .
-     * @throws LoadCharacterException .
-     */
-    public static Set<Character> loadCharacters(final String fileName) throws LoadCharacterException {
+
+    public static Set<Character> loadCharacters(final String fileName) throws LoadingException {
         Utilities.requireNonNull(fileName);
         final Set<Character> characters = new HashSet<>();
         final DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
@@ -66,7 +57,7 @@ public final class CharacterLoader {
             }
             return Collections.unmodifiableSet(characters);
         } catch (ParserConfigurationException | SAXException | IOException e) {
-            throw new LoadCharacterException();
+            throw new LoadingException();
         } 
     }
 

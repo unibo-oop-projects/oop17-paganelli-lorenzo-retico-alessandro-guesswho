@@ -3,11 +3,10 @@ package controller;
 import view.StartingView;
 
 /**
- * 
- * Starter class.
- *
+ * Contains main.
  */
 public final class GuessWhoApp {
+
     /**
      * Allows to start application.
      * @param args ignored

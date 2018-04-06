@@ -21,6 +21,6 @@
     <character name="Brett" hairs="short brown" eyes="brown" complexion="light" gender="male"></character>
     <character name="Trudi" hairs="long straight brown" eyes="brown" complexion="light" gender="female"></character>
     <character name="Maynard" hairs="short black" eyes="brown" moustache="black" beard="black" complexion="light" gender="male"></character>
-    <character name="Vincent" hairs="long straight brown" eyes="blue" earring="yes" complexion="light" gender="male"></character>
+    <character name="Vincent" hairs="long straight black" eyes="blue" earring="yes" complexion="light" gender="male"></character>
     <character name="Winston" hairs="short grey" eyes="brown" moustache="grey" complexion="light" gender="male"></character>
 </characters>

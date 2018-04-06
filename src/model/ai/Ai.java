@@ -1,13 +1,12 @@
 package model.ai;
 
 import java.util.function.*;
-
 import controller.command.*;
 import model.player.Player;
 import utilities.Utilities;
 
 /**
- * Ai simulates Players' decisions, it is a Function from Player to Command.
+ * Artificial Intelligence simulates Players' decisions, it is a Function from Player to Command.
  * Because of that, it does not have any type of memory, the decisions are taken with greedy algorithms.
  * Its level of Ability can be set in the constructor, by implementing your own ability tier you can program Ai's behavior.
  */

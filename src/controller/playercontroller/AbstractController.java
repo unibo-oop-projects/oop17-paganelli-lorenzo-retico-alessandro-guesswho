@@ -1,7 +1,6 @@
 package controller.playercontroller;
 
 import java.util.Optional;
-
 import model.character.Character;
 import model.player.Player;
 import model.question.Question;
@@ -20,6 +19,11 @@ abstract class AbstractController implements PlayerController {
     @Override
     public Character getSelected() {
         return player.getSelected();
+    }
+
+    @Override
+    public Status getStatus() {
+        return hasGuessed ? Status.WON : (player.getRemainingAttempts() == 0 ? Status.LOST : Status.PLAYING);
     }
 
     @Override
@@ -52,11 +56,6 @@ abstract class AbstractController implements PlayerController {
         } else {
             hasGuessed = true;
         }
-    }
-
-    @Override
-    public Status getStatus() {
-        return hasGuessed ? Status.WON : (player.getRemainingAttempts() == 0 ? Status.LOST : Status.PLAYING);
     }
 
     @Override

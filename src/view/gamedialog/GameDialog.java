@@ -4,13 +4,13 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
+import utilities.Utilities;
+
 class GameDialog extends JDialog {
 
-    /***/
     private static final long serialVersionUID = 1L;
-
-    private static final int WIDTH_PROPORTION = 3;
-    private static final int HEIGHT_PROPORTION = 3;
+    private static final int WIDTH_PROPORTION = 8;
+    private static final int HEIGHT_PROPORTION = 8;
 
     private Optional<Boolean> answer = Optional.empty();
     private final Map<String, JPanel> panels = new HashMap<>();
@@ -40,23 +40,13 @@ class GameDialog extends JDialog {
     }
 
     public void show(final Window parent) {
-        setDialog(parent);
-        this.toFront();
+        this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION,
+                Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
+        this.pack();
+        this.setResizable(false);
+        this.setLocationRelativeTo(parent);
+        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.setVisible(true);
     }
 
-    private void setDialog(final Window parent) {
-        pack();
-        setSize(calculateSize(parent));
-        setResizable(false);
-        setLocationRelativeTo(parent);
-        setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
-    }
-
-    private Dimension calculateSize(final Window parent) {
-        final Dimension newDimension = new Dimension(parent.getWidth() / WIDTH_PROPORTION, parent.getHeight() / HEIGHT_PROPORTION);
-        final boolean widthBool = getSize().getWidth() < newDimension.getWidth();
-        final boolean heightBool = getSize().getHeight() < newDimension.getHeight();
-        return widthBool && heightBool ? newDimension : getSize();
-    }
 }

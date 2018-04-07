@@ -8,6 +8,8 @@ import model.character.Character;
 import model.question.Question;
 import utilities.*;
 import view.gamedialog.DialogFactory;
+import view.viewposition.PositionManager;
+
 import static java.awt.BorderLayout.*;
 
 /**
@@ -54,7 +56,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.add(SOUTH, questionsPanel);
         this.pack();
         this.setMinimumSize(new Dimension(this.getWidth(), this.getHeight()));
-        this.setLocation(ViewPosition.getPoint(this.getSize()));
+        this.setLocation(PositionManager.getPoint(this.getSize()));
         onClose = () -> { 
             dispose(); 
             observer.exit(); 

@@ -11,7 +11,7 @@ import controller.resources.*;
 import model.question.Question;
 import utilities.Utilities;
 import view.StartingView;
-import view.playerview.ViewPosition;
+import view.viewposition.PositionManager;
 
 /**
  * Controller implementation.
@@ -43,7 +43,7 @@ public class ControllerImpl implements Controller {
         Utilities.requireNonNull(modality, difficulty);
         LOG.addHandler(new HandlerImpl());
         Resources.load();
-        ViewPosition.createPositions(modality);
+        PositionManager.createPositions(modality);
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < modality.getNumberOfHumans() 
                 ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));
         current = Utilities.getRandom(players);

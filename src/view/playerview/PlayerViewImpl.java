@@ -4,7 +4,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
-import controller.gamecontroller.Controller;
 import model.character.Character;
 import model.question.Question;
 import utilities.*;
@@ -26,6 +25,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private final QuestionsPanel questionsPanel = new QuestionsPanel();
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
+    private final Runnable onClose;
 
     /**
      * Constructor.
@@ -55,10 +55,13 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.pack();
         this.setMinimumSize(new Dimension(this.getWidth(), this.getHeight()));
         this.setLocation(ViewPosition.getPoint(this.getSize()));
+        onClose = () -> { 
+            dispose(); 
+            observer.exit(); 
+        };
         this.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) throws RuntimeException {
-                dispose();
-                observer.quit();
+                onClose.run();
             }
         });
         this.setTitle(Messages.TITLE);
@@ -118,21 +121,18 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      */
     public void showErrorMessage(final String message) {
         DialogFactory.showErrorDialog(this, message);
-        dispose();
+        onClose.run();
     }
 
     /**
      * @inheritDoc
      */
     @Override
-    public void close(final String message, final Controller mainController) {
+    public void close(final String message) {
         Arrays.stream(getWindowListeners()).forEach(l -> removeWindowListener(l));
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         try {
-            DialogFactory.showMessageDialog(this, message, false, e -> {
-                dispose();
-                mainController.finishedGame();
-            });
+            DialogFactory.showMessageDialog(this, message, false, e -> onClose.run());
         } catch (InterruptedException e) {
         }
     }

@@ -98,13 +98,24 @@ public class HumanController extends AbstractController implements PlayerControl
      */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
-        Utilities.requireNonNull(status);
+        Utilities.requireNonNull(status, opponentCharacter);
         if (status == Status.OPPONENT_QUIT) {
             view.showErrorMessage(OPPONENT_QUIT);
         } else {
             view.close(status == Status.WON ? PLAYER_WON : PLAYER_LOST 
-                    + (opponentCharacter.isPresent() ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""), controller);
+                    + (opponentCharacter.isPresent() ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""));
         }
+    }
+
+    /**
+     * @iheritDoc
+     */
+    @Override
+    public void select(final String name) {
+        Utilities.requireNonNull(name);
+        view.setEnabled(false);
+        getPlayer().select(name);
+        controller.selected(this, name);
     }
 
     /**
@@ -131,19 +142,8 @@ public class HumanController extends AbstractController implements PlayerControl
      * @iheritDoc
      */
     @Override
-    public void select(final String name) {
-        Utilities.requireNonNull(name);
-        view.setEnabled(false);
-        getPlayer().select(name);
-        controller.selected(this, name);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void quit() {
-        controller.quitGame(this);
+    public void exit() {
+        controller.endGame(this);
     }
 
     private void updateView(final boolean answer) throws InterruptedException {

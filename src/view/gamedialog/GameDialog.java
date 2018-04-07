@@ -41,6 +41,7 @@ class GameDialog extends JDialog {
 
     public void show(final Window parent) {
         setDialog(parent);
+        this.toFront();
         this.setVisible(true);
     }
 

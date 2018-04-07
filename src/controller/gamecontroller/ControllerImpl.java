@@ -4,9 +4,7 @@ import static utilities.Messages.*;
 import java.util.*;
 import java.util.logging.*;
 import java.util.stream.IntStream;
-
-import controller.gameoptions.Difficulty;
-import controller.gameoptions.Modality;
+import controller.gameoptions.*;
 import controller.playercontroller.*;
 import controller.playercontroller.PlayerController.Status;
 import controller.resources.*;
@@ -20,18 +18,22 @@ import view.playerview.ViewPosition;
  */
 public class ControllerImpl implements Controller {
 
+    private enum GameStatus {
+        STARTING, ON_GOING, ENDED;
+    }
+
     private static final int NUMBER_OF_PLAYERS = 2;
 
     private static final Logger LOG = Logger.getAnonymousLogger();
     private final List<PlayerController> players = new ArrayList<>();
     private PlayerController current;
-    private int numberOfPlayersReady;
-    private int numberOfPlayersFinish;
+    private GameStatus status = GameStatus.STARTING;
+    private int playersInGame;
 
     /**
      * Constructor.
      * @throws LoadingException 
-     *              in case of error during character loading.
+     *              in case of error during loading of resources.
      * @param modality 
      *              the game's modality.
      * @param difficulty 
@@ -53,9 +55,10 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void selected(final PlayerController player, final String characterName) {
+        this.checkStatus(GameStatus.STARTING);
         Utilities.requireNonNull(player, characterName);
         this.logg(player, HAS_SELECTED + characterName);
-        numberOfPlayersReady++;
+        playersInGame++;
         this.checkReady();
     }
 
@@ -64,6 +67,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void askOpponent(final Question question) {
+        this.checkStatus(GameStatus.ON_GOING);
         try {
             Utilities.requireNonNull(question);
             this.logg(current, question.toString());
@@ -80,6 +84,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void guessOpponentCharacter(final String name) {
+        this.checkStatus(GameStatus.ON_GOING);
         try {
             Utilities.requireNonNull(name);
             this.logg(current, CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX);
@@ -95,26 +100,25 @@ public class ControllerImpl implements Controller {
      * @inheritDoc
      */
     @Override
-    public void quitGame(final PlayerController player) {
+    public void endGame(final PlayerController player) {
         Utilities.requireNonNull(player);
-        this.logg(player.equals(current) ? current : getOpponent(), EXIT);
-        (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
-                Optional.empty());
-        LOG.getHandlers()[0].close();
-    }
-    /**
-     * @inheritDoc
-     */
-    @Override
-    public void finishedGame() {
-        numberOfPlayersFinish++;
-        if (numberOfPlayersFinish == NUMBER_OF_PLAYERS) {
-            new StartingView();
+        playersInGame--;
+        if (status == GameStatus.ON_GOING) { //i.e. a Player has quitted before the ending of the game
+            status = GameStatus.ENDED;
+            this.logg(player.equals(current) ? current : getOpponent(), EXIT);
+            (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
+                    Optional.empty());
+            LOG.getHandlers()[0].close();
+        } else { //i.e. a Player has properly closed his view after the ending of the game
+            if (playersInGame == 0) {
+                new StartingView();
+            }
         }
     }
 
     private void endTurn(final Status status) {
         if (status != Status.PLAYING) {
+            this.status = GameStatus.ENDED;
             final Status opponentStatus = status == Status.WON ? Status.LOST : Status.WON;
             this.logg(current, status.name().toLowerCase(Locale.ITALIAN));
             this.logg(getOpponent(), opponentStatus.name().toLowerCase(Locale.ITALIAN));
@@ -137,13 +141,20 @@ public class ControllerImpl implements Controller {
     }
 
     private void checkReady() {
-        if (numberOfPlayersReady == NUMBER_OF_PLAYERS && players.size() == NUMBER_OF_PLAYERS) {
+        if (playersInGame == NUMBER_OF_PLAYERS && players.size() == NUMBER_OF_PLAYERS) {
+            status = GameStatus.ON_GOING;
             current.play();
         }
     } 
 
     private PlayerController getOpponent() {
         return players.get((players.indexOf(current) + 1) % NUMBER_OF_PLAYERS);
+    }
+
+    private void checkStatus(final GameStatus required) {
+        if (status != required) {
+            throw new IllegalStateException("Game status is :" + status);
+        }
     }
 
 }

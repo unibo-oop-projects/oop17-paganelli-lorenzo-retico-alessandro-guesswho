@@ -78,9 +78,9 @@ public interface PlayerController {
     void registerAnswer(String name, boolean answer) throws InterruptedException;
 
     /**
-     * Communicate the player that game is finished.
+     * Communicate the player that game is ended.
      * @param status 
-     *                  this player status
+     *                  this player final status
      * @param opponentCharacter 
      *                  the opponent's Character if present
      */

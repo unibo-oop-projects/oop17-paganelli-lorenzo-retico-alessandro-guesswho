@@ -48,7 +48,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
-        controller.finishedGame();
+        controller.endGame(this);
     }
 
 }

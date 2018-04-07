@@ -1,7 +1,6 @@
 package view.playerview;
 
 import java.util.Set;
-import controller.gamecontroller.Controller;
 import model.character.Character;
 import model.question.Question;
 
@@ -56,20 +55,21 @@ public interface PlayerView {
     void showMessage(String message) throws InterruptedException;
 
     /**
-     * Allows to show an error message.
-     * Note that this GUI will be closed with this message.
+     * Allows to show an error message, note that this GUI will be closed with this message.
+     * The difference between this method and the "close" method is that an error message has
+     * the highest priority available and blocks the control flow.
      * @param message 
      *              the message.
      */
     void showErrorMessage(String message);
 
     /**
-     * Allows to close the GUI.
+     * Allows to close the GUI displaying a message.
+     * The difference between this method and the "showErrorMessage" is that this one does not
+     * block the control flow.
      * @param message 
      *              the message to show before closing.
-     * @param controller 
-     *              the controller to which communicate the closing.
      */
-    void close(String message, Controller controller);
+    void close(String message);
 
 }

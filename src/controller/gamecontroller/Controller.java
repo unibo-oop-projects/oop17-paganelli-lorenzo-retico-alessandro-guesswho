@@ -5,7 +5,7 @@ import model.question.Question;
 
 /**
  * Modeling interface for the Controller of the game: manages the creation of View/Player(s) and the progress of the game.
- * This interface defines the way a Player can interact with his opponent.
+ * This interface also defines the way a Player can interact with his opponent.
  */
 public interface Controller {
 
@@ -19,7 +19,7 @@ public interface Controller {
     void selected(PlayerController player, String characterName);
 
     /**
-     * Allows Players to ask the opponent a Question.
+     * Allows Players to ask a Question to the opponent.
      * @param question 
      *                  the Question to ask.
      */
@@ -33,15 +33,10 @@ public interface Controller {
     void guessOpponentCharacter(String name);
 
     /**
-     * Allows Players to quit the game (i.e. exit before it's finished).
+     * Allows Players to properly quit the game.
      * @param player 
      *                  the Controller of the Player who wants to quit.
      */
-    void quitGame(PlayerController player);
-
-    /**
-     * Allows Players to properly exit the game (i.e. exit after it's finished).
-     */
-    void finishedGame();
+    void endGame(PlayerController player);
 
 }

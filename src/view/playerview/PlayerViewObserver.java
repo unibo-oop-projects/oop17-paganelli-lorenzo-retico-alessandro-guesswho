@@ -8,7 +8,14 @@ import model.question.Question;
 public interface PlayerViewObserver {
 
     /**
-     * Allows to ask the opponent a Question.
+     * Allows to select this Player Character.
+     * @param name 
+     *                  the selected name.
+     */
+    void select(String name);
+
+    /**
+     * Allows to ask a Question to the opponent.
      * @throws IllegalArgumentException 
      *                  in case of null argument
      * @param question 
@@ -24,15 +31,8 @@ public interface PlayerViewObserver {
     void guessOpponentCharacter(String name);
 
     /**
-     * Allows to select this Player Character.
-     * @param name 
-     *                  the selected name.
+     * Notifies the Controller that the View has been closed.
      */
-    void select(String name);
-
-    /**
-     * Allows to properly quit the game (i.e. exit before it's finished).
-     */
-    void quit();
+    void exit();
 
 }

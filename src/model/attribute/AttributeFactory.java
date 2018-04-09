@@ -48,8 +48,8 @@ public final class AttributeFactory {
      */
     public static Attribute fromString(final String string) {
         switch (string) {
-            case "male" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE);
-            case "female" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.FEMALE);
+            case "gender male" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE);
+            case "gender female" : return AttributeFactory.from(Trait.GENDER, Feature.Gender.FEMALE);
             default : 
                 final Trait trait = AttributeFactory.getTrait(string); 
                 return AttributeFactory.from(trait, AttributeFactory.getFeatures(string, trait));

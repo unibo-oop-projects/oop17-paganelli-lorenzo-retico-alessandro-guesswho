@@ -66,7 +66,7 @@ final class CharacterLoader {
         TRAITS_NAME.stream().forEach(a -> {
             final String attr = characterElement.getAttribute(a);
             if (!attr.isEmpty()) {
-                a = attr.equals("yes") ? a : a.concat(attr);
+                a = attr.equals("yes") ? a : a.concat(" " + attr);
                 attributes.add(AttributeFactory.fromString(a));
             }
         });

@@ -25,6 +25,7 @@ public final class PositionManager {
      * @param modality the game's modality
      */
     public static void createPositions(final Modality modality) {
+        Utilities.requireNonNull(modality);
         if (modality != Modality.SIMULATION) {
             positions = (modality == Modality.SINGLE_PLAYER  ? Stream.of(ViewPosition.CENTER).iterator() : Stream.of(ViewPosition.LEFT, ViewPosition.RIGHT).iterator()); 
         }
@@ -39,9 +40,18 @@ public final class PositionManager {
         if (!positions.hasNext()) {
             throw new UnsupportedOperationException();
         }
-        final ViewPosition parent = positions.next();
-        final Point newPoint = new Point(parent.getPoint());
-        newPoint.translate((parent.getDimension().width - childrenDimension.width) / 2, (parent.getDimension().height - childrenDimension.height) / 2);
+        return getSpecificPosition(childrenDimension, positions.next());
+    }
+    /**
+     * Obtain the Point to place a Component in a specific ViewPosition.
+     * @param childrenDimension the dimension of the component
+     * @param position the ViewPosition
+     * @return the Point
+     */
+    public static Point getSpecificPosition(final Dimension childrenDimension, final ViewPosition position) {
+        Utilities.requireNonNull(childrenDimension, position);
+        final Point newPoint = new Point(position.getPoint());
+        newPoint.translate((position.getDimension().width - childrenDimension.width) / 2, (position.getDimension().height - childrenDimension.height) / 2);
         return newPoint;
     }
 

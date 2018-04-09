@@ -6,6 +6,8 @@ import controller.gamecontroller.ControllerImpl;
 import controller.gameoptions.*;
 import controller.resources.LoadingException;
 import utilities.*;
+import view.viewposition.PositionManager;
+import view.viewposition.ViewPosition;
 
 /***/
 public class StartingView extends JFrame {
@@ -24,10 +26,10 @@ public class StartingView extends JFrame {
         jStart.addActionListener(e -> {
             try {
                 new ControllerImpl(modalities.getSelected(), difficulties.getSelected());
-                dispose();
             } catch (LoadingException ex) {
                 JOptionPane.showMessageDialog(this, "Couldn't load resources", "Error", JOptionPane.ERROR_MESSAGE);
                 ex.printStackTrace();
+            } finally {
                 dispose();
             }
         });
@@ -42,9 +44,8 @@ public class StartingView extends JFrame {
         this.add(BorderLayout.SOUTH, south);
         this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION, 
                 Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
-        this.setLocation(Utilities.getScreenDimension().width / 2 - this.getSize().width / 2, 
-                Utilities.getScreenDimension().height / 2 - this.getSize().height / 2);
         this.pack();
+        this.setLocation(PositionManager.getSpecificPosition(this.getSize(), ViewPosition.CENTER));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle(Messages.TITLE);
         this.setVisible(true);

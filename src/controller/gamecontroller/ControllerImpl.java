@@ -23,12 +23,12 @@ public class ControllerImpl implements Controller {
     }
 
     private static final int NUMBER_OF_PLAYERS = 2;
-
     private static final Logger LOG = Logger.getAnonymousLogger();
+
     private final List<PlayerController> players = new ArrayList<>();
     private PlayerController current;
-    private GameStatus status = GameStatus.STARTING;
     private int playersInGame;
+    private GameStatus status = GameStatus.STARTING;
 
     /**
      * Constructor.
@@ -57,8 +57,9 @@ public class ControllerImpl implements Controller {
     public void selected(final PlayerController player, final String characterName) {
         this.checkStatus(GameStatus.STARTING);
         Utilities.requireNonNull(player, characterName);
-        this.logg(player, HAS_SELECTED + characterName);
         playersInGame++;
+        LOG.log(Level.INFO, HAS_SELECTED + characterName, 
+                (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + playersInGame);
         this.checkReady();
     }
 
@@ -68,8 +69,8 @@ public class ControllerImpl implements Controller {
     @Override
     public void askOpponent(final Question question) {
         this.checkStatus(GameStatus.ON_GOING);
+        Utilities.requireNonNull(question);
         try {
-            Utilities.requireNonNull(question);
             this.logg(current, question.toString());
             final boolean answer = getOpponent().askPlayer(question);
             this.logg(getOpponent(), answer ? YES : NO);
@@ -85,8 +86,8 @@ public class ControllerImpl implements Controller {
     @Override
     public void guessOpponentCharacter(final String name) {
         this.checkStatus(GameStatus.ON_GOING);
+        Utilities.requireNonNull(name);
         try {
-            Utilities.requireNonNull(name);
             this.logg(current, CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX);
             final boolean answer = getOpponent().guessPlayerCharacter(name);
             this.logg(getOpponent(), answer ? YES : NO);
@@ -106,8 +107,7 @@ public class ControllerImpl implements Controller {
         if (status == GameStatus.ON_GOING) { //i.e. a Player has quitted before the ending of the game
             status = GameStatus.ENDED;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
-            (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
-                    Optional.empty());
+            (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, Optional.empty());
             LOG.getHandlers()[0].close();
         } else { //i.e. a Player has properly closed his view after the ending of the game
             if (playersInGame == 0) {
@@ -136,8 +136,7 @@ public class ControllerImpl implements Controller {
     }
 
     private String getName(final PlayerController player) {
-        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
-                + (players.indexOf(player) == -1 ? players.size() : players.indexOf(player));
+        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + (players.indexOf(player) + 1);
     }
 
     private void checkReady() {

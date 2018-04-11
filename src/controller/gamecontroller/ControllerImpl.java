@@ -25,6 +25,7 @@ public class ControllerImpl implements Controller {
     private static final int NUMBER_OF_PLAYERS = 2;
     private static final Logger LOG = Logger.getAnonymousLogger();
 
+    private final Modality modality;
     private final List<PlayerController> players = new ArrayList<>();
     private PlayerController current;
     private int playersInGame;
@@ -41,6 +42,7 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl(final Modality modality, final Difficulty difficulty) throws LoadingException {
         Utilities.requireNonNull(modality, difficulty);
+        this.modality = modality;
         LOG.addHandler(new HandlerImpl());
         Resources.load();
         PositionManager.createPositions(modality);

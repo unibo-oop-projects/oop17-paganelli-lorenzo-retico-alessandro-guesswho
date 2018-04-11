@@ -53,7 +53,7 @@ class CharactersPanel extends JPanel {
 
         /***/
         private static final long serialVersionUID = 1L;
-        private static final int BORD_THICKNESS = 2;
+        private static final int BORD_THICKNESS = 1;
         private final JButton button;
         private final JLabel imageLabel;
 

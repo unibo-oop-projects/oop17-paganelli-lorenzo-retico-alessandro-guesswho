@@ -96,6 +96,9 @@ public final class Resources {
         return image.getBufferedImage();
     }
 
+    public static void loadLogFile() {
+    }
+    
     /*----------- DEMO PACK ------------
     private static Set<Character> demoPack() {
         final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);

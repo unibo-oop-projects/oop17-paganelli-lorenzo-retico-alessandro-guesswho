@@ -3,7 +3,6 @@ package view.gamedialog;
 import java.awt.*;
 import java.util.*;
 import javax.swing.*;
-
 import utilities.Utilities;
 
 class GameDialog extends JDialog {

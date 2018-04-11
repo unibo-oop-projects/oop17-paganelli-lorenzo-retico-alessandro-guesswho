@@ -2,6 +2,8 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.*;
@@ -45,8 +47,10 @@ class CharactersPanel extends JPanel {
     }
 
     public void update(final Set<Character> remaining) {
-        characters.removeIf(c -> !remaining.stream().map(character -> character.getName())
-                .anyMatch(name -> name.equals(c.getButton().getText())));
+        final Set<CharacterButton> removedCharacters = characters.stream().filter(c -> !remaining.stream()
+                .map(character -> character.getName()).anyMatch(name -> name.equals(c.getButton().getText())))
+                .peek(c -> c.disableImage()).collect(Collectors.toSet());
+        characters.removeAll(removedCharacters);
     }
 
     private class CharacterButton extends JComponent {
@@ -54,8 +58,11 @@ class CharactersPanel extends JPanel {
         /***/
         private static final long serialVersionUID = 1L;
         private static final int BORD_THICKNESS = 2;
+        private static final int BORDER = 3;
+        private static final int MANTAIN_ASPECT_RATIO = -1;
         private final JButton button;
         private final JLabel imageLabel;
+        private boolean isImageDisable;
 
         /**
          * @param name .
@@ -63,6 +70,20 @@ class CharactersPanel extends JPanel {
          */
         CharacterButton(final String name, final Image image) {
             super();
+            this.addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentResized(final ComponentEvent e) {
+                    final Dimension componentDimension = new Dimension(e.getComponent().getHeight(), e.getComponent().getHeight() - button.getHeight());
+                    if (componentDimension.width >= componentDimension.height) {
+                        imageLabel.setIcon(new ImageIcon(image.getScaledInstance(MANTAIN_ASPECT_RATIO, componentDimension.height - BORDER, Image.SCALE_SMOOTH)));
+                    } else {
+                        imageLabel.setIcon(new ImageIcon(image.getScaledInstance(componentDimension.width - BORDER, MANTAIN_ASPECT_RATIO, Image.SCALE_SMOOTH)));
+                    }
+                    if (isImageDisable) {
+                        imageLabel.setIcon(imageLabel.getDisabledIcon());
+                    }
+                }
+            });
             button = new JButton(name);
             imageLabel = new JLabel(new ImageIcon(image));
             this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -75,6 +96,11 @@ class CharactersPanel extends JPanel {
 
         public JButton getButton() {
             return button;
+        }
+
+        public void disableImage() {
+            this.isImageDisable = true;
+            imageLabel.setIcon(imageLabel.getDisabledIcon());
         }
 
     }

@@ -5,6 +5,7 @@ import javax.swing.JComboBox;
 import javax.swing.JPanel;
 
 import model.question.Question;
+import utilities.Utilities;
 
 class TabPanel extends JPanel { 
 
@@ -17,13 +18,14 @@ class TabPanel extends JPanel {
 
     TabPanel(final Set<Question> startingQuestion) {
         super();
+        Utilities.requireNonNull(startingQuestion);
         startingQuestion.stream().forEach(q -> questions.addItem(q));
         this.add(questions);
     }
 
-    public void update(final Set<Question> questions) {
+    public void update(final Set<Question> newQuestions) {
         this.questions.removeAllItems();
-        questions.stream().forEach(q -> this.questions.addItem(q));
+        newQuestions.stream().forEach(q -> questions.addItem(q));
     }
 
     public Question getQuestion() {

@@ -22,19 +22,16 @@ class QuestionsPanel extends JPanel {
     private static final long serialVersionUID = 1L;
 
     private final JButton jAsk = new JButton("ask");
-    private final Map<String, JComboBox<Question>> questions = new HashMap<>();
+    private final Map<String, TabPanel> questions = new HashMap<>();
     private final JTabbedPane tabbedPane = new JTabbedPane();
 
     QuestionsPanel(final Set<Question> startingQuestions) {
         super();
         this.setLayout(new BorderLayout());
         Arrays.stream(Trait.values()).forEach(e -> {
-            //tab.addItem(defaultQuestion);
             final Set<Question> traitQuestions = filterQuestions(e.toString(), startingQuestions);
             if (!traitQuestions.isEmpty()) {
-                final JComboBox<Question> tab = new JComboBox<>();
-                //final TabPanel tab = new TabPanel(traitQuestions);
-                traitQuestions.stream().forEach(q -> tab.addItem(q));
+                final TabPanel tab = new TabPanel(traitQuestions);
                 tabbedPane.add(e.toString(), tab);
                 questions.put(e.toString(), tab);
             }
@@ -60,10 +57,7 @@ class QuestionsPanel extends JPanel {
             if (traitQuestions.isEmpty()) {
                 removeTrait.add(e.getKey());
             } else {
-                final JComboBox<Question> comboBox = e.getValue();
-                comboBox.removeAllItems();
-                traitQuestions.stream().forEach(q -> comboBox.addItem(q));
-                //e.getValue().update(traitQuestions);
+                e.getValue().update(traitQuestions);
             }
         });
         removeTrait.stream().forEach(t -> {
@@ -75,11 +69,8 @@ class QuestionsPanel extends JPanel {
         }
     }
 
-    @SuppressWarnings("unchecked")
     public Question getSelectedQuestion() { 
-        final JComboBox<Question> jComboBox = (JComboBox<Question>) tabbedPane.getSelectedComponent();
-        return jComboBox.getItemAt(jComboBox.getSelectedIndex());
-        //return ((TabPanel) tabbedPane.getSelectedComponent()).getQuestion();
+        return ((TabPanel) tabbedPane.getSelectedComponent()).getQuestion();
     }
 
     private Set<Question> filterQuestions(final String trait, final Set<Question> questions) {

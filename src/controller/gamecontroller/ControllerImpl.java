@@ -102,15 +102,16 @@ public class ControllerImpl implements Controller {
     @Override
     public void endGame(final PlayerController player) {
         Utilities.requireNonNull(player);
-        playersInGame--;
-        if (status == GameStatus.ON_GOING) { //i.e. a Player has quitted before the ending of the game
+        if (status != GameStatus.ENDED) {
             status = GameStatus.ENDED;
+            playersInGame = NUMBER_OF_PLAYERS - 1;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
             (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
                     Optional.empty());
-            LOG.getHandlers()[0].close();
         } else { //i.e. a Player has properly closed his view after the ending of the game
+            playersInGame--;
             if (playersInGame == 0) {
+                LOG.getHandlers()[0].close();
                 new StartingView();
             }
         }
@@ -124,7 +125,6 @@ public class ControllerImpl implements Controller {
             this.logg(getOpponent(), opponentStatus.name().toLowerCase(Locale.ITALIAN));
             current.endGame(status, Optional.of(getOpponent().getSelected()));
             getOpponent().endGame(opponentStatus, Optional.of(current.getSelected()));
-            LOG.getHandlers()[0].close();
         } else {
             current = getOpponent();
             current.play();

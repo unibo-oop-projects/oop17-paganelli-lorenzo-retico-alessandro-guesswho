@@ -25,7 +25,7 @@ class TestUtilities {
 
     @Test
     public void testCharacterBuilder() {
-       final CharacterBuilder cBuilder = new CharacterBuilderImpl();
+       final CharacterBuilder cBuilder = new CharacterBuilder();
        assertThrows(IllegalStateException.class, () -> cBuilder.build());
        assertThrows(IllegalArgumentException.class, () -> cBuilder.setName(null));
        assertThrows(IllegalArgumentException.class, () -> cBuilder.add(null));

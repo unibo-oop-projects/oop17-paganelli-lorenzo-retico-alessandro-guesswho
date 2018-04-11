@@ -29,7 +29,7 @@ class TestPlayer {
         System.out.println("Selected: " + System.lineSeparator() + p.getSelected());
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
-        final Character rufy = new CharacterBuilderImpl().setName("rufy")
+        final Character rufy = new CharacterBuilder().setName("rufy")
                 .addAll(rufyHairs, AttributeFactory.from(GENDER, Gender.MALE), AttributeFactory.fromString("a hat")).build();
         assertTrue(p.getSelected().equals(rufy));
         assertTrue(p.getAvailables().equals(Resources.getCharacters()));
@@ -37,7 +37,7 @@ class TestPlayer {
         System.out.println("Filter from short hairs: ");
         System.out.println("Availables: " + System.lineSeparator() + p.getAvailables());
         final Attribute zoroHairs = AttributeFactory.from(HAIRS, Color.GREEN, Length.SHORT);
-        final Character zoro = new CharacterBuilderImpl().setName("zoro")
+        final Character zoro = new CharacterBuilder().setName("zoro")
                 .addAll(zoroHairs, AttributeFactory.from(GENDER, Gender.MALE)).build();
         assertTrue(p.getAvailables().contains(rufy) && p.getAvailables().contains(zoro));
         p.remove("zoro");

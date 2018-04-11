@@ -1,14 +1,19 @@
 package model.player;
 
+import java.util.*;
 import model.character.Character;
-import java.util.Set;
+import utilities.Utilities;
 
 /**
- * Modeling interface for PlayerBuilder.
+ * Allows to properly build Players.
  * Note that there is no way to build a Player with less than 1 attempt or 2 characters to play with,
  * in that case an IllegalArgumentException will be thrown.
  */
-public interface PlayerBuilder {
+public class PlayerBuilder {
+
+    private Integer attempts;
+    private Set<Character> characters = new HashSet<>();
+    private boolean hasBuilt = false;
 
     /**
      * Allows to set the number of Attempts.
@@ -20,7 +25,15 @@ public interface PlayerBuilder {
      * @param attempts the attempts
      * @return the PlayerBuilder
      */
-    PlayerBuilder setAttempts(Integer attempts);
+    public PlayerBuilder setAttempts(final Integer attempts) {
+        this.check();
+        Utilities.requireNonNull(attempts);
+        if (attempts < 1) {
+            throw new IllegalArgumentException("At least one attempt");
+        }
+        this.attempts = attempts;
+        return this;
+    }
 
     /**
      * Allows to set the Characters to play with.
@@ -32,7 +45,14 @@ public interface PlayerBuilder {
      * @param characters the characters
      * @return the PlayerBuilder
      */
-    PlayerBuilder setCharacters(Set<Character> characters);
+    public PlayerBuilder setCharacters(final Set<Character> characters) {
+        Utilities.requireNonNull(characters);
+        if (characters.size() < 2) {
+            throw new IllegalArgumentException("At least two characters");
+        }
+        this.characters = characters;
+        return this;
+    }
 
     /**
      * Allows to build the Player, it can be called just once.
@@ -41,6 +61,18 @@ public interface PlayerBuilder {
      *                      in case the fields have not been set
      * @return the Player
      */
-    Player build();
+    public Player build() {
+        this.check();
+        if(attempts == null || characters.isEmpty()) {
+            throw new IllegalStateException("Fields have not been set");
+        }
+        return new PlayerImpl(characters, attempts);
+    }
+
+    private void check() {
+        if (hasBuilt) {
+            throw new IllegalStateException("Has already been built");
+        }
+    }
 
 }

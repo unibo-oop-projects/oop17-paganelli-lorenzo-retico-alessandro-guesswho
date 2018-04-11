@@ -29,7 +29,7 @@ class TestCharacterLoader {
         //assertThrows(LoadingException.class, () -> CharacterLoader.loadCharacters("prova.xml"));
         try {
             final Set<Character> characters = CharacterLoader.loadCharacters();
-            final CharacterBuilderImpl builder = new CharacterBuilderImpl();
+            final CharacterBuilder builder = new CharacterBuilder();
 
             builder.add(AttributeFactory.fromString("hairs long straight white"));
             builder.add(AttributeFactory.fromString("gender female"));
@@ -38,7 +38,7 @@ class TestCharacterLoader {
             builder.add(AttributeFactory.fromString("nose small"));
             builder.setName("Susana");
 
-            final CharacterBuilderImpl builder2 = new CharacterBuilderImpl();
+            final CharacterBuilder builder2 = new CharacterBuilder();
             builder2.add(AttributeFactory.fromString("glasses"));
             builder2.add(AttributeFactory.fromString("gender male"));
             builder2.add(AttributeFactory.fromString("nose small"));

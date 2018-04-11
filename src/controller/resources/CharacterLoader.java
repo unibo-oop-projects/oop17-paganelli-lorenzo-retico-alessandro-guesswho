@@ -25,7 +25,7 @@ final class CharacterLoader {
         final NodeList charactersList = rootElement.getElementsByTagName("character");
         IntStream.range(0, charactersList.getLength()).forEach(n -> {
             final Element character = (Element) charactersList.item(n);
-            characters.add(new CharacterBuilderImpl()
+            characters.add(new CharacterBuilder()
                         .setName(character.getAttribute("name"))
                         .addAll(getAttributes(character))
                         .build());

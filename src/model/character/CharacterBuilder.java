@@ -1,15 +1,19 @@
 package model.character;
 
-import java.util.Collection;
-
+import java.util.*;
 import model.attribute.Attribute;
+import utilities.Utilities;
 
 /**
- * Modeling interface for Character Builder.
+ * Allows to properly build Characters.
  * Note that there is no way to build a Character with no Attributes, in that case an
  * IllegalArgumentException will be thrown.
  */
-public interface CharacterBuilder {
+public class CharacterBuilder {
+
+    private String name;
+    private Set<Attribute> attributes = new HashSet<>();
+    private boolean hasBuilt = false;
 
     /**
      * Allows to set Character's name.
@@ -21,7 +25,15 @@ public interface CharacterBuilder {
      *              to be set
      * @return the updated Character Builder
      */
-    CharacterBuilder setName(String name);
+    public CharacterBuilder setName(final String name) {
+        this.check();
+        Utilities.requireNonNull(name);
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+        this.name = name;
+        return this;
+    }
 
     /**
      * Allows to add an Attribute.
@@ -34,7 +46,14 @@ public interface CharacterBuilder {
      *              to add
      * @return the updated Character Builder
      */
-    CharacterBuilder add(Attribute attribute);
+    public CharacterBuilder add(final Attribute attribute) {
+        this.check();
+        Utilities.requireNonNull(attribute);
+        if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
+            throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
+        }
+        return this;
+    }
 
     /**
      * Allows to add multiple Attributes.
@@ -47,7 +66,11 @@ public interface CharacterBuilder {
      *              to add
      * @return the updated Character Builder
      */
-    CharacterBuilder addAll(Attribute...attributes);
+    public CharacterBuilder addAll(final Collection<Attribute> attributes) {
+        Utilities.requireNonNull(attributes);
+        attributes.stream().forEach(this::add);
+        return this;
+    }
 
     /**
      * Allows to add multiple Attributes.
@@ -60,15 +83,30 @@ public interface CharacterBuilder {
      *              to add
      * @return the updated Character Builder
      */
-    CharacterBuilder addAll(Collection<Attribute> attributes);
+    public CharacterBuilder addAll(final Attribute... attributes) {
+        return this.addAll(Arrays.asList(attributes));
+    }
 
     /**
      * Allows to build the Character, it can be called just once.
      * @throws IllegalStateException 
      *              in case Character has already been built  or
-     *              in case Name and Attributes have not been set
+     *              in case Name or Attributes have not been set
      * @return the Character
      */
-    Character build();
+    public Character build() {
+        this.check();
+        if (name == null || attributes.isEmpty()) {
+            throw new IllegalStateException("Fields have not been set");
+        }
+        hasBuilt = true;
+        return new CharacterImpl(name, attributes);
+    }
+
+    private void check() {
+        if (hasBuilt) {
+            throw new IllegalStateException("Has already been built");
+        }
+    }
 
 }

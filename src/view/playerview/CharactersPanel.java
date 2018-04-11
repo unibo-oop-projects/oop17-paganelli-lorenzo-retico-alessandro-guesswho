@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import java.util.List;
 import java.util.*;
 import model.character.Character;
+import utilities.Utilities;
 
 import javax.swing.*;
 
@@ -15,8 +16,8 @@ class CharactersPanel extends JPanel {
 
     /***/
     private static final long serialVersionUID = 1L;
-    private static final int CHARACTERS_PER_ROW = 10;
-
+    private static final int CHARACTERS_PER_ROW = (int) Math.round(Utilities.getScreenRatio() * 8);
+    
     private final List<CharacterButton> characters;
 
     /**
@@ -29,7 +30,6 @@ class CharactersPanel extends JPanel {
                 .map(entry -> new CharacterButton(entry.getKey(), entry.getValue()))
                 .peek(comp -> this.add(comp))
                 .collect(Collectors.toList());
-        //this.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, PlayerViewImpl.BORD_THICKNESS));
     }
 
     public void addActionListener(final ActionListener al) {
@@ -53,7 +53,7 @@ class CharactersPanel extends JPanel {
 
         /***/
         private static final long serialVersionUID = 1L;
-        private static final int BORD_THICKNESS = 1;
+        private static final int BORD_THICKNESS = 0;
         private final JButton button;
         private final JLabel imageLabel;
 

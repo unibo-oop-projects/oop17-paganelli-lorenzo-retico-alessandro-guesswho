@@ -1,10 +1,9 @@
 package controller.resources;
 
-import static marvin.MarvinPluginCollection.scale;
 import java.awt.Image;
+import java.io.IOException;
 import java.util.*;
-import marvin.image.MarvinImage;
-import marvin.io.MarvinImageIO;
+import javax.swing.ImageIcon;
 import model.character.Character;
 import utilities.Utilities;
 
@@ -15,15 +14,13 @@ import utilities.Utilities;
  */
 public final class Resources {
 
-    private static final String RES_PATH = "res" + System.getProperty("file.separator");
-    private static final String IMAGES_FOLDER = "images" + System.getProperty("file.separator");
-    private static final String RESIZED_IMAGES_FOLDER = "resized_images" + System.getProperty("file.separator");
+    private static final String FILE_SEPARATOR = System.getProperty("file.separator");
+    private static final String IMAGES_FOLDER = FILE_SEPARATOR + "images" + FILE_SEPARATOR;
     private static final String IMAGE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_NAME = "?";
-    private static final String CHARACTERS_FILE_NAME = "characters.xml";
-    //private static final int DEFAULT_IMAGE_WIDTH_PROPORTION = 23;
-    private static final int CHARACTER_IMAGE_WIDTH_PROPORTION = 15;
+    private static final int IMAGE_WIDTH_PROPORTION = 15;
 
+    private static Image defaultImage;
     private static Map<Character, Image> res = new HashMap<>();
 
     private Resources() {
@@ -34,7 +31,8 @@ public final class Resources {
      * @return the image
      */
     public static Image getDefaultImage() {
-        return Resources.loadAndResize(DEFAULT_IMAGE_NAME, CHARACTER_IMAGE_WIDTH_PROPORTION);
+        Resources.checkLoaded();
+        return defaultImage;
     }
 
     /**
@@ -71,34 +69,33 @@ public final class Resources {
 
     /**
      * Allows to properly load and store resources.
-     * @throws LoadingException
-     *                  in case an error occur during the loading of the resources.
+     * @throws LoadingException in case of errors during the loading process.
      */
     public static void load() throws LoadingException {
-        CharacterLoader.loadCharacters(RES_PATH + CHARACTERS_FILE_NAME).forEach(character -> res.put(character, 
-                Resources.loadAndResize(character.getName(), CHARACTER_IMAGE_WIDTH_PROPORTION)));
+        try {
+            defaultImage = Resources.loadAndScale(DEFAULT_IMAGE_NAME, IMAGE_WIDTH_PROPORTION);
+            for (final Character character : CharacterLoader.loadCharacters()) {
+                res.put(character, Resources.loadAndScale(character.getName(), IMAGE_WIDTH_PROPORTION));
+            }
+        } catch (Exception e) {
+            throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
+        }
     }
 
     private static void checkLoaded() {
-        if (res.isEmpty()) {
+        if (res.isEmpty() || defaultImage == null) {
             throw new IllegalStateException("Resources not loaded: call loadResources method in order to get them");
         }
     }
 
     /*
-     * Allows to load and scale an image, given the name of the image and the proportion.
-     * (It uses the marvin framework)
+     * Allows to load and scale an image, given the name of the image and the width proportion.
      */
-    private static Image loadAndResize(final String name, final int proportion) {
-        final MarvinImage image = MarvinImageIO.loadImage(RES_PATH + IMAGES_FOLDER + name + IMAGE_EXTENSION);
-        scale(image.clone(), image, Utilities.getScreenDimension().width / proportion);
-        MarvinImageIO.saveImage(image, RES_PATH + RESIZED_IMAGES_FOLDER + name + "_resized" + IMAGE_EXTENSION);
-        return image.getBufferedImage();
+    private static Image loadAndScale(final String name, final int widthProportion) throws IOException {
+        return new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + name + IMAGE_EXTENSION)).getImage()
+                .getScaledInstance(Utilities.getScreenDimension().width / widthProportion, -1, Image.SCALE_DEFAULT);
     }
 
-    public static void loadLogFile() {
-    }
-    
     /*----------- DEMO PACK ------------
     private static Set<Character> demoPack() {
         final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);

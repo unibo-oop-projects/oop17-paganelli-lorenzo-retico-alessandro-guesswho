@@ -1,5 +1,7 @@
 package model.character;
 
+import java.util.Collection;
+
 import model.attribute.Attribute;
 
 /**
@@ -46,6 +48,19 @@ public interface CharacterBuilder {
      * @return the updated Character Builder
      */
     CharacterBuilder addAll(Attribute...attributes);
+
+    /**
+     * Allows to add multiple Attributes.
+     * @throws  IllegalStateException 
+     *              in case Character has already been built
+     *          IllegalArgumentException 
+     *              in case of null argument or
+     *              in case you are adding an attribute which describes a Trait you already described
+     * @param attributes 
+     *              to add
+     * @return the updated Character Builder
+     */
+    CharacterBuilder addAll(Collection<Attribute> attributes);
 
     /**
      * Allows to build the Character, it can be called just once.

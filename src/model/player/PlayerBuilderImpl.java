@@ -8,13 +8,7 @@ import model.AbstractBuilder;
 /**
  * Implementation of PlayerBuilder.
  */
-public class PlayerBuilderImpl implements PlayerBuilder {
-
-    private final AbstractBuilder<Integer, Character, Player> builder = new AbstractBuilder<Integer, Character, Player>() {
-        protected Player buildZ() {
-            return new PlayerImpl(getYs(), getX());
-        }
-    };
+public class PlayerBuilderImpl extends AbstractBuilder<Integer, Character, Player> implements PlayerBuilder {
 
     /**
      * @inheritDoc
@@ -25,7 +19,7 @@ public class PlayerBuilderImpl implements PlayerBuilder {
         if (attempts < 1) {
             throw new IllegalArgumentException("At least one attempt");
         }
-        builder.setX(attempts);
+        super.setX(attempts);
         return this;
     }
 
@@ -38,7 +32,7 @@ public class PlayerBuilderImpl implements PlayerBuilder {
         if (characters.size() < 2) {
             throw new IllegalArgumentException("At least two characters");
         }
-        builder.addAllY(characters);
+        super.addAllY(characters);
         return this;
     }
 
@@ -47,7 +41,12 @@ public class PlayerBuilderImpl implements PlayerBuilder {
      */
     @Override
     public Player build() {
-        return builder.build();
+        return super.build();
+    }
+
+    @Override
+    protected Player buildZ() {
+        return new PlayerImpl(super.getYs(), super.getX());
     }
 
 }

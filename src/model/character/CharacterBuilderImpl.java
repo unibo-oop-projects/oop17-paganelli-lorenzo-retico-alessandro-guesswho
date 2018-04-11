@@ -1,5 +1,6 @@
 package model.character;
 
+import java.util.Collection;
 import model.AbstractBuilder;
 import model.attribute.Attribute;
 import utilities.Utilities;
@@ -7,20 +8,18 @@ import utilities.Utilities;
 /**
  * Implementation of CharacterBuilder.
  */
-public class CharacterBuilderImpl implements CharacterBuilder {
-
-    private final AbstractBuilder<String, Attribute, Character> builder = new AbstractBuilder<String, Attribute, Character>() {
-        protected Character buildZ() {
-            return new CharacterImpl(getX(), getYs());
-        }
-    };
+public class CharacterBuilderImpl extends AbstractBuilder<String, Attribute, Character> implements CharacterBuilder {
 
     /**
      * @inheritDoc
      */
     @Override
     public CharacterBuilder setName(final String name) {
-        builder.setX(name);
+        Utilities.requireNonNull(name);
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+        super.setX(name);
         return this;
     }
 
@@ -29,11 +28,7 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder add(final Attribute attribute) {
-        Utilities.requireNonNull(attribute);
-        if (builder.getYs().stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
-            throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
-        }
-        builder.addY(attribute);
+        super.addY(attribute);
         return this;
     }
 
@@ -42,7 +37,16 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public CharacterBuilder addAll(final Attribute... attributes) {
-        builder.addAllY(attributes);
+        super.addAllY(attributes);
+        return this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public CharacterBuilder addAll(final Collection<Attribute> attributes) {
+        super.addAllY(attributes);
         return this;
     }
 
@@ -51,7 +55,28 @@ public class CharacterBuilderImpl implements CharacterBuilder {
      */
     @Override
     public Character build() {
-        return builder.build();
+        return super.build();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    public AbstractBuilder<String, Attribute, Character> addY(final Attribute attribute) {
+        Utilities.requireNonNull(attribute);
+        if (this.getYs().stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
+            throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
+        }
+        super.addY(attribute);
+        return this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    @Override
+    protected Character buildZ() {
+        return new CharacterImpl(super.getX(), super.getYs());
     }
 
 }

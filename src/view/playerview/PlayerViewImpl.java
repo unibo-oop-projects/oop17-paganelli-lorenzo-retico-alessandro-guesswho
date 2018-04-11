@@ -24,7 +24,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
 
     private final SelectedPanel selectedPanel;
     private final CharactersPanel charactersPanel = new CharactersPanel();
-    private final QuestionsPanel questionsPanel = new QuestionsPanel();
+    private final QuestionsPanel questionsPanel;
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
     private final Runnable onClose;
@@ -35,11 +35,14 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      *                  the observer
      * @param startingAttempts
      *                  the number of starting attempts
+     * @param startingQuestions
+     *                  the question about starting character
      */
-    public PlayerViewImpl(final PlayerViewObserver observer, final Integer startingAttempts) {
+    public PlayerViewImpl(final PlayerViewObserver observer, final Integer startingAttempts, final Set<Question> startingQuestions) {
         super();
-        Utilities.requireNonNull(observer, startingAttempts);
+        Utilities.requireNonNull(observer, startingAttempts, startingQuestions);
         selectedPanel = new SelectedPanel(startingAttempts);
+        questionsPanel = new QuestionsPanel(startingQuestions);
         characterSelector = e -> { 
             charactersPanel.setEnabled(false);
             selectedPanel.setSelected(((JButton) e.getSource()).getText());
@@ -55,7 +58,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.add(CENTER, charactersPanel);
         this.add(SOUTH, questionsPanel);
         this.pack();
-        this.setMinimumSize(new Dimension(this.getWidth(), this.getHeight()));
+        this.setMinimumSize(new Dimension(this.getSize()));
+        questionsPanel.setPreferredSize(questionsPanel.getSize());
         this.setLocation(PositionManager.getPoint(this.getSize()));
         onClose = () -> { 
             dispose(); 

@@ -15,8 +15,9 @@ class TabPanel extends JPanel {
 
     private final JComboBox<Question> questions = new JComboBox<>();
 
-    TabPanel() {
+    TabPanel(final Set<Question> startingQuestion) {
         super();
+        startingQuestion.stream().forEach(q -> questions.addItem(q));
         this.add(questions);
     }
 
@@ -26,7 +27,7 @@ class TabPanel extends JPanel {
     }
 
     public Question getQuestion() {
-        return (Question) questions.getSelectedItem();
+        return  questions.getItemAt(questions.getSelectedIndex());
     }
 
 }

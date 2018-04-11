@@ -111,8 +111,6 @@ public class ControllerImpl implements Controller {
             status = GameStatus.ENDED;
             playersInGame = NUMBER_OF_PLAYERS - 1;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
-            (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, 
-                    Optional.empty());
             (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, Optional.empty());
             LOG.getHandlers()[0].close();
         } else {

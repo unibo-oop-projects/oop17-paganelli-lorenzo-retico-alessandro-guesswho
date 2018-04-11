@@ -18,7 +18,6 @@ class SelectedPanel extends JPanel {
 
     SelectedPanel(final Integer startingAttempts) {
         super();
-        System.out.println(Utilities.getScreenDimension().getWidth() / Utilities.getScreenDimension().getHeight());
         Utilities.requireNonNull(startingAttempts);
         selectedLabel = new JLabel("Please select");
         final Font defaultFont = selectedLabel.getFont();

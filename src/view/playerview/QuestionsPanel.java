@@ -39,7 +39,6 @@ class QuestionsPanel extends JPanel {
         jAsk.setEnabled(false);
         this.add(BorderLayout.CENTER, tabbedPane);
         this.add(BorderLayout.EAST, jAsk);
-        //this.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, PlayerViewImpl.BORD_THICKNESS));
     }
 
     public void addActionListener(final ActionListener al) {

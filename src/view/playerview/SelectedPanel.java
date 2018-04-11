@@ -9,9 +9,9 @@ import utilities.*;
 class SelectedPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
-    private static final int GAP = 13;
-    private static final int SELECTED_FONT_SIZE = 17;
-    private static final int ATTEMPTS_FONT_SIZE = 32;
+    private static final int GAP = (int) Math.round(Utilities.getScreenRatio() * 10);
+    private static final int SELECTED_FONT_SIZE = (int) Math.round(Utilities.getScreenRatio() * 13);
+    private static final int ATTEMPTS_FONT_SIZE = (int) Math.round(Utilities.getScreenRatio() * 25);
 
     private final JLabel selectedLabel;
     private final JLabel attemptsLabel;
@@ -19,7 +19,7 @@ class SelectedPanel extends JPanel {
     SelectedPanel(final Integer startingAttempts) {
         super();
         Utilities.requireNonNull(startingAttempts);
-        selectedLabel = new JLabel("Please select" + "  ");
+        selectedLabel = new JLabel("Please select");
         final Font defaultFont = selectedLabel.getFont();
         final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
         selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
@@ -32,12 +32,11 @@ class SelectedPanel extends JPanel {
         this.setLayout(new GridLayout(1, 2));
         this.add(selectedLabel);
         this.add(attemptsLabel);
-        //this.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, PlayerViewImpl.BORD_THICKNESS));
     }
 
     public void setSelected(final String name) {
         Utilities.requireNonNull(name);
-        selectedLabel.setText(name + "  ");
+        selectedLabel.setText(name);
         selectedLabel.setIcon(new ImageIcon(Resources.getCharacterImage(name)));
     }
 

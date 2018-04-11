@@ -3,7 +3,7 @@ package model.attribute;
 import java.util.*;
 import model.question.*;
 import utilities.*;
-import java.util.stream.Collectors;
+import java.util.stream.*;
 
 class AttributeImpl implements Attribute {
 
@@ -31,8 +31,8 @@ class AttributeImpl implements Attribute {
 
     @Override
     public Set<Question> possibleQuestions() {
-        return features.isEmpty() ? new HashSet<>(Arrays.asList(QuestionFactory.from(trait)))
-                : features.stream().map(feature -> QuestionFactory.from(trait, feature)).collect(Collectors.toSet());
+        return Stream.concat(Arrays.asList(QuestionFactory.from(trait)).stream(), 
+                features.stream().map(feature -> QuestionFactory.from(trait, feature))).collect(Collectors.toSet());
     }
 
     @Override

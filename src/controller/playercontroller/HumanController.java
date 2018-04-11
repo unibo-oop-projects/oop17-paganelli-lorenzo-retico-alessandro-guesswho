@@ -4,16 +4,13 @@ import static utilities.Messages.*;
 import model.character.Character;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import controller.gamecontroller.Controller;
 import controller.gameoptions.Difficulty;
 import controller.resources.Resources;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
-import view.playerview.PlayerView;
-import view.playerview.PlayerViewImpl;
-import view.playerview.PlayerViewObserver;
+import view.playerview.*;
 
 /**
  * Implementation of a Human Player Controller.
@@ -32,12 +29,11 @@ public class HumanController extends AbstractController implements PlayerControl
      *              the main controller of the game
      */
     public HumanController(final Difficulty difficulty, final Controller controller) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
+        super(new PlayerBuilder().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
         Utilities.requireNonNull(difficulty, controller);
         this.difficulty = difficulty;
         this.controller = controller;
         view = new PlayerViewImpl(this, difficulty.getAttempts(), getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
-        //view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
     }
 
     /**

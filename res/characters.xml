@@ -1,6 +1,6 @@
 <characters>
-	<character name="Paul" hairs="short black" eyes="brown" moustache="black" complexion="dark" gender="male"></character>
-	<character name="Jody" hairs="long straight blonde" eyes="blue" earring="yes" complexion="light" gender="female"></character>
+    <character name="Paul" hairs="short black" eyes="brown" moustache="black" complexion="dark" gender="male"></character>
+    <character name="Jody" hairs="long straight blonde" eyes="blue" earring="yes" complexion="light" gender="female"></character>
     <character name="Marcellus" hairs="shaved" eyes="brown" earring="yes" complexion="dark" gender="male"></character>
     <character name="Jimmie" hairs="short wavy brown" eyes="brown" complexion="light" gender="male"></character>
     <character name="Esmeralda" hairs="wavy long brown" eyes="brown" complexion="light" gender="female"></character>

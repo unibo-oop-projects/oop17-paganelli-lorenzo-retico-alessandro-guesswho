@@ -1,14 +1,12 @@
 package controller.playercontroller;
 
 import model.character.Character;
-
 import java.util.Optional;
-
 import controller.gamecontroller.Controller;
 import controller.gameoptions.Difficulty;
 import controller.resources.Resources;
 import model.ai.*;
-import model.player.PlayerBuilderImpl;
+import model.player.PlayerBuilder;
 import utilities.*;
 
 /**
@@ -27,7 +25,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      *              the main Controller of the game.
      */
     public CpuController(final Difficulty difficulty, final Controller controller) {
-        super(new PlayerBuilderImpl().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
+        super(new PlayerBuilder().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
         Utilities.requireNonNull(controller);
         this.cpuAbility = difficulty.getCpuAbility();
         this.controller = controller;

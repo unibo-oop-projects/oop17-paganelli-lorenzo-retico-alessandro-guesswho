@@ -1,17 +1,14 @@
 package controller.resources;
 
 import static org.junit.Assert.fail;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import static org.junit.jupiter.api.Assertions.*;
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Set;
-
+import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
-
-import model.attribute.AttributeFactory;
-import model.attribute.Feature;
-import model.attribute.Trait;
+import org.xml.sax.SAXException;
+import model.attribute.*;
 import model.character.*;
 import model.character.Character;
 
@@ -25,11 +22,11 @@ class TestCharacterLoader {
 
     @Test
     public void testLoader() {
-        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
-        assertThrows(LoadingException.class, () -> CharacterLoader.loadCharacters("prova.xml"));
+        //assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
+        //assertThrows(LoadingException.class, () -> CharacterLoader.loadCharacters("prova.xml"));
         try {
-            final Set<Character> characters = CharacterLoader.loadCharacters("res" + System.getProperty("file.separator") + "characters2.xml");
-            final CharacterBuilderImpl builder = new CharacterBuilderImpl();
+            final Set<Character> characters = CharacterLoader.loadCharacters();
+            final CharacterBuilder builder = new CharacterBuilder();
 
             builder.add(AttributeFactory.fromString("hairs long straight white"));
             builder.add(AttributeFactory.fromString("gender female"));
@@ -38,7 +35,7 @@ class TestCharacterLoader {
             builder.add(AttributeFactory.fromString("nose small"));
             builder.setName("Susana");
 
-            final CharacterBuilderImpl builder2 = new CharacterBuilderImpl();
+            final CharacterBuilder builder2 = new CharacterBuilder();
             builder2.add(AttributeFactory.fromString("glasses"));
             builder2.add(AttributeFactory.fromString("gender male"));
             builder2.add(AttributeFactory.fromString("nose small"));
@@ -68,7 +65,7 @@ class TestCharacterLoader {
             assertTrue(characters.stream().map(c -> c.getAttributes()).
                     filter(a -> a.stream().anyMatch(b -> b.getTrait().equals(Trait.GLASSES)))
                     .count() == GLASSES);
-        } catch (LoadingException e) {
+        } catch (IOException | SAXException | ParserConfigurationException | URISyntaxException e) {
             fail();
         }
     }

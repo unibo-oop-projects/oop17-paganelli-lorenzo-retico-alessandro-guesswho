@@ -66,4 +66,11 @@ public final class Utilities {
         return Toolkit.getDefaultToolkit().getScreenSize();
     }
 
+    /**
+     * Allows to get the screen ratio (i.e. width / height),
+     * @return a double representing the ratio
+     */
+    public static double getScreenRatio() {
+        return Utilities.getScreenDimension().getWidth() / Utilities.getScreenDimension().getHeight();
+    }
 }

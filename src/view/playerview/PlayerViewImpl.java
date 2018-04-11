@@ -18,7 +18,6 @@ import static java.awt.BorderLayout.*;
 public class PlayerViewImpl extends JFrame implements PlayerView {
 
     /***/
-    public static final int BORD_THICKNESS = 3;
     private static final long serialVersionUID = 1L;
     private static final int GAP = 0;
 

@@ -52,6 +52,7 @@ public class CharacterBuilder {
         if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
             throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
         }
+        attributes.add(attribute);
         return this;
     }
 

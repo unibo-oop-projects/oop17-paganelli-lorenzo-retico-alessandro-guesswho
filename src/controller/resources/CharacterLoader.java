@@ -47,7 +47,8 @@ final class CharacterLoader {
         Arrays.stream(Trait.values()).forEach(trait -> {
             final String features = characterElement.getAttribute(trait.toString());
             if (!features.isEmpty()) {
-                attributes.add(AttributeFactory.from(trait, AttributeFactory.getFeatures(features, trait)));
+                attributes.add(AttributeFactory.from(trait, features.equals("yes") 
+                        ? Collections.emptySet() : AttributeFactory.getFeatures(features, trait)));
             }
         });
         return attributes;

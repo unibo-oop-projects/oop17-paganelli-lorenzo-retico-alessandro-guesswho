@@ -6,7 +6,7 @@
     <character name="Esmeralda" hairs="wavy long brown" eyes="brown" complexion="light" gender="female"></character>
     <character name="Cap.Koons" hairs="short black" eyes="blue" complexion="light" gender="male"></character>
     <character name="Jules" hairs="curly black" eyes="brown" moustache="black" complexion="dark" gender="male"></character>
-    <character name="Buddy" hairs="short black" eyes="blue" complexion="light" gender="male"></character>
+    <character name="Buddy" hairs="short black" eyes="blue" complexion="light" glasses="yes" gender="male"></character>
     <character name="Gimp" eyes="blue" mask="yes" complexion="light" gender="male"></character>
     <character name="Yolanda" hairs="wavy long ginger" eyes="brown" complexion="light" gender="female"></character>
     <character name="Roger" hairs="wavy blonde" eyes="brown" complexion="light" gender="male"></character>

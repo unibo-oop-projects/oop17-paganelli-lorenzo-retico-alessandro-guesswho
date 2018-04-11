@@ -14,15 +14,11 @@ import controller.resources.Resources;
 
 class CharactersPanel extends JPanel {
 
-    /***/
     private static final long serialVersionUID = 1L;
-    private static final int CHARACTERS_PER_ROW = (int) Math.round(Utilities.getScreenRatio() * 8);
-    
+    private static final int CHARACTERS_PER_ROW = (int) Math.round(Utilities.getScreenRatio() * 5);
+
     private final List<CharacterButton> characters;
 
-    /**
-     * @param observer .
-     */
     CharactersPanel() {
         super();
         this.setLayout(new GridLayout(0, CHARACTERS_PER_ROW));
@@ -51,16 +47,11 @@ class CharactersPanel extends JPanel {
 
     private class CharacterButton extends JComponent {
 
-        /***/
         private static final long serialVersionUID = 1L;
         private static final int BORD_THICKNESS = 0;
         private final JButton button;
         private final JLabel imageLabel;
 
-        /**
-         * @param name .
-         * @param image .
-         */
         CharacterButton(final String name, final Image image) {
             super();
             button = new JButton(name);

@@ -13,7 +13,7 @@ public class PlayerBuilder {
 
     private Integer attempts;
     private Set<Character> characters = new HashSet<>();
-    private boolean hasBuilt = false;
+    private boolean hasBuilt;
 
     /**
      * Allows to set the number of Attempts.
@@ -63,9 +63,10 @@ public class PlayerBuilder {
      */
     public Player build() {
         this.check();
-        if(attempts == null || characters.isEmpty()) {
+        if (attempts == null || characters.isEmpty()) {
             throw new IllegalStateException("Fields have not been set");
         }
+        hasBuilt = true;
         return new PlayerImpl(characters, attempts);
     }
 

@@ -4,6 +4,7 @@ import java.util.*;
 import model.question.*;
 import utilities.*;
 import java.util.stream.*;
+
 class AttributeImpl implements Attribute {
 
     private final Trait trait;
@@ -32,8 +33,6 @@ class AttributeImpl implements Attribute {
     public Set<Question> possibleQuestions() {
         return Stream.concat(Arrays.asList(QuestionFactory.from(trait)).stream(), 
                 features.stream().map(feature -> QuestionFactory.from(trait, feature))).collect(Collectors.toSet());
-//        return features.isEmpty() ? new HashSet<>(Arrays.asList(QuestionFactory.from(trait)))
-//                : features.stream().map(feature -> QuestionFactory.from(trait, feature)).collect(Collectors.toSet());
     }
 
     @Override

@@ -12,8 +12,8 @@ import utilities.Utilities;
 public class CharacterBuilder {
 
     private String name;
-    private Set<Attribute> attributes = new HashSet<>();
-    private boolean hasBuilt = false;
+    private final Set<Attribute> attributes = new HashSet<>();
+    private boolean hasBuilt;
 
     /**
      * Allows to set Character's name.

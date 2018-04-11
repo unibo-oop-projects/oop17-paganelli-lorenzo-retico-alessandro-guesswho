@@ -1,10 +1,12 @@
 package controller.resources;
 
 import java.io.*;
+import java.net.URISyntaxException;
 import java.util.*;
 import java.util.stream.IntStream;
 import javax.xml.parsers.*;
 import org.w3c.dom.*;
+import org.xml.sax.SAXException;
 import model.attribute.*;
 import model.character.*;
 import model.character.Character;
@@ -16,7 +18,7 @@ final class CharacterLoader {
     private CharacterLoader() {
     }
 
-    public static Set<Character> loadCharacters() throws Exception {
+    public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
         final Set<Character> characters = new HashSet<>();
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
                         .parse(new File(CharacterLoader.class.getResource(CHARACTERS_FILE).toURI()))

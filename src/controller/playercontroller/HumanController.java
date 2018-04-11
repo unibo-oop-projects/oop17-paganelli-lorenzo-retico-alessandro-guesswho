@@ -10,7 +10,6 @@ import controller.resources.Resources;
 import model.player.*;
 import model.question.Question;
 import utilities.*;
-import view.playerview.PlayerView;
 import view.playerview.*;
 
 /**
@@ -35,7 +34,6 @@ public class HumanController extends AbstractController implements PlayerControl
         this.difficulty = difficulty;
         this.controller = controller;
         view = new PlayerViewImpl(this, difficulty.getAttempts(), getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
-        //view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
     }
 
     /**

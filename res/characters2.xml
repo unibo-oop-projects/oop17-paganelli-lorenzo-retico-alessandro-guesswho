@@ -1,6 +1,6 @@
 <characters>
-	<character name="Samuel" hairs="shaved white" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
-	<character name="Pepe" hairs="curly short blonde" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
+    <character name="Samuel" hairs="shaved white" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
+    <character name="Pepe" hairs="curly short blonde" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
     <character name="Pablo" hairs="short white" eyes="brown" nose="small" mouth="small" glasses="yes" gender="male"></character>
     <character name="Jorge" hairs="short white" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
     <character name="Felipe" hairs="curly short black" eyes="brown" nose="small" mouth="big" beard="black" gender="male"></character>

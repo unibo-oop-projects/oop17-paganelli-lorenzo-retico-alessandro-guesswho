@@ -9,9 +9,9 @@ import utilities.*;
 class SelectedPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
-    private static final int GAP = (Utilities.getScreenDimension().width / Utilities.getScreenDimension().height) * 10;
-    private static final int SELECTED_FONT_SIZE = (Utilities.getScreenDimension().width / Utilities.getScreenDimension().height) * 17;
-    private static final int ATTEMPTS_FONT_SIZE = (Utilities.getScreenDimension().width / Utilities.getScreenDimension().height) * 33;
+    private static final int GAP = (int) Math.round(Utilities.getScreenRatio() * 10);
+    private static final int SELECTED_FONT_SIZE = (int) Math.round(Utilities.getScreenRatio() * 13);
+    private static final int ATTEMPTS_FONT_SIZE = (int) Math.round(Utilities.getScreenRatio() * 25);
 
     private final JLabel selectedLabel;
     private final JLabel attemptsLabel;

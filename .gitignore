@@ -3,4 +3,7 @@
 .settings
 bin/
 Log.txt
-res/resized_images/
+.checkstyle
+.pmd
+.DS_Store
+. .. .checkstyle .classpath .git .gitignore .pmd .project .settings

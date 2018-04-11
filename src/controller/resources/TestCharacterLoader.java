@@ -1,17 +1,14 @@
 package controller.resources;
 
 import static org.junit.Assert.fail;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import static org.junit.jupiter.api.Assertions.*;
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Set;
-
+import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
-
-import model.attribute.AttributeFactory;
-import model.attribute.Feature;
-import model.attribute.Trait;
+import org.xml.sax.SAXException;
+import model.attribute.*;
 import model.character.*;
 import model.character.Character;
 
@@ -68,7 +65,7 @@ class TestCharacterLoader {
             assertTrue(characters.stream().map(c -> c.getAttributes()).
                     filter(a -> a.stream().anyMatch(b -> b.getTrait().equals(Trait.GLASSES)))
                     .count() == GLASSES);
-        } catch (Exception e) {
+        } catch (IOException | SAXException | ParserConfigurationException | URISyntaxException e) {
             fail();
         }
     }

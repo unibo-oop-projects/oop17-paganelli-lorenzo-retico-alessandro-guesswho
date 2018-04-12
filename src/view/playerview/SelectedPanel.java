@@ -29,8 +29,19 @@ class SelectedPanel extends JPanel {
         attemptsLabel = new JLabel(String.valueOf(startingAttempts), JLabel.CENTER); 
         attemptsLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), ATTEMPTS_FONT_SIZE));
         attemptsLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Attempts"));
-        this.setLayout(new GridLayout(1, 2));
+        final GridBagLayout layout = new GridBagLayout();
+        this.setLayout(layout);
+        final GridBagConstraints constraints = new GridBagConstraints();
+        constraints.fill = GridBagConstraints.BOTH;
+        constraints.weightx = 1;
+        constraints.weighty = 1;
+        constraints.gridx = 0;
+        constraints.gridwidth = 2;
+        layout.setConstraints(selectedLabel, constraints);
         this.add(selectedLabel);
+        constraints.gridx = 3;
+        constraints.gridwidth = 1;
+        layout.setConstraints(attemptsLabel, constraints);
         this.add(attemptsLabel);
     }
 

@@ -1,7 +1,13 @@
 package view;
 
 import java.awt.*;
+import java.util.Iterator;
+import java.util.stream.Stream;
+
 import javax.swing.*;
+import static java.awt.GridBagConstraints.*;
+
+
 import controller.gamecontroller.ControllerImpl;
 import controller.gameoptions.*;
 import controller.resources.LoadingException;
@@ -17,6 +23,8 @@ public class StartingView extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final int WIDTH_PROPORTION = 4;
     private static final int HEIGHT_PROPORTION = 5;
+    private static final int VERTICAL_BORDER = 5;
+    private static final int HORIZONTAL_BORDER = 20;
 
     /***/
     public StartingView() {
@@ -26,6 +34,7 @@ public class StartingView extends JFrame {
         final Selection<Modality> modalities = new Selection<>("modality", Modality.values());
         final Selection<Difficulty> difficulties = new Selection<>("difficulty", Difficulty.values());
         final Selection<Pack> packs = new Selection<>("pack", Pack.values());
+        final Iterator<Selection<? extends Enum<?>>> iterator = Stream.of(modalities, difficulties, packs).iterator();
         jStart.addActionListener(e -> {
             try {
                 new ControllerImpl(modalities.getSelected(), difficulties.getSelected(), packs.getSelected());
@@ -38,27 +47,42 @@ public class StartingView extends JFrame {
         });
         final JPanel center = new JPanel();
         final JPanel south = new JPanel();
-        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.add(modalities);
-        center.add(difficulties);
-        center.add(packs);
+        final GridBagLayout layout = new GridBagLayout();
+        center.setLayout(layout);
+        GridBagConstraints leftConstraints = new GridBagConstraints();
+        GridBagConstraints rightConstraints = new GridBagConstraints();
+        setConstraintsSettings(leftConstraints, 0, HORIZONTAL_BORDER, 0, NONE);
+        setConstraintsSettings(rightConstraints, HORIZONTAL_BORDER, 0, 1, HORIZONTAL);
+        for (leftConstraints.gridy = 0, rightConstraints.gridy = 0; iterator.hasNext(); leftConstraints.gridy++, rightConstraints.gridy++) {
+            final Selection<? extends Enum<?>> selection = iterator.next();
+            layout.setConstraints(selection.getLabel(), leftConstraints);
+            center.add(selection.getLabel());
+            layout.setConstraints(selection.getSelectionBox(), rightConstraints);
+            center.add(selection.getSelectionBox());
+        }
         south.add(jStart);
         this.add(BorderLayout.CENTER, center);
         this.add(BorderLayout.SOUTH, south);
         this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION, 
                 Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
         this.pack();
+        this.setResizable(false);
         this.setLocation(PositionManager.getSpecificPosition(this.getSize(), ViewPosition.CENTER));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle(Messages.TITLE);
         this.setVisible(true);
     }
 
-    private static class Selection<X> extends JComponent {
+    private void setConstraintsSettings(final GridBagConstraints constraints, final int gridx, final int left, final int right, final int fill) {
+        constraints.anchor = EAST;
+        constraints.insets.top = VERTICAL_BORDER;
+        constraints.gridx = gridx;
+        constraints.insets.left = left;
+        constraints.insets.right = right;
+        constraints.fill = fill;
+    }
 
-        /***/
-        private static final long serialVersionUID = 1L;
-        private static final int SCREEN_PROPORTION = 9;
+    private static class Selection<X> {
 
         private final JLabel fieldName;
         private final JComboBox<X> selectionBox;
@@ -70,23 +94,21 @@ public class StartingView extends JFrame {
         @SafeVarargs
         Selection(final String name, final X...selections) {
             super();
-            this.setLayout(new GridLayout(1, 2));
-            final JPanel left = new JPanel(new BorderLayout());
-            final JPanel right = new JPanel(new BorderLayout());
             this.fieldName = new JLabel(name + ": ");
             this.selectionBox = new JComboBox<>(selections);
-            selectionBox.setMaximumSize(new Dimension(Utilities.getScreenDimension().width / SCREEN_PROPORTION, 
-                    Utilities.getScreenDimension().height / SCREEN_PROPORTION));
-            left.add(fieldName, BorderLayout.EAST);
-            right.add(selectionBox, BorderLayout.WEST);
-            this.add(left);
-            this.add(right);
         }
 
         public X getSelected() {
             return selectionBox.getItemAt(selectionBox.getSelectedIndex());
         }
 
+        public JLabel getLabel() {
+            return fieldName;
+        }
+
+        public JComboBox<X> getSelectionBox() {
+            return selectionBox;
+        }
     }
 
 }

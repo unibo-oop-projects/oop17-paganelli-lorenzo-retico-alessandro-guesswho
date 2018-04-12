@@ -6,6 +6,7 @@ import controller.gamecontroller.ControllerImpl;
 import controller.gameoptions.*;
 import controller.resources.LoadingException;
 import utilities.*;
+import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
 import view.viewposition.ViewPosition;
 
@@ -20,14 +21,16 @@ public class StartingView extends JFrame {
     /***/
     public StartingView() {
         super();
+        this.setLayout(new BorderLayout());
         final JButton jStart = new JButton("start");
         final Selection<Modality> modalities = new Selection<>("modality", Modality.values());
         final Selection<Difficulty> difficulties = new Selection<>("difficulty", Difficulty.values());
+        final Selection<Pack> packs = new Selection<>("pack", Pack.values());
         jStart.addActionListener(e -> {
             try {
-                new ControllerImpl(modalities.getSelected(), difficulties.getSelected());
+                new ControllerImpl(modalities.getSelected(), difficulties.getSelected(), packs.getSelected());
             } catch (LoadingException ex) {
-                JOptionPane.showMessageDialog(this, "Couldn't load resources", "Error", JOptionPane.ERROR_MESSAGE);
+                DialogFactory.showErrorDialog(this, "Couldn't load resources");
                 ex.printStackTrace();
             } finally {
                 dispose();
@@ -38,8 +41,8 @@ public class StartingView extends JFrame {
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.add(modalities);
         center.add(difficulties);
+        center.add(packs);
         south.add(jStart);
-        this.setLayout(new BorderLayout());
         this.add(BorderLayout.CENTER, center);
         this.add(BorderLayout.SOUTH, south);
         this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION, 
@@ -67,13 +70,17 @@ public class StartingView extends JFrame {
         @SafeVarargs
         Selection(final String name, final X...selections) {
             super();
+            this.setLayout(new GridLayout(1, 2));
+            final JPanel left = new JPanel(new BorderLayout());
+            final JPanel right = new JPanel(new BorderLayout());
             this.fieldName = new JLabel(name + ": ");
             this.selectionBox = new JComboBox<>(selections);
             selectionBox.setMaximumSize(new Dimension(Utilities.getScreenDimension().width / SCREEN_PROPORTION, 
                     Utilities.getScreenDimension().height / SCREEN_PROPORTION));
-            this.setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
-            this.add(fieldName);
-            this.add(selectionBox);
+            left.add(fieldName, BorderLayout.EAST);
+            right.add(selectionBox, BorderLayout.WEST);
+            this.add(left);
+            this.add(right);
         }
 
         public X getSelected() {

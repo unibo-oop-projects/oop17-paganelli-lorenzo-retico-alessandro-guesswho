@@ -38,11 +38,13 @@ public class ControllerImpl implements Controller {
      *              the game's modality.
      * @param difficulty 
      *              the game's difficulty.
+     * @param pack
+     *              the game's pack.
      */
-    public ControllerImpl(final Modality modality, final Difficulty difficulty) throws LoadingException {
-        Utilities.requireNonNull(modality, difficulty);
+    public ControllerImpl(final Modality modality, final Difficulty difficulty, final Pack pack) throws LoadingException {
+        Utilities.requireNonNull(modality, difficulty, pack);
         LOG.addHandler(new HandlerImpl());
-        Resources.load();
+        Resources.load(pack.toString());
         PositionManager.createPositions(modality);
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < modality.getNumberOfHumans() 
                 ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));

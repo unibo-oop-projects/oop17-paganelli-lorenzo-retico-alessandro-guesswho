@@ -22,5 +22,5 @@
     <character name="Guillermo" hairs="shaved ginger" eyes="brown" nose="small" mouth="small" beard="ginger" gender="male"></character>
     <character name="Ernesto" hairs="short blonde" eyes="brown" nose="small" mouth="big" hat="yes" gender="male"></character>
     <character name="Carlos" hairs="short blonde" eyes="brown" nose="small" mouth="big" moustache="blonde" gender="male"></character>
-    <character name="Ana" hairs="curly short black" eyes="brown" nose="big" mouth="small" gender="female"></character>
+    <character name="Ana" hairs="curly short black" eyes="brown" nose="big" mouth="small" earring="yes" gender="female"></character>
 </characters>

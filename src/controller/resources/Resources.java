@@ -69,13 +69,16 @@ public final class Resources {
 
     /**
      * Allows to properly load and store resources.
+     * @param pack
+     *              the pack by which load characters
      * @throws LoadingException in case of errors during the loading process.
      */
-    public static void load() throws LoadingException {
+    public static void load(final String pack) throws LoadingException {
+        res.clear();
         try {
             defaultImage = Resources.loadAndScale(DEFAULT_IMAGE_NAME, IMAGE_WIDTH_PROPORTION);
-            for (final Character character : CharacterLoader.loadCharacters()) {
-                res.put(character, Resources.loadAndScale(character.getName(), IMAGE_WIDTH_PROPORTION));
+            for (final Character character : CharacterLoader.loadCharacters(pack)) {
+                res.put(character, Resources.loadAndScale(pack + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
             }
         } catch (Exception e) {
             throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
@@ -93,7 +96,7 @@ public final class Resources {
      */
     private static Image loadAndScale(final String name, final int widthProportion) throws IOException {
         return new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + name + IMAGE_EXTENSION)).getImage()
-                .getScaledInstance(Utilities.getScreenDimension().width / widthProportion, -1, Image.SCALE_DEFAULT);
+                .getScaledInstance(Utilities.getScreenDimension().width / widthProportion, -1, Image.SCALE_SMOOTH);
     }
 
     /*----------- DEMO PACK ------------

@@ -1,6 +1,5 @@
 package model.ai;
 
-import java.util.Collections;
 import java.util.function.*;
 import model.player.Player;
 import model.question.Question;
@@ -17,8 +16,7 @@ public enum Ability {
     BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
             p -> Utilities.getRandom(p.availableQuestions())),
     /***/
-    ADVANCED(p -> p.getAvailables().size() < 2, p -> Utilities.getRandom(p.getAvailables()), 
-            p -> findBestQuestion(p));
+    ADVANCED(p -> p.getAvailables().size() < 2, p -> Utilities.getRandom(p.getAvailables()), new MedianQuestion());
 
     private final Predicate<Player> guessingCondition;
     private final Function<Player, Character> guessingFunction;
@@ -41,17 +39,6 @@ public enum Ability {
 
     Function<Player, Character> guessingFunction() {
         return guessingFunction;
-    }
-
-    /*
-     * Given a Player allows to get the best question to ask.
-     * i.e. the one that allows to delete the highest number of Characters
-     */
-    private static Question findBestQuestion(final Player player) {
-        return player.availableQuestions().stream().max((q1, q2) -> Integer.compare(
-                Collections.frequency(player.availableQuestions(), q1), 
-                Collections.frequency(player.availableQuestions(), q2)))
-                .orElseThrow(() -> new IllegalStateException("No questions available for this player")); 
     }
 
 }

@@ -10,18 +10,20 @@ import org.xml.sax.SAXException;
 import model.attribute.*;
 import model.character.*;
 import model.character.Character;
+import utilities.Utilities;
 
 final class CharacterLoader {
 
-    private static final String CHARACTERS_FILE = System.getProperty("file.separator") + "characters.xml";
+    private static final String FILE_EXTENSION = ".xml";
 
     private CharacterLoader() {
     }
 
-    public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
+    public static Set<Character> loadCharacters(final String file) throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
+        Utilities.requireNonNull(file);
         final Set<Character> characters = new HashSet<>();
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(new File(CharacterLoader.class.getResource(CHARACTERS_FILE).toURI()))
+                        .parse(new File(CharacterLoader.class.getResource(System.getProperty("file.separator") + file + FILE_EXTENSION).toURI()))
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");

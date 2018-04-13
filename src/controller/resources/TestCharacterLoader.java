@@ -8,6 +8,8 @@ import java.util.Set;
 import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
+
+import controller.gameoptions.Pack;
 import model.attribute.*;
 import model.character.*;
 import model.character.Character;
@@ -22,10 +24,10 @@ class TestCharacterLoader {
 
     @Test
     public void testLoader() {
-        //assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
-        //assertThrows(LoadingException.class, () -> CharacterLoader.loadCharacters("prova.xml"));
+        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
+        assertThrows(Exception.class, () -> CharacterLoader.loadCharacters("prova.xml"));
         try {
-            final Set<Character> characters = CharacterLoader.loadCharacters();
+            final Set<Character> characters = CharacterLoader.loadCharacters(Pack.CLASSIC.toString());
             final CharacterBuilder builder = new CharacterBuilder();
 
             builder.add(AttributeFactory.fromString("hairs long straight white"));

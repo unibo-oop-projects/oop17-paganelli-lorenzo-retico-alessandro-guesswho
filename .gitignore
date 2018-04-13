@@ -1,9 +1,4 @@
-.classpath
-.project
-.settings
 bin/
+doc/
 Log.txt
-.checkstyle
-.pmd
 .DS_Store
-. .. .checkstyle .classpath .git .gitignore .pmd .project .settings

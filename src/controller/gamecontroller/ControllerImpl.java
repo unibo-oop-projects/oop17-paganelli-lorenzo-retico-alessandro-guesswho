@@ -101,7 +101,6 @@ public class ControllerImpl implements Controller {
         } else {
             playersInGame--;
             if (playersInGame == 0) {
-                Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
                 new StartingView();
             }
         }
@@ -126,7 +125,7 @@ public class ControllerImpl implements Controller {
     }
 
     private String getName(final PlayerController player) {
-        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + (players.indexOf(player) + 1);
+        return (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + (players.indexOf(player));
     }
 
     private void checkReady() {

@@ -76,10 +76,12 @@ public final class Resources {
     public static void load(final String pack) throws LoadingException {
         res.clear();
         try {
-            defaultImage = Resources.loadAndScale(DEFAULT_IMAGE_NAME, IMAGE_WIDTH_PROPORTION);
             for (final Character character : CharacterLoader.loadCharacters(pack)) {
                 res.put(character, Resources.loadAndScale(pack + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
             }
+            final ImageIcon test = new ImageIcon(res.values().iterator().next());
+            defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
+                .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
         } catch (Exception e) {
             throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
         }

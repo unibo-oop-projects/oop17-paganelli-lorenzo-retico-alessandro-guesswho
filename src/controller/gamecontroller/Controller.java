@@ -1,7 +1,7 @@
 package controller.gamecontroller;
 
+import controller.command.Action;
 import controller.playercontroller.PlayerController;
-import model.question.Question;
 
 /**
  * Modeling interface for the Controller of the game: manages the creation of View/Player(s) and the progress of the game.
@@ -19,18 +19,11 @@ public interface Controller {
     void selected(PlayerController player, String characterName);
 
     /**
-     * Allows Players to ask a Question to the opponent.
-     * @param question 
-     *                  the Question to ask.
+     * Allows Players to ask question to the opponent.
+     * @param action 
+     *                  the action to do.
      */
-    void askOpponent(Question question);
-
-    /**
-     * Allows Players to guess opponent's character.
-     * @param name 
-     *                  the Character's name.
-     */
-    void guessOpponentCharacter(String name);
+    void askOpponent(Action action);
 
     /**
      * Allows Players to properly quit the game.

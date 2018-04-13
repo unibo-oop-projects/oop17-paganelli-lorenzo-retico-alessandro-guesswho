@@ -4,6 +4,9 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
+
+import controller.command.AskingAction;
+import controller.command.GuessingAction;
 import model.character.Character;
 import model.question.Question;
 import utilities.*;
@@ -48,8 +51,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
             this.changeActionListener();
             observer.select(((JButton) e.getSource()).getText());
         };
-        characterGuesser = e -> observer.guessOpponentCharacter(((JButton) e.getSource()).getText());
-        final ActionListener questionAsker = e -> observer.askOpponent(questionsPanel.getSelectedQuestion());
+        characterGuesser = e -> observer.askOpponent(new GuessingAction(((JButton) e.getSource()).getText()));
+        final ActionListener questionAsker = e -> observer.askOpponent(new AskingAction(questionsPanel.getSelectedQuestion()));
         charactersPanel.addActionListener(characterSelector);
         questionsPanel.addActionListener(questionAsker);
         this.setLayout(new BorderLayout(GAP, GAP));

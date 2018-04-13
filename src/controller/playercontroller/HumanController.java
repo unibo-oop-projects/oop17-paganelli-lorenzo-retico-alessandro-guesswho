@@ -4,11 +4,13 @@ import static utilities.Messages.*;
 import model.character.Character;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import controller.command.Action;
+import controller.command.GuessingAction;
 import controller.gamecontroller.Controller;
 import controller.gameoptions.Difficulty;
 import controller.resources.Resources;
 import model.player.*;
-import model.question.Question;
 import utilities.*;
 import view.playerview.*;
 
@@ -48,45 +50,25 @@ public class HumanController extends AbstractController implements PlayerControl
      * @iheritDoc
      */
     @Override
-    public boolean askPlayer(final Question question) throws InterruptedException {
-        Utilities.requireNonNull(question);
-        if (view.showQuestion(question.toString()) != super.askPlayer(question)) {
+    public boolean askPlayer(final Action action) throws InterruptedException {
+        Utilities.requireNonNull(action);
+        final boolean correctAnswer = super.askPlayer(action);
+        if (view.showQuestion(action.getQuestion()) != correctAnswer) {
             view.showMessage(HUMAN_LIED);
         }
-        return super.askPlayer(question);
+        return correctAnswer;
     }
 
     /**
      * @iheritDoc
      */
     @Override
-    public boolean guessPlayerCharacter(final String name) throws InterruptedException {
-        Utilities.requireNonNull(name);
-        if (view.showQuestion(CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX) != super.guessPlayerCharacter(name)) {
-            view.showMessage(HUMAN_LIED);
-        }
-        return super.guessPlayerCharacter(name);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void registerAnswer(final Question question, final boolean answer) throws InterruptedException {
-        super.registerAnswer(question, answer);
+    public void registerAnswer(final Action action, final boolean answer) throws InterruptedException {
+        super.registerAnswer(action, answer);
         this.updateView(answer);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void registerAnswer(final String name, final boolean answer) throws InterruptedException {
-        super.registerAnswer(name, answer);
-        if (!answer) {
+        if (action instanceof GuessingAction && !answer) {
             view.decreaseAttempts();
         }
-        this.updateView(answer);
     }
 
     /**
@@ -118,20 +100,10 @@ public class HumanController extends AbstractController implements PlayerControl
      * @iheritDoc
      */
     @Override
-    public void askOpponent(final Question question) {
-        Utilities.requireNonNull(question);
+    public void askOpponent(final Action action) {
+        Utilities.requireNonNull(action);
         view.setEnabled(false);
-        controller.askOpponent(question);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void guessOpponentCharacter(final String name) {
-        Utilities.requireNonNull(name);
-        view.setEnabled(false);
-        controller.guessOpponentCharacter(name);
+        controller.askOpponent(action);
     }
 
     /**

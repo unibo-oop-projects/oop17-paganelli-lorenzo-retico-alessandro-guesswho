@@ -25,7 +25,7 @@ public class AskCommand implements Command {
      */
     @Override
     public void execute(final Controller controller) {
-        controller.askOpponent(question);
+        controller.askOpponent(new AskingAction(question));
     }
 
 }

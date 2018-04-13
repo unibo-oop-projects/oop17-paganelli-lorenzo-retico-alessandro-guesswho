@@ -1,5 +1,6 @@
-#SpotBugs User Preferences
-#Mon Apr 09 19:02:56 CEST 2018
+#FindBugs User Preferences
+#Fri Apr 13 17:59:53 CEST 2018
+cloud_id=edu.umd.cs.findbugs.cloud.doNothingCloud
 detectorAppendingToAnObjectOutputStream=AppendingToAnObjectOutputStream|true
 detectorAtomicityProblem=AtomicityProblem|true
 detectorBadAppletConstructor=BadAppletConstructor|false

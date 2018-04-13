@@ -1,8 +1,9 @@
 package controller.playercontroller;
 
 import java.util.Optional;
+
+import controller.command.Action;
 import model.character.Character;
-import model.question.Question;
 
 /**
  * Modeling interface for a PlayerController: defines the way the Controller can interact with Player, human or cpu.
@@ -14,7 +15,7 @@ public interface PlayerController {
      */
     enum Status {
         WON, LOST,  PLAYING, OPPONENT_QUIT;
-        
+
         public String toString() {
             return name().toLowerCase().replaceAll("_", " ");
         }
@@ -40,46 +41,25 @@ public interface PlayerController {
     void play();
 
     /**
-     * Allows to ask a Question to the Player.
+     * Allows to ask a question to the Player.
      * @throws InterruptedException 
      *                  in case of interruption (for instance: opponent's quit)
-     * @param question 
-     *                  the Question to ask
+     * @param action 
+     *                  the Action by which obtaining the question
      * @return a boolean representing the answer
      */
-    boolean askPlayer(Question question) throws InterruptedException;
-
-    /**
-     * Allows to guess the Player's Character.
-     * @throws InterruptedException 
-     *                  in case of interruption (for instance: opponent's quit).
-     * @param name
-     *                  the name of the Character.
-     * @return a boolean representing the answer.
-     */
-    boolean guessPlayerCharacter(String name) throws InterruptedException;
+    boolean askPlayer(Action action) throws InterruptedException;
 
     /**
      * Allows to register an answer.
      * @throws InterruptedException 
      *                  in case of interruption (for instance: opponent's quit).
-     * @param question 
-     *                  the question this Player asked for.
+     * @param action 
+     *                  the Action by which obtain the question Player asked for.
      * @param answer 
      *                  opponent's answer.
      */
-    void registerAnswer(Question question, boolean answer) throws InterruptedException;
-
-    /**
-     * Allows to register an answer.
-     * @throws InterruptedException 
-     *                  in case of interruption (for instance: opponent's quit).
-     * @param name 
-     *                  the name this Player asked for.
-     * @param answer 
-     *                  opponent's answer.
-     */
-    void registerAnswer(String name, boolean answer) throws InterruptedException;
+    void registerAnswer(Action action, boolean answer) throws InterruptedException;
 
     /**
      * Communicate the player that game is ended.

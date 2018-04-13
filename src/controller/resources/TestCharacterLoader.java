@@ -23,9 +23,7 @@ class TestCharacterLoader {
     private static final int NMALE = 19;
 
     @Test
-    public void testLoader() {
-        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
-        assertThrows(Exception.class, () -> CharacterLoader.loadCharacters("prova.xml"));
+    public void testLoadingCharacter() {
         try {
             final Set<Character> characters = CharacterLoader.loadCharacters(Pack.CLASSIC.toString());
             final CharacterBuilder builder = new CharacterBuilder();
@@ -69,6 +67,26 @@ class TestCharacterLoader {
                     .count() == GLASSES);
         } catch (IOException | SAXException | ParserConfigurationException | URISyntaxException e) {
             fail();
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    public void testException() {
+        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
+        assertThrows(Exception.class, () -> CharacterLoader.loadCharacters("prova.xml"));
+    }
+
+    @Test
+    public void sequentialLoading() {
+        try {
+            final Set<Character> classicCharacters = CharacterLoader.loadCharacters(Pack.CLASSIC.toString());
+            final Set<Character> pulpFictionCharacters = CharacterLoader.loadCharacters(Pack.PULP_FICTION.toString());
+            assertTrue(classicCharacters.containsAll(CharacterLoader.loadCharacters(Pack.CLASSIC.toString())));
+            assertTrue(classicCharacters.stream().anyMatch(c -> !pulpFictionCharacters.contains(c)));
+        } catch (SAXException | IOException | ParserConfigurationException | URISyntaxException e) {
+            fail();
+            e.printStackTrace();
         }
     }
 }

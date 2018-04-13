@@ -25,7 +25,7 @@ public class GuessCommand implements Command {
      */
     @Override
     public void execute(final Controller controller) {
-        controller.guessOpponentCharacter(character.getName());
+        controller.askOpponent(new GuessingAction(character.getName()));
     }
 
 }

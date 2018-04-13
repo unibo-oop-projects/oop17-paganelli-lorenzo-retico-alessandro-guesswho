@@ -1,9 +1,10 @@
 package controller.playercontroller;
 
 import java.util.Optional;
+
+import controller.command.Action;
 import model.character.Character;
 import model.player.Player;
-import model.question.Question;
 import utilities.Utilities;
 
 abstract class AbstractController implements PlayerController {
@@ -30,31 +31,17 @@ abstract class AbstractController implements PlayerController {
     public abstract void play();
 
     @Override
-    public boolean askPlayer(final Question question) throws InterruptedException {
-        Utilities.requireNonNull(question);
-        return player.getSelected().has(question.toAttribute());
+    public boolean askPlayer(final Action action) throws InterruptedException {
+        Utilities.requireNonNull(action);
+        return  action.filter(player.getSelected());
     }
 
     @Override
-    public boolean guessPlayerCharacter(final String name) throws InterruptedException {
-        Utilities.requireNonNull(name);
-        return player.getSelected().getName().equals(name);
-    }
-
-    @Override
-    public void registerAnswer(final Question question, final boolean answer) throws InterruptedException {
-        Utilities.requireNonNull(question, answer);
-        player.filter(question.toAttribute(), answer);
-    }
-
-    @Override
-    public void registerAnswer(final String name, final boolean answer) throws InterruptedException {
-        Utilities.requireNonNull(name, answer);
-        player.decreaseAttempts();
-        if (!answer) {
-            player.remove(name);
-        } else {
-            hasGuessed = true;
+    public void registerAnswer(final Action action, final boolean answer) throws InterruptedException {
+        Utilities.requireNonNull(action, answer);
+        action.updateModel(player, answer);
+        if (action.isFinish()) {
+            hasGuessed = answer;
         }
     }
 

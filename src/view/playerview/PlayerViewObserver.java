@@ -1,6 +1,6 @@
 package view.playerview;
 
-import model.question.Question;
+import controller.command.Action;
 
 /**
  * Modeling interface for a PlayerView Observer.
@@ -15,20 +15,13 @@ public interface PlayerViewObserver {
     void select(String name);
 
     /**
-     * Allows to ask a Question to the opponent.
+     * Allows to ask a question to the opponent.
      * @throws IllegalArgumentException 
      *                  in case of null argument
-     * @param question 
-     *                  the question
+     * @param action
+     *                  the action by which obtaining the question
      */
-    void askOpponent(Question question);
-
-    /**
-     * Allows to guess opponent's Character by giving the believed name.
-     * @param name 
-     *                  the name
-     */
-    void guessOpponentCharacter(String name);
+    void askOpponent(Action action);
 
     /**
      * Notifies the Controller that the View has been closed.

@@ -4,11 +4,12 @@ import static utilities.Messages.*;
 import java.util.*;
 import java.util.logging.*;
 import java.util.stream.IntStream;
+
+import controller.command.Action;
 import controller.gameoptions.*;
 import controller.playercontroller.*;
 import controller.playercontroller.PlayerController.Status;
 import controller.resources.*;
-import model.question.Question;
 import utilities.Utilities;
 import view.*;
 import view.viewposition.PositionManager;
@@ -72,31 +73,14 @@ public class ControllerImpl implements Controller {
      * @inheritDoc
      */
     @Override
-    public void askOpponent(final Question question) {
+    public void askOpponent(final Action action) {
         this.checkStatus(GameStatus.ON_GOING);
-        Utilities.requireNonNull(question);
+        Utilities.requireNonNull(action);
         try {
-            this.logg(current, question.toString());
-            final boolean answer = getOpponent().askPlayer(question);
+            this.logg(current, action.getQuestion());
+            final boolean answer = getOpponent().askPlayer(action);
             this.logg(getOpponent(), answer ? YES : NO);
-            current.registerAnswer(question, answer);
-            this.endTurn(current.getStatus());
-        } catch (InterruptedException e) {
-        }
-    }
-
-    /**
-     * @inheritDoc
-     */
-    @Override
-    public void guessOpponentCharacter(final String name) {
-        this.checkStatus(GameStatus.ON_GOING);
-        Utilities.requireNonNull(name);
-        try {
-            this.logg(current, CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX);
-            final boolean answer = getOpponent().guessPlayerCharacter(name);
-            this.logg(getOpponent(), answer ? YES : NO);
-            current.registerAnswer(name, answer);
+            current.registerAnswer(action, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
         }

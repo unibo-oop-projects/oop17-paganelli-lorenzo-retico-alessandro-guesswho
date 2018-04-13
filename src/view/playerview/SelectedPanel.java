@@ -20,6 +20,8 @@ class SelectedPanel extends JPanel {
         super();
         Utilities.requireNonNull(startingAttempts);
         selectedLabel = new JLabel("Please select");
+        final GridBagLayout layout = new GridBagLayout();
+        final GridBagConstraints constraints = new GridBagConstraints();
         final Font defaultFont = selectedLabel.getFont();
         final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
         selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
@@ -29,9 +31,7 @@ class SelectedPanel extends JPanel {
         attemptsLabel = new JLabel(String.valueOf(startingAttempts), JLabel.CENTER); 
         attemptsLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), ATTEMPTS_FONT_SIZE));
         attemptsLabel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Attempts"));
-        final GridBagLayout layout = new GridBagLayout();
         this.setLayout(layout);
-        final GridBagConstraints constraints = new GridBagConstraints();
         constraints.fill = GridBagConstraints.BOTH;
         constraints.weightx = 1;
         constraints.weighty = 1;

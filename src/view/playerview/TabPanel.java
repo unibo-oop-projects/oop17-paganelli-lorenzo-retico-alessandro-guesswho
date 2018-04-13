@@ -21,12 +21,12 @@ class TabPanel extends JPanel {
     TabPanel(final Set<Question> startingQuestion) {
         super();
         Utilities.requireNonNull(startingQuestion);
-        startingQuestion.stream().forEach(q -> questions.addItem(q));
-        GridBagConstraints constraints = new GridBagConstraints();
-        GridBagLayout layout = new GridBagLayout();
+        final GridBagConstraints constraints = new GridBagConstraints();
+        final GridBagLayout layout = new GridBagLayout();
         this.setLayout(layout);
         constraints.anchor = GridBagConstraints.CENTER;
         layout.setConstraints(questions, constraints);
+        startingQuestion.stream().forEach(q -> questions.addItem(q));
         this.add(questions);
     }
 

@@ -5,7 +5,6 @@ import java.util.Iterator;
 import java.util.stream.Stream;
 
 import javax.swing.*;
-import static java.awt.GridBagConstraints.*;
 
 
 import controller.gamecontroller.ControllerImpl;
@@ -19,7 +18,6 @@ import view.viewposition.ViewPosition;
 /***/
 public class StartingView extends JFrame {
 
-    /***/
     private static final long serialVersionUID = 1L;
     private static final int WIDTH_PROPORTION = 4;
     private static final int HEIGHT_PROPORTION = 5;
@@ -29,12 +27,17 @@ public class StartingView extends JFrame {
     /***/
     public StartingView() {
         super();
-        this.setLayout(new BorderLayout());
         final JButton jStart = new JButton("start");
         final Selection<Modality> modalities = new Selection<>("modality", Modality.values());
         final Selection<Difficulty> difficulties = new Selection<>("difficulty", Difficulty.values());
         final Selection<Pack> packs = new Selection<>("pack", Pack.values());
         final Iterator<Selection<? extends Enum<?>>> iterator = Stream.of(modalities, difficulties, packs).iterator();
+        final GridBagLayout layout = new GridBagLayout();
+        final GridBagConstraints leftConstraints = new GridBagConstraints();
+        final GridBagConstraints rightConstraints = new GridBagConstraints();
+        final JPanel center = new JPanel();
+        final JPanel south = new JPanel(); 
+        this.setLayout(new BorderLayout());
         jStart.addActionListener(e -> {
             try {
                 new ControllerImpl(modalities.getSelected(), difficulties.getSelected(), packs.getSelected());
@@ -45,14 +48,9 @@ public class StartingView extends JFrame {
                 dispose();
             }
         });
-        final JPanel center = new JPanel();
-        final JPanel south = new JPanel();
-        final GridBagLayout layout = new GridBagLayout();
         center.setLayout(layout);
-        GridBagConstraints leftConstraints = new GridBagConstraints();
-        GridBagConstraints rightConstraints = new GridBagConstraints();
-        setConstraintsSettings(leftConstraints, 0, HORIZONTAL_BORDER, 0, NONE);
-        setConstraintsSettings(rightConstraints, HORIZONTAL_BORDER, 0, 1, HORIZONTAL);
+        setConstraintsSettings(leftConstraints, 0, HORIZONTAL_BORDER, 0, GridBagConstraints.NONE);
+        setConstraintsSettings(rightConstraints, HORIZONTAL_BORDER, 0, 1, GridBagConstraints.HORIZONTAL);
         for (leftConstraints.gridy = 0, rightConstraints.gridy = 0; iterator.hasNext(); leftConstraints.gridy++, rightConstraints.gridy++) {
             final Selection<? extends Enum<?>> selection = iterator.next();
             layout.setConstraints(selection.getLabel(), leftConstraints);
@@ -74,7 +72,7 @@ public class StartingView extends JFrame {
     }
 
     private void setConstraintsSettings(final GridBagConstraints constraints, final int gridx, final int left, final int right, final int fill) {
-        constraints.anchor = EAST;
+        constraints.anchor = GridBagConstraints.EAST;
         constraints.insets.top = VERTICAL_BORDER;
         constraints.gridx = gridx;
         constraints.insets.left = left;

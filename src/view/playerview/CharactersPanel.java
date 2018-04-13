@@ -57,7 +57,7 @@ class CharactersPanel extends JPanel {
         private final int border = (int) Math.round(Utilities.getScreenRatio() * 2);
         private final JButton button;
         private final JLabel imageLabel;
-        private boolean isImageDisable;
+        private boolean isDisabled;
 
         CharacterButton(final String name, final Image image) {
             super();
@@ -70,7 +70,7 @@ class CharactersPanel extends JPanel {
                     } else {
                         imageLabel.setIcon(new ImageIcon(image.getScaledInstance(componentDimension.width - border, MANTAIN_ASPECT_RATIO, Image.SCALE_SMOOTH)));
                     }
-                    if (isImageDisable) {
+                    if (isDisabled) {
                         imageLabel.setIcon(imageLabel.getDisabledIcon());
                     }
                 }
@@ -89,7 +89,7 @@ class CharactersPanel extends JPanel {
         }
 
         public void disableImage() {
-            this.isImageDisable = true;
+            this.isDisabled = true;
             imageLabel.setIcon(imageLabel.getDisabledIcon());
         }
 

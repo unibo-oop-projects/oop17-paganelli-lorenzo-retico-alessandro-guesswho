@@ -14,6 +14,10 @@ public interface PlayerController {
      */
     enum Status {
         WON, LOST,  PLAYING, OPPONENT_QUIT;
+        
+        public String toString() {
+            return name().toLowerCase().replaceAll("_", " ");
+        }
     }
 
     /**

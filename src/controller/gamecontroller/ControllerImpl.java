@@ -10,7 +10,7 @@ import controller.playercontroller.PlayerController.Status;
 import controller.resources.*;
 import model.question.Question;
 import utilities.Utilities;
-import view.StartingView;
+import view.*;
 import view.viewposition.PositionManager;
 
 /**
@@ -43,16 +43,15 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl(final Modality modality, final Difficulty difficulty, final Pack pack) throws LoadingException {
         Utilities.requireNonNull(modality, difficulty, pack);
-        LOG.addHandler(new HandlerImpl());
+        LOG.addHandler(new FileHandler());
+        if (modality == Modality.SIMULATION) {
+            LOG.addHandler(new ViewHandler(new LogView()));
+        }
         Resources.load(pack.toString());
         PositionManager.createPositions(modality);
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < modality.getNumberOfHumans() 
                 ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));
         current = Utilities.getRandom(players);
-        if (modality == Modality.SIMULATION) {
-            System.out.println();
-            //
-        }
         this.checkReady();
     }
 
@@ -114,11 +113,11 @@ public class ControllerImpl implements Controller {
             playersInGame = NUMBER_OF_PLAYERS - 1;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
             (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, Optional.empty());
-            LOG.getHandlers()[0].close();
+            Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
         } else {
             playersInGame--;
             if (playersInGame == 0) {
-                LOG.getHandlers()[0].close();
+                Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
                 new StartingView();
             }
         }

@@ -21,8 +21,8 @@ public class StartingView extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final int WIDTH_PROPORTION = 4;
     private static final int HEIGHT_PROPORTION = 5;
-    private static final int VERTICAL_BORDER = 5;
-    private static final int HORIZONTAL_BORDER = 20;
+    private static final int VERTICAL_BORDER = (int) Math.round(Utilities.getScreenRatio() * 3); //5
+    private static final int HORIZONTAL_BORDER = (int) Math.round(Utilities.getScreenRatio() * 12.5); //20
 
     /***/
     public StartingView() {

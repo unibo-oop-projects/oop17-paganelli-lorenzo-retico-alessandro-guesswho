@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.logging.*;
 import utilities.Utilities;
 
-class HandlerImpl extends Handler {
+class FileHandler extends Handler {
 
     private final List<String> strings = new LinkedList<>();
 

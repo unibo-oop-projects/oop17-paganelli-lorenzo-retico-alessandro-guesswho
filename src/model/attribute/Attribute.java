@@ -1,10 +1,11 @@
 package model.attribute;
 
 import java.util.Set;
+import model.attribute.feature.Trait;
 import model.question.Question;
 
 /** 
- * Modeling interface for an Attribute, composed by a Trait and a Set of Feature.
+ * Modeling interface for an Attribute, composed by a Trait and a Set of Objects representing its features.
  * Attributes can be obtained using AttributeFactory.
  */
 public interface Attribute {
@@ -18,14 +19,15 @@ public interface Attribute {
 
     /**
      * Getter method.
-     * @return an unmodifiable Set of Enum<?> representing the Attribute's Set of features
+     * @return an unmodifiable Set of Objects representing the Attribute's Set of features
      *          for instance: Color.BLACK, HairStyle.CURLY..
      */
-    Set<Enum<?>> getFeatures();
+    Set<?> getFeatures();
 
     /**
      * Allows to get all the possible questions from this Attribute.
-     * @return a Set of Question each one a possible question about this Attribute (one for each feature).
+     * One for each feature plus one describing the only Trait.
+     * @return a Set of Question.
      */
     Set<Question> possibleQuestions();
 

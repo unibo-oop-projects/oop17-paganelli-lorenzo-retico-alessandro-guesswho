@@ -14,11 +14,15 @@ public final class Utilities {
 
     /**
      * Return a random collection's element.
+     * @throws IllegalArgumentException in case the specified collection is empty
      * @param collection the collection by which get the element
      * @param <X> the type of collection's elements
      * @return a collection's random element
      */
     public static <X> X getRandom(final Collection<X> collection) {
+        if (collection.isEmpty()) {
+            throw new IllegalArgumentException("Empty collection");
+        }
         final List<X> list = new LinkedList<>(collection);
         Collections.shuffle(list);
         return list.get(0);

@@ -8,8 +8,9 @@ import javax.xml.parsers.*;
 import org.w3c.dom.*;
 import org.xml.sax.SAXException;
 import model.attribute.*;
-import model.character.*;
+import model.attribute.feature.Trait;
 import model.character.Character;
+import model.character.CharacterBuilder;
 import utilities.Utilities;
 
 final class CharacterLoader {
@@ -29,24 +30,24 @@ final class CharacterLoader {
         final NodeList charactersList = rootElement.getElementsByTagName("character");
         IntStream.range(0, charactersList.getLength()).forEach(n -> {
             final Element character = (Element) charactersList.item(n);
-            characters.add(new CharacterBuilder()
-                        .setName(character.getAttribute("name"))
-                        .addAll(getAttributes(character))
-                        .build());
+            final Set<Attribute> attributes = new HashSet<>();
+            Arrays.stream(Trait.values()).forEach(t -> {
+                final NodeList traitList = character.getElementsByTagName(t.toString());
+                if (traitList.getLength() > 0) { // trait is present
+                    final Element attribute = (Element) traitList.item(0);
+                    final Set<Object> features = new HashSet<>();
+                    t.getDomains().forEach(domain -> {
+                        final String feature = attribute.getAttribute(domain.getName());
+                        if (!feature.isEmpty()) {
+                            features.add(domain.from(feature));
+                        }
+                    });
+                    attributes.add(AttributeFactory.from(t, features));
+                }
+            });
+            characters.add(new CharacterBuilder().addAll(attributes).build());
         });
         return Collections.unmodifiableSet(characters);
-    }
-
-    private static List<Attribute> getAttributes(final Element characterElement) {
-        final List<Attribute> attributes = new LinkedList<>();
-        Arrays.stream(Trait.values()).forEach(trait -> {
-            final String features = characterElement.getAttribute(trait.toString());
-            if (!features.isEmpty()) {
-                attributes.add(AttributeFactory.from(trait, features.equals("yes") ? Collections.emptySet() 
-                        : AttributeFactory.getFeatures(features, trait)));
-            }
-        });
-        return attributes;
     }
 
 }

@@ -12,7 +12,7 @@ public final class GuessWhoApp {
      * @param args ignored
      */
     public static void main(final String[] args) {
-        new StartingView(); //new ControllerImpl(Modality.MULTIPLAYER, Difficulty.HARD);
+        new StartingView();
     }
 
     private GuessWhoApp() {

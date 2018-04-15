@@ -14,7 +14,7 @@ import utilities.*;
  */
 public class CpuController extends AbstractController implements PlayerController {
 
-    private final Ability cpuAbility;
+    private final Ai ai;
     private final Controller controller;
 
     /**
@@ -27,9 +27,9 @@ public class CpuController extends AbstractController implements PlayerControlle
     public CpuController(final Difficulty difficulty, final Controller controller) {
         super(new PlayerBuilder().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
         Utilities.requireNonNull(controller);
-        this.cpuAbility = difficulty.getCpuAbility();
+        this.ai = new Ai(difficulty.getCpuAbility());
         this.controller = controller;
-        getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
+        getPlayer().select(Utilities.getRandom(getPlayer().getRemaining()).getName());
         controller.selected(this, getPlayer().getSelected().getName());
     }
 
@@ -38,7 +38,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     @Override
     public void play() {
-        new Ai(cpuAbility).apply(getPlayer()).execute(controller);
+        controller.askOpponent(ai.apply(getPlayer()));
     }
 
     /**
@@ -46,7 +46,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
-        controller.endGame(this);
+        controller.quit(this);
     }
 
 }

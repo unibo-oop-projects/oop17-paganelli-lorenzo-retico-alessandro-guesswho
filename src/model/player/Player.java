@@ -22,7 +22,7 @@ public interface Player {
      * Getter method.
      * @return the Set of remaining possible Characters
      */
-    Set<Character> getAvailables();
+    Set<Character> getRemaining();
 
     /**
      * Getter method.
@@ -60,20 +60,13 @@ public interface Player {
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
      * @throws IllegalArgumentException 
      *              in case of null argument
+     *         IllegalStateException
+     *              in case the Player has not selected yet (i.e. the game has not started)
      * @param attribute
      *              the attribute
      * @param b
      *              a boolean that indicates if the Characters should have or not the attribute
      */
     void filter(Attribute attribute, Boolean b);
-
-    /**
-     * Allows to remove a particular Character by giving his/her name.
-     * @throws IllegalArgumentException 
-     *              in case of null argument or if the name does not match with any remaining Character
-     * @param name
-     *              Character's name
-     */
-    void remove(String name);
 
 }

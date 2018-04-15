@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.*;
 
-import model.attribute.Trait;
+import model.attribute.feature.Trait;
 import model.question.Question;
 
 class QuestionsPanel extends JPanel {
@@ -28,12 +28,12 @@ class QuestionsPanel extends JPanel {
     QuestionsPanel(final Set<Question> startingQuestions) {
         super();
         this.setLayout(new BorderLayout());
-        Arrays.stream(Trait.values()).forEach(e -> {
-            final Set<Question> traitQuestions = filterQuestions(e.toString(), startingQuestions);
+        Arrays.stream(Trait.values()).filter(t -> !t.equals(Trait.NAME)).forEach(t -> {
+            final Set<Question> traitQuestions = filterQuestions(t.toString(), startingQuestions);
             if (!traitQuestions.isEmpty()) {
                 final TabPanel tab = new TabPanel(traitQuestions);
-                tabbedPane.add(e.toString(), tab);
-                questions.put(e.toString(), tab);
+                tabbedPane.add(t.toString(), tab);
+                questions.put(t.toString(), tab);
             }
         });
         jAsk.setEnabled(false);

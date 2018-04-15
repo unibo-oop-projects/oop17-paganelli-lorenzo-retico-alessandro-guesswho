@@ -32,8 +32,10 @@ public interface PlayerView {
 
     /**
      * Allows to update the displayed remaining attempts.
+     * @param remaining
+     *              the number of remaining attempts
      */
-    void decreaseAttempts();
+    void updateAttempts(Integer remaining);
 
     /**
      * Allows to show a Question and get an answer.

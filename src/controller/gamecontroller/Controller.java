@@ -26,17 +26,10 @@ public interface Controller {
     void askOpponent(Question question);
 
     /**
-     * Allows Players to guess opponent's character.
-     * @param name 
-     *                  the Character's name.
-     */
-    void guessOpponentCharacter(String name);
-
-    /**
      * Allows Players to properly quit the game.
      * @param player 
      *                  the Controller of the Player who wants to quit.
      */
-    void endGame(PlayerController player);
+    void quit(PlayerController player);
 
 }

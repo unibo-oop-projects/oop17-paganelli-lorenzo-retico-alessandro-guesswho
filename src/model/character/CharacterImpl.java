@@ -3,25 +3,29 @@ package model.character;
 import java.util.*;
 import java.util.stream.Collectors;
 import model.attribute.Attribute;
+import model.attribute.feature.Trait;
 import utilities.Utilities;
 
 class CharacterImpl implements Character {
 
-    private final String name;
     private final Set<Attribute> attributes;
 
-    CharacterImpl(final String name, final Set<Attribute> attributes) {
-        Utilities.requireNonNull(name, attributes);
+    CharacterImpl(final Set<Attribute> attributes) {
+        Utilities.requireNonNull(attributes);
         if (attributes.isEmpty()) {
             throw new IllegalArgumentException("Characters shall have at least one Attribute");
         }
-        this.name = name;
         this.attributes = attributes;
     }
 
     @Override
     public String getName() {
-        return this.name;
+        try {
+            return (String) attributes.stream().filter(a -> a.getTrait().equals(Trait.NAME)).findFirst().get()
+                    .getFeatures().iterator().next();
+        } catch (NoSuchElementException | ClassCastException ignored) {
+            return "";
+        }
     }
 
     @Override
@@ -38,19 +42,17 @@ class CharacterImpl implements Character {
 
     @Override
     public String toString() {
-        return "Name: " + name + System.lineSeparator() + "Attributes: " + attributes.stream().map(a -> a.toString())
-                .collect(Collectors.joining(" / "));
+        return "[" + attributes.stream().map(a -> a.toString()).collect(Collectors.joining("/")) + "]";
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.name, this.attributes);
+        return Objects.hash(this.attributes);
     }
 
     @Override
     public boolean equals(final Object obj) {
-        return obj instanceof Character ? name.equals(((Character) obj).getName()) 
-                && attributes.equals(((Character) obj).getAttributes()) : false;
+        return obj instanceof Character ? attributes.equals(((Character) obj).getAttributes()) : false;
     }
 
 }

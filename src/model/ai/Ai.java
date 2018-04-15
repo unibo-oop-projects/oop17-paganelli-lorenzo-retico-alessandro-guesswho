@@ -1,8 +1,10 @@
 package model.ai;
 
 import java.util.function.*;
-import controller.command.*;
+
+import model.attribute.feature.Trait;
 import model.player.Player;
+import model.question.*;
 import utilities.Utilities;
 
 /**
@@ -10,7 +12,7 @@ import utilities.Utilities;
  * Because of that, it does not have any type of memory, the decisions are taken with greedy algorithms.
  * Its level of Ability can be set in the constructor, by implementing your own ability tier you can program Ai's behavior.
  */
-public class Ai implements Function<Player, Command> {
+public class Ai implements Function<Player, Question> {
 
     private final Ability ability;
 
@@ -28,10 +30,11 @@ public class Ai implements Function<Player, Command> {
      * @inheritDoc
      */
     @Override
-    public final Command apply(final Player p) {
+    public final Question apply(final Player p) {
         Utilities.requireNonNull(p);
-        return ability.guessingCondition().test(p) ? new GuessCommand(ability.guessingFunction().apply(p))
-                : new AskCommand(ability.askingFunction().apply(p));
+        return ability.guessingCondition().test(p) 
+                ? QuestionFactory.from(Trait.NAME, ability.guessingFunction().apply(p).getName()) 
+                : ability.askingFunction().apply(p);
     }
 
 }

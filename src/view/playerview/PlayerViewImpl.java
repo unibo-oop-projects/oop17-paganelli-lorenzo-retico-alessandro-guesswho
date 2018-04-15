@@ -4,8 +4,11 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
+
+import model.attribute.feature.Trait;
 import model.character.Character;
 import model.question.Question;
+import model.question.QuestionFactory;
 import utilities.*;
 import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
@@ -48,7 +51,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
             this.changeActionListener();
             observer.select(((JButton) e.getSource()).getText());
         };
-        characterGuesser = e -> observer.guessOpponentCharacter(((JButton) e.getSource()).getText());
+        characterGuesser = e -> observer.askOpponent(QuestionFactory.from(Trait.NAME, ((JButton) e.getSource()).getText()));
         final ActionListener questionAsker = e -> observer.askOpponent(questionsPanel.getSelectedQuestion());
         charactersPanel.addActionListener(characterSelector);
         questionsPanel.addActionListener(questionAsker);
@@ -62,7 +65,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.setLocation(PositionManager.getPoint(this.getSize()));
         onClose = () -> { 
             dispose(); 
-            observer.exit(); 
+            observer.quit(); 
         };
         this.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) throws RuntimeException {
@@ -99,10 +102,11 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     }
 
     /**
+     * @param remaining .
      * @inheritDoc
      */
-    public void decreaseAttempts() {
-        selectedPanel.decreaseAttempts();
+    public void updateAttempts(final Integer remaining) {
+        selectedPanel.setAttempts(remaining);
     }
 
     /**

@@ -9,7 +9,7 @@ import utilities.Utilities;
 
 /**
  * Utility class that allows to load and get the resources for the Game.
- * Note that to properly use this class "load" method should be called before anything else,
+ * Note that to properly use this class the "load" method should be called before anything else,
  * any the getter method throws an IllegalStateException if called before the loading of the resources.
  */
 public final class Resources {

@@ -1,6 +1,7 @@
 package model.attribute;
 
 import java.util.*;
+import model.attribute.feature.Trait;
 import model.question.*;
 import utilities.*;
 import java.util.stream.*;
@@ -8,11 +9,12 @@ import java.util.stream.*;
 class AttributeImpl implements Attribute {
 
     private final Trait trait;
-    private final Set<Enum<?>> features;
+    private final Set<?> features;
 
-    AttributeImpl(final Trait trait, final Set<Enum<?>> features) {
+    AttributeImpl(final Trait trait, final Set<?> features) {
         Utilities.requireNonNull(trait, features);
-        if (features.stream().anyMatch(feature -> !trait.getPossibleFeatures().contains(feature.getClass()))) {
+        if (features.stream().anyMatch(feature -> trait.getDomains().stream()
+                .noneMatch(domain -> domain.getType().equals(feature.getClass())))) {
             throw new IllegalArgumentException("Not supported features");
         }
         this.trait = trait;
@@ -25,14 +27,14 @@ class AttributeImpl implements Attribute {
     }
 
     @Override
-    public Set<Enum<?>> getFeatures() {
+    public Set<?> getFeatures() {
         return Collections.unmodifiableSet(features);
     }
 
     @Override
     public Set<Question> possibleQuestions() {
-        return Stream.concat(Arrays.asList(QuestionFactory.from(trait)).stream(), 
-                features.stream().map(feature -> QuestionFactory.from(trait, feature))).collect(Collectors.toSet());
+        return Stream.concat(Stream.of(QuestionFactory.from(trait)), features.stream()
+                .map(feature -> QuestionFactory.from(trait, feature))).collect(Collectors.toSet());
     }
 
     @Override

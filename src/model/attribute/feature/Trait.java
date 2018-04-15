@@ -1,8 +1,7 @@
-package model.attribute;
+package model.attribute.feature;
 
+import static model.attribute.feature.PhysicalFeature.*;
 import java.util.*;
-
-import static model.attribute.Feature.*;
 import utilities.ToString;
 
 /**
@@ -11,45 +10,48 @@ import utilities.ToString;
 public enum Trait {
 
     /***/
-    HAIRS(Color.class, Length.class, HairStyle.class), 
+    NAME(StringDomain.getInstance()), //s -> s), 
+    /***/
+    HAIRS(Color.BLACK, HairStyle.CURLY, Length.SHORT),
     /***/
     @ToString(article = "a")
-    BEARD(Color.class), 
+    BEARD(Color.BLACK),
     /***/
-    MOUSTACHE(Color.class), 
+    MOUSTACHE(Color.BLACK), 
     /***/
     @ToString(article = "a")
     HAT, 
     /***/
     GLASSES, 
     /***/
-    GENDER(Gender.class),
+    GENDER(Gender.MALE),
     /***/
     @ToString(article = "a")
-    NOSE(Dimension.class),
+    NOSE(Dimension.SMALL),
     /***/
-    EYES(EyeColor.class),
+    EYES(EyeColor.BROWN),
     /***/
     @ToString(article = "a")
-    MOUTH(Dimension.class),
+    MOUTH(Dimension.SMALL),
     /***/
-    COMPLEXION(Complexion.class),
+    COMPLEXION(Complexion.LIGHT),
     /***/
     @ToString(article = "a")
     MASK,
     /***/
     EARRING;
 
-    private final Set<Class<?>> features;
+    private final Set<Domain<?>> features;
 
-    Trait(final Class<?>... features) {
+    @SafeVarargs
+    Trait(final Domain<?>... features) {
         this.features = new HashSet<>(Arrays.asList(features));
     }
 
     /**
      * @return the Set of possible Features
      */
-    public Set<Class<?>> getPossibleFeatures() {
+    public Set<Domain<?>> getDomains() {
         return Collections.unmodifiableSet(features);
     }
 

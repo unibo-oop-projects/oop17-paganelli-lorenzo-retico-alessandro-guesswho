@@ -1,6 +1,7 @@
 package model.question;
 
 import model.attribute.*;
+import model.attribute.feature.Trait;
 
 /**
  * Factory for Questions.
@@ -22,15 +23,17 @@ public final class QuestionFactory {
     }
 
     /**
-     * Allows to get a Question given a Trait and a Set of Features.
+     * Allows to get a Question given a Trait and a Set of Object representing its features.
+     * @param <T> the most common super type of the features
      * @throws IllegalArgumentException
      *                  in case of null argument
-     *                  or in case the Trait does not support the Features
+     *                  or in case the Trait does not support the specified Features
      * @param trait the Trait
      * @param features the Features
      * @return the Question
      */
-    public static Question from(final Trait trait, final Enum<?>...features) {
+    @SafeVarargs
+    public static <T> Question from(final Trait trait, final T...features) {
         return new QuestionImpl(AttributeFactory.from(trait, features));
     }
 

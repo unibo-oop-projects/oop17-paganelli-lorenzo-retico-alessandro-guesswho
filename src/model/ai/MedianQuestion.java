@@ -14,11 +14,11 @@ class MedianQuestion implements Function<Player, Question> {
     @Override
     public Question apply(final Player p) {
         final Map<Question, Integer> questionOccurrences = new HashMap<>();
-        final Integer halfRemaining = p.getAvailables().size() / 2;
+        final Integer halfRemaining = p.getRemaining().size() / 2;
         p.availableQuestions().stream().distinct().forEach(q -> questionOccurrences.put(q, MedianQuestion.countOccurrences(p, q)));
         return questionOccurrences.entrySet().stream()
             .reduce((e1, e2) -> Math.abs(halfRemaining - e1.getValue()) < Math.abs(halfRemaining - e2.getValue()) ? e1 : e2)
-            .get().getKey();
+            .orElseThrow(IllegalArgumentException::new).getKey();
     }
 
     private static Integer countOccurrences(final Player p, final Question q) {

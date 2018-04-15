@@ -1,9 +1,9 @@
 package model.attribute;
 
-import static model.attribute.Trait.HAIRS;
+import static model.attribute.feature.PhysicalFeature.*;
+import static model.attribute.feature.Trait.HAIRS;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import static model.attribute.Feature.*;
 
 class TestAttribute {
 

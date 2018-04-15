@@ -60,32 +60,8 @@ public class HumanController extends AbstractController implements PlayerControl
      * @iheritDoc
      */
     @Override
-    public boolean guessPlayerCharacter(final String name) throws InterruptedException {
-        Utilities.requireNonNull(name);
-        if (view.showQuestion(CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX) != super.guessPlayerCharacter(name)) {
-            view.showMessage(HUMAN_LIED);
-        }
-        return super.guessPlayerCharacter(name);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
     public void registerAnswer(final Question question, final boolean answer) throws InterruptedException {
         super.registerAnswer(question, answer);
-        this.updateView(answer);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void registerAnswer(final String name, final boolean answer) throws InterruptedException {
-        super.registerAnswer(name, answer);
-        if (!answer) {
-            view.decreaseAttempts();
-        }
         this.updateView(answer);
     }
 
@@ -128,23 +104,14 @@ public class HumanController extends AbstractController implements PlayerControl
      * @iheritDoc
      */
     @Override
-    public void guessOpponentCharacter(final String name) {
-        Utilities.requireNonNull(name);
-        view.setEnabled(false);
-        controller.guessOpponentCharacter(name);
-    }
-
-    /**
-     * @iheritDoc
-     */
-    @Override
-    public void exit() {
-        controller.endGame(this);
+    public void quit() {
+        controller.quit(this);
     }
 
     private void updateView(final boolean answer) throws InterruptedException {
         view.showMessage(answer ? YES : NO);
-        view.updateCharacters(getPlayer().getAvailables());
+        view.updateAttempts(getPlayer().getRemainingAttempts());
+        view.updateCharacters(getPlayer().getRemaining());
         if (difficulty != Difficulty.HARD) {
             view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
         }

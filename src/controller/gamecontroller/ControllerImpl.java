@@ -89,24 +89,7 @@ public class ControllerImpl implements Controller {
      * @inheritDoc
      */
     @Override
-    public void guessOpponentCharacter(final String name) {
-        this.checkStatus(GameStatus.ON_GOING);
-        Utilities.requireNonNull(name);
-        try {
-            this.logg(current, CHARACTER_QUESTION_PREFIX + name + QUESTION_SUFFIX);
-            final boolean answer = getOpponent().guessPlayerCharacter(name);
-            this.logg(getOpponent(), answer ? YES : NO);
-            current.registerAnswer(name, answer);
-            this.endTurn(current.getStatus());
-        } catch (InterruptedException e) {
-        }
-    }
-
-    /**
-     * @inheritDoc
-     */
-    @Override
-    public void endGame(final PlayerController player) {
+    public void quit(final PlayerController player) {
         Utilities.requireNonNull(player);
         if (status != GameStatus.ENDED) {
             status = GameStatus.ENDED;

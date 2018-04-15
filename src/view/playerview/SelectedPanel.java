@@ -24,7 +24,6 @@ class SelectedPanel extends JPanel {
         final GridBagConstraints constraints = new GridBagConstraints();
         final Font defaultFont = selectedLabel.getFont();
         final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
-        System.out.println(icon.getIconWidth() + ", " + icon.getIconHeight());
         selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
         selectedLabel.setIcon(icon);
         selectedLabel.setIconTextGap(GAP);
@@ -52,8 +51,9 @@ class SelectedPanel extends JPanel {
         selectedLabel.setIcon(new ImageIcon(Resources.getCharacterImage(name)));
     }
 
-    public void decreaseAttempts() {
-        attemptsLabel.setText(String.valueOf(Integer.parseInt(attemptsLabel.getText()) - 1));
+    public void setAttempts(final Integer attempts) {
+        Utilities.requireNonNull(attempts);
+        attemptsLabel.setText(String.valueOf(attempts));
     }
 
 }

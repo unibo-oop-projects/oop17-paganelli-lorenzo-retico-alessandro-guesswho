@@ -1,7 +1,6 @@
 package controller.gameoptions;
 
 import java.util.Locale;
-
 import model.ai.Ability;
 
 /**

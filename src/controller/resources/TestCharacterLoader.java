@@ -8,6 +8,8 @@ import java.util.Set;
 import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
+
+import controller.gameoptions.GameSettings;
 import controller.gameoptions.Pack;
 import model.attribute.*;
 import model.attribute.feature.PhysicalFeature;
@@ -28,7 +30,8 @@ class TestCharacterLoader {
     public void testClassicPack() {
         try {
 
-            final Set<Character> characters = CharacterLoader.loadCharacters(Pack.CLASSIC.toString());
+            GameSettings.setPack(Pack.CLASSIC);
+            final Set<Character> characters = CharacterLoader.loadCharacters();
             final CharacterBuilder builder = new CharacterBuilder();
 
             builder.add(AttributeFactory.from(HAIRS, Color.WHITE, Length.LONG, HairStyle.STRAIGHT));
@@ -62,20 +65,17 @@ class TestCharacterLoader {
             fail();
         }
     }
-
-    @Test
-    public void testException() {
-        assertThrows(IllegalArgumentException.class, () -> CharacterLoader.loadCharacters(null));
-        assertThrows(Exception.class, () -> CharacterLoader.loadCharacters("prova.xml"));
-    }
  
     @Test
     public void testSequentialLoading() {
         try {
-            final Set<Character> classic = CharacterLoader.loadCharacters(Pack.CLASSIC.toString());
-            final Set<Character> pulpfiction = CharacterLoader.loadCharacters(Pack.PULP_FICTION.toString());
+            GameSettings.setPack(Pack.CLASSIC);
+            final Set<Character> classic = CharacterLoader.loadCharacters();
+            GameSettings.setPack(Pack.PULP_FICTION);
+            final Set<Character> pulpfiction = CharacterLoader.loadCharacters();
             assertTrue(classic.stream().anyMatch(c -> !pulpfiction.contains(c)));
-            assertTrue(classic.containsAll(CharacterLoader.loadCharacters(Pack.CLASSIC.toString())));
+            GameSettings.setPack(Pack.CLASSIC);
+            assertTrue(classic.containsAll(CharacterLoader.loadCharacters()));
         } catch (Exception e) {
             fail();
         }
@@ -84,7 +84,8 @@ class TestCharacterLoader {
     @Test
     public void testAddingCharacter() {
         try {
-            final Set<Character> characters = CharacterLoader.loadCharacters(Pack.PULP_FICTION.toString());
+            GameSettings.setPack(Pack.PULP_FICTION);
+            final Set<Character> characters = CharacterLoader.loadCharacters();
             final CharacterBuilder builder2 = new CharacterBuilder();
 
             builder2.add(AttributeFactory.from(GENDER, Gender.MALE));

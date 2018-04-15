@@ -4,6 +4,8 @@ import java.awt.Image;
 import java.io.IOException;
 import java.util.*;
 import javax.swing.ImageIcon;
+
+import controller.gameoptions.GameSettings;
 import model.character.Character;
 import utilities.Utilities;
 
@@ -69,15 +71,13 @@ public final class Resources {
 
     /**
      * Allows to properly load and store resources.
-     * @param pack
-     *              the pack by which load characters
      * @throws LoadingException in case of errors during the loading process.
      */
-    public static void load(final String pack) throws LoadingException {
+    public static void load() throws LoadingException {
         res.clear();
         try {
-            for (final Character character : CharacterLoader.loadCharacters(pack)) {
-                res.put(character, Resources.loadAndScale(pack + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
+            for (final Character character : CharacterLoader.loadCharacters()) {
+                res.put(character, Resources.loadAndScale(GameSettings.getPack() + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
             }
             final ImageIcon test = new ImageIcon(res.values().iterator().next());
             defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()

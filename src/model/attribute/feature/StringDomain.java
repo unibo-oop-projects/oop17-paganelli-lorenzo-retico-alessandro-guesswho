@@ -2,12 +2,13 @@ package model.attribute.feature;
 
 class StringDomain implements Domain<String> {
 
-    public Class<?> getType() {
+    @Override
+    public Class<String> getType() {
         return String.class;
     }
 
     @Override
-    public String from(final String string) {
+    public String apply(final String string) {
         return string;
     }
 

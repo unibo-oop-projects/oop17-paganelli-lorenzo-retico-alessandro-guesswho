@@ -1,9 +1,9 @@
 package model.attribute.feature;
 
 /**
- * 
+ * Collects all the physical features.
  */
-public interface PhysicalFeature {
+public interface PhysicalFeature extends EnumDomain {
 
     /***/
     enum HairStyle implements EnumDomain {

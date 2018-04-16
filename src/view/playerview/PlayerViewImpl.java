@@ -68,6 +68,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
             observer.quit(); 
         };
         this.addWindowListener(new WindowAdapter() {
+            @Override
             public void windowClosing(final WindowEvent e) throws RuntimeException {
                 onClose.run();
             }

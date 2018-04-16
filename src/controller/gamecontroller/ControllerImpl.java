@@ -141,7 +141,7 @@ public class ControllerImpl implements Controller {
 
     private void checkStatus(final GameStatus required) {
         if (!status.equals(required)) {
-            throw new IllegalStateException("Game status is :" + status);
+            throw new IllegalStateException("Game status is: " + status);
         }
     }
 

@@ -6,8 +6,8 @@ import model.attribute.feature.Trait;
 
 /**
  * Factory for Attributes.
- * Note that there is no way to include features that do not belong to the Trait you are describing,
- * in that case an IllegalArgumentException will be thrown.
+ * Note that there is no way to include features that do not belong to the Trait you are describing or
+ * to include multiple features belonging to the same domain, in that case an IllegalArgumentException will be thrown.
  */
 public final class AttributeFactory {
 

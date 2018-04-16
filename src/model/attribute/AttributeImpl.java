@@ -13,9 +13,13 @@ class AttributeImpl implements Attribute {
 
     AttributeImpl(final Trait trait, final Set<?> features) {
         Utilities.requireNonNull(trait, features);
-        if (features.stream().anyMatch(feature -> trait.getDomains().stream()
-                .noneMatch(domain -> domain.getType().equals(feature.getClass())))) {
+        if (features.stream().anyMatch(feature -> trait.getDomains().stream().noneMatch(domain -> 
+            domain.getType().equals(feature.getClass())))) {
             throw new IllegalArgumentException("Not supported features");
+        }
+        if (features.stream().anyMatch(feature -> features.stream().anyMatch(f -> 
+            !f.equals(feature) && f.getClass().equals(feature.getClass())))) {
+            throw new IllegalArgumentException("Multiple features belonging to the same domain");
         }
         this.trait = trait;
         this.features = features;

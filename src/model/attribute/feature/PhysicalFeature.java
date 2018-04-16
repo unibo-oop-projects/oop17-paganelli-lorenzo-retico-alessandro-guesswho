@@ -3,34 +3,34 @@ package model.attribute.feature;
 /**
  * Collects all the physical features.
  */
-public interface PhysicalFeature extends EnumDomain {
+public interface PhysicalFeature {
 
     /***/
-    enum HairStyle implements EnumDomain {
+    enum HairStyle {
         STRAIGHT, WAVY, CURLY, BRAIDED;
     }
     /***/
-    enum Length implements EnumDomain {
+    enum Length {
         SHAVED, SHORT, LONG;
     }
     /***/
-    enum Color implements EnumDomain {
+    enum Color {
         BLACK, WHITE, BROWN, BLONDE, GREEN, GINGER, GREY;
     }
     /***/
-    enum Gender implements EnumDomain {
+    enum Gender {
         MALE, FEMALE;
     }
     /***/
-    enum EyeColor implements EnumDomain {
+    enum EyeColor {
         BROWN, BLUE;
     }
     /***/
-    enum Dimension implements EnumDomain {
+    enum Dimension {
         BIG, SMALL;
     }
     /***/
-    enum Complexion implements EnumDomain {
+    enum Complexion {
         LIGHT, DARK;
     }
 

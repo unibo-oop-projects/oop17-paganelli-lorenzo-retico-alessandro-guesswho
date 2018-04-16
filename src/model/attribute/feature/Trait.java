@@ -2,20 +2,22 @@ package model.attribute.feature;
 
 import static model.attribute.feature.PhysicalFeature.*;
 import java.util.*;
+import java.util.stream.Collectors;
+
 import utilities.ToString;
 
 /**
  * Enumeration representing supported Traits, each one has a Set of Domains representing the possible features Domains.
- * For instance: "hairs" trait has a Set of Domains composed by hairstyle, color, length..
+ * For instance: "hairs" trait has a Set of Domains whose type is hairstyle, color, length..
  */
 public enum Trait {
 
     /*
-     * Note that a Trait stores a Set of Domain instances, because it is not possible to get an Enumeration
-     * instance outside of its values EnumDomains are stored by giving a random value of the Enumeration.
-     */
+     * It is possible to specify directly a Domain or to specify an enumeration element, in that case
+     * the Domain relative to the Enumeration type will be automatically generated.
+     */ 
     /***/
-    NAME(StringDomain.getInstance()), 
+    NAME(StringDomain.getDomain()), 
     /***/
     HAIRS(Color.BLACK, HairStyle.CURLY, Length.SHORT),
     /***/
@@ -48,13 +50,20 @@ public enum Trait {
 
     private final Set<Domain<?>> features;
 
+    Trait() {
+        this.features = new HashSet<>();
+    }
+
     @SafeVarargs
     Trait(final Domain<?>... features) {
         this.features = new HashSet<>(Arrays.asList(features));
     }
 
+    Trait(final Enum<?>... enums) {
+        this.features = Arrays.stream(enums).map(e -> new EnumDomain<>(e)).collect(Collectors.toSet());
+    }
     /**
-     * @return the Set of possible Features
+     * @return the Set of possible features Domains
      */
     public Set<Domain<?>> getDomains() {
         return Collections.unmodifiableSet(features);

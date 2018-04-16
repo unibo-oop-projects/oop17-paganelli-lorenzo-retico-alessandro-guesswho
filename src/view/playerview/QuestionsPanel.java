@@ -2,23 +2,17 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
-
 import javax.swing.*;
-
 import model.attribute.feature.Trait;
 import model.question.Question;
 
+/*
+ * Panel showing possible Questions.
+ */
 class QuestionsPanel extends JPanel {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
 
     private final JButton jAsk = new JButton("ask");

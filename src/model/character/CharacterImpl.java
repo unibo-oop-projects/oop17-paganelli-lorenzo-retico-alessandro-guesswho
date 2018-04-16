@@ -21,9 +21,9 @@ class CharacterImpl implements Character {
     @Override
     public String getName() {
         try {
-            return (String) attributes.stream().filter(a -> a.getTrait().equals(Trait.NAME)).findFirst().get()
-                    .getFeatures().iterator().next();
-        } catch (NoSuchElementException | ClassCastException ignored) {
+            return attributes.stream().filter(a -> a.getTrait().equals(Trait.NAME)).findFirst().get()
+                    .getFeatures().iterator().next().toString();
+        } catch (NoSuchElementException ignored) {
             return "";
         }
     }

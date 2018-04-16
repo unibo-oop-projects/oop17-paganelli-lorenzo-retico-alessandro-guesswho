@@ -11,7 +11,7 @@ import model.attribute.Attribute;
 public interface Character {
 
     /**
-     * Allows to get Character's name, considered its identifier in the game.
+     * Allows to get Character's name, considered unique in the game.
      * @return a String representing the name, an empty String if the Character has no name
      */
     String getName();

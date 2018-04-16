@@ -74,8 +74,8 @@ public class HumanController extends AbstractController implements PlayerControl
         if (status == Status.OPPONENT_QUIT) {
             view.showErrorMessage(OPPONENT_QUIT);
         } else {
-            view.close(status == Status.WON ? PLAYER_WON : PLAYER_LOST 
-                    + (opponentCharacter.isPresent() ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""));
+            view.close(status == Status.WON ? PLAYER_WON : PLAYER_LOST + (opponentCharacter.isPresent() 
+                    ? OPPONENT_CHARACTER_WAS + opponentCharacter.get().getName() : ""));
         }
     }
 

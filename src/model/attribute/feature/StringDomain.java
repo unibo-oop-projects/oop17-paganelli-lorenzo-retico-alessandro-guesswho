@@ -1,6 +1,11 @@
 package model.attribute.feature;
 
+/*
+ * Domain implementation for String class, it is used as domain of the Trait name.
+ */
 class StringDomain implements Domain<String> {
+
+    private static final StringDomain SINGLETON = new StringDomain();
 
     @Override
     public Class<String> getType() {
@@ -12,8 +17,8 @@ class StringDomain implements Domain<String> {
         return string;
     }
 
-    public static StringDomain getInstance() {
-        return new StringDomain();
+    public static StringDomain getDomain() {
+        return SINGLETON;
     }
 
 }

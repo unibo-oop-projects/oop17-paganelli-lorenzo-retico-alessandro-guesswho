@@ -2,10 +2,12 @@ package view.playerview;
 
 import java.awt.*;
 import javax.swing.*;
-
 import controller.resources.Resources;
 import utilities.*;
 
+/*
+ * Panel showing the selected character and the remaining attempts.
+ */
 class SelectedPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;

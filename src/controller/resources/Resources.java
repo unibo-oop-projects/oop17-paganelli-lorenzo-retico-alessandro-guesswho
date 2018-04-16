@@ -74,6 +74,7 @@ public final class Resources {
      * @throws LoadingException in case of errors during the loading process.
      */
     public static void load(final String pack) throws LoadingException {
+        Utilities.requireNonNull(pack);
         res.clear();
         try {
             for (final Character character : CharacterLoader.loadCharacters(pack)) {

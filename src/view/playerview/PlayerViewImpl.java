@@ -126,10 +126,10 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     }
 
     /**
-     * @param message .
+     * @param error .
      */
-    public void showErrorMessage(final String message) {
-        DialogFactory.showErrorDialog(this, message);
+    public void showErrorMessage(final String error) {
+        DialogFactory.showErrorDialog(this, error);
         onClose.run();
     }
 

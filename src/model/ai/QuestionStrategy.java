@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 import model.attribute.feature.Trait;
 import model.player.Player;
 import model.question.Question;
+import model.question.QuestionFactory;
 import utilities.Utilities;
 
 /*
@@ -16,7 +17,7 @@ final class QuestionStrategy {
     }
 
     public static Question randomNonGuessingQuestion(final Player p) {
-        return Utilities.getRandom(p.availableQuestions().stream()
+        return Utilities.getRandom(QuestionFactory.possibleQuestions(p).stream()
                 .filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).collect(Collectors.toList()));
     }
 
@@ -27,7 +28,7 @@ final class QuestionStrategy {
     public static Question medianNonGuessingQuestion(final Player p) {
         final Map<Question, Integer> questionOccurrences = new HashMap<>();
         final Integer halfRemaining = p.getRemaining().size() / 2;
-        p.availableQuestions().stream().filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).distinct()
+        QuestionFactory.possibleQuestions(p).stream().filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).distinct()
         .forEach(q -> questionOccurrences.put(q, QuestionStrategy.countOccurrences(p, q)));
         return questionOccurrences.entrySet().stream()
             .reduce((e1, e2) -> Math.abs(halfRemaining - e1.getValue()) < Math.abs(halfRemaining - e2.getValue()) ? e1 : e2)
@@ -35,7 +36,7 @@ final class QuestionStrategy {
     }
 
     private static Integer countOccurrences(final Player p, final Question q) {
-        return (int) p.availableQuestions().stream().filter(question -> question.equals(q)).count();
+        return (int) QuestionFactory.possibleQuestions(p).stream().filter(question -> question.equals(q)).count();
     }
 
 }

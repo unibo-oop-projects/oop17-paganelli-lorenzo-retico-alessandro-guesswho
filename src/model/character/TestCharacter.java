@@ -14,7 +14,7 @@ class TestCharacter {
         final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
         //assertThrows(IllegalArgumentException.class, () -> new CharacterImpl("null", null));
         final Character rufy = new CharacterImpl(new HashSet<>(Arrays.asList(rufyHairs, 
-                AttributeFactory.from(GENDER, Gender.MALE), AttributeFactory.from(HAT))));
+                AttributeFactory.from(GENDER, Gender.MALE), AttributeFactory.from(HAT), AttributeFactory.from(NAME, "Rufy"))));
         assertTrue(rufy.has(rufyHairs));
         assertTrue(rufy.has(AttributeFactory.from(HAIRS, Color.BLACK)));
         assertTrue(rufy.has(AttributeFactory.from(HAT)));

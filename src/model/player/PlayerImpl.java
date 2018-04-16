@@ -1,11 +1,9 @@
 package model.player;
 
 import java.util.*;
-import java.util.stream.Collectors;
 import model.attribute.*;
 import static model.attribute.feature.Trait.NAME;
 import model.character.Character;
-import model.question.Question;
 import utilities.Utilities;
 
 class PlayerImpl implements Player {
@@ -52,11 +50,10 @@ class PlayerImpl implements Player {
     }
 
     @Override
-    public List<Question> availableQuestions() {
-        return characters.stream().flatMap(character -> character.getAttributes().stream())
-                .flatMap(attribute -> attribute.possibleQuestions().stream())
-                .filter(question -> characters.stream().anyMatch(c -> !c.has(question.toAttribute())))
-                .collect(Collectors.toList());
+    public void filter(final Attribute attribute, final Boolean b) {
+        Utilities.requireNonNull(attribute, b);
+        this.checkSelected();
+        characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
     @Override
@@ -65,13 +62,6 @@ class PlayerImpl implements Player {
             throw new IllegalStateException("No remaining attempts");
         }
         this.remainingAttempts--;
-    }
-
-    @Override
-    public void filter(final Attribute attribute, final Boolean b) {
-        Utilities.requireNonNull(attribute, b);
-        this.checkSelected();
-        characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
     private void checkContains(final String name) {

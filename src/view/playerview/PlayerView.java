@@ -60,10 +60,10 @@ public interface PlayerView {
      * Allows to show an error message, note that this GUI will be closed with this message.
      * The difference between this method and the "close" method is that an error message has
      * the highest priority available and blocks the control flow.
-     * @param message 
+     * @param error 
      *              the message.
      */
-    void showErrorMessage(String message);
+    void showErrorMessage(String error);
 
     /**
      * Allows to close the GUI displaying a message.

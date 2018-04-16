@@ -2,7 +2,6 @@ package model.attribute;
 
 import java.util.*;
 import model.attribute.feature.Trait;
-import model.question.*;
 import utilities.*;
 import java.util.stream.*;
 
@@ -36,15 +35,10 @@ class AttributeImpl implements Attribute {
     }
 
     @Override
-    public Set<Question> possibleQuestions() {
-        return Stream.concat(Stream.of(QuestionFactory.from(trait)), features.stream()
-                .map(feature -> QuestionFactory.from(trait, feature))).collect(Collectors.toSet());
-    }
-
-    @Override
     public String toString() {
-        return features.stream().map(feature -> feature.toString().toLowerCase(Locale.ITALIAN))
-                .collect(Collectors.joining(", ")) + (features.isEmpty() ? "" : " ") + trait.toString();
+        return features.stream().map(feature -> trait.equals(Trait.NAME) ? feature.toString() // keeps camel case if it's a name
+                : feature.toString().toLowerCase(Locale.ITALIAN)).collect(Collectors.joining(", ")) 
+                + (features.isEmpty() ? "" : " ") + trait.toString();
     }
 
     @Override

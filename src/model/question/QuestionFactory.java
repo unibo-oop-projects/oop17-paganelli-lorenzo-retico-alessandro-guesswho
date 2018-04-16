@@ -1,7 +1,13 @@
 package model.question;
 
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import model.attribute.*;
 import model.attribute.feature.Trait;
+import model.player.Player;
 
 /**
  * Factory for Questions.
@@ -37,4 +43,29 @@ public final class QuestionFactory {
         return new QuestionImpl(AttributeFactory.from(trait, features));
     }
 
+    /**
+     * Allows to get all the possible questions from an Attribute,
+     * one for each feature plus one about the only Trait.
+     * @param attribute
+     *              the Attribute
+     * @return the Set of Question
+     */
+    public static Set<Question> possibleQuestions(final Attribute attribute) {
+        return Stream.concat(Stream.of(QuestionFactory.from(attribute.getTrait())), attribute.getFeatures().stream()
+                .map(feature -> QuestionFactory.from(attribute.getTrait(), feature))).collect(Collectors.toSet());
+    }
+
+    /**
+     * Allows to get all the possible questions from the Set of remaining Characters of the specified Player.
+     * Note that some questions may appear several times.
+     * @param player
+     *              the Player
+     * @return a List of String, each one a possible question
+     */
+    public static List<Question> possibleQuestions(final Player player) {
+        return player.getRemaining().stream().flatMap(character -> character.getAttributes().stream())
+                .flatMap(attribute -> QuestionFactory.possibleQuestions(attribute).stream())
+                .filter(question -> player.getRemaining().stream().anyMatch(c -> !c.has(question.toAttribute())))
+                .collect(Collectors.toList());
+    }
 }

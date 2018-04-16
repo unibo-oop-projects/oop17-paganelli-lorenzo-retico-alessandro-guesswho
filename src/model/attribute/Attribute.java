@@ -2,7 +2,6 @@ package model.attribute;
 
 import java.util.Set;
 import model.attribute.feature.Trait;
-import model.question.Question;
 
 /** 
  * Modeling interface for an Attribute, composed by a Trait and a Set of different Objects representing its features.
@@ -24,12 +23,5 @@ public interface Attribute {
      *          for instance: Color.BLACK, HairStyle.CURLY..
      */
     Set<?> getFeatures();
-
-    /**
-     * Allows to get all the possible questions from this Attribute.
-     * One for each feature plus one describing the only Trait.
-     * @return a Set of Question.
-     */
-    Set<Question> possibleQuestions();
 
 }

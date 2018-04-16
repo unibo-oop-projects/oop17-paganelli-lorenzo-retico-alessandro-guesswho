@@ -3,7 +3,6 @@ package model.player;
 import java.util.*;
 import model.attribute.Attribute;
 import model.character.Character;
-import model.question.Question;
 
 /**
  * Modeling interface for a Player.
@@ -41,21 +40,6 @@ public interface Player {
      *              the Character's name
      */
     void select(String name);
-
-    /**
-     * Allows to get the possible questions from the Set of remaining Characters.
-     * Note that some questions may appear several times
-     * @return a List of String, each one a possible question
-     */
-    List<Question> availableQuestions();
-
-    /**
-     * Allows to decrease the number of remaining attempts.
-     * @throws IllegalStateException 
-     *              in case of no remaining attempts
-     */
-    void decreaseAttempts();
-
     /**
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
      * @throws IllegalArgumentException 
@@ -68,5 +52,12 @@ public interface Player {
      *              a boolean that indicates if the Characters should have or not the attribute
      */
     void filter(Attribute attribute, Boolean b);
+
+    /**
+     * Allows to decrease the number of remaining attempts.
+     * @throws IllegalStateException 
+     *              in case of no remaining attempts
+     */
+    void decreaseAttempts();
 
 }

@@ -9,6 +9,7 @@ import controller.gameoptions.Difficulty;
 import controller.resources.Resources;
 import model.player.*;
 import model.question.Question;
+import model.question.QuestionFactory;
 import utilities.*;
 import view.playerview.*;
 
@@ -33,7 +34,8 @@ public class HumanController extends AbstractController implements PlayerControl
         Utilities.requireNonNull(difficulty, controller);
         this.difficulty = difficulty;
         this.controller = controller;
-        view = new PlayerViewImpl(this, difficulty.getAttempts(), getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
+        view = new PlayerViewImpl(this, difficulty.getAttempts(), QuestionFactory.possibleQuestions(getPlayer())
+                .stream().collect(Collectors.toSet()));
     }
 
     /**
@@ -113,7 +115,7 @@ public class HumanController extends AbstractController implements PlayerControl
         view.updateAttempts(getPlayer().getRemainingAttempts());
         view.updateCharacters(getPlayer().getRemaining());
         if (difficulty != Difficulty.HARD) {
-            view.updateQuestions(getPlayer().availableQuestions().stream().collect(Collectors.toSet()));
+            view.updateQuestions(QuestionFactory.possibleQuestions(getPlayer()).stream().collect(Collectors.toSet()));
         }
     }
 

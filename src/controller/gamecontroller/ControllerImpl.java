@@ -43,14 +43,17 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl(final Modality modality, final Difficulty difficulty, final Pack pack) throws LoadingException {
         Utilities.requireNonNull(modality, difficulty, pack);
+        GameSettings.setDifficulty(difficulty);
+        GameSettings.setModality(modality);
+        GameSettings.setPack(pack);
+        Resources.load();
         LOG.addHandler(new FileHandler());
         if (modality == Modality.SIMULATION) {
-            LOG.addHandler(new ViewHandler(new LogView()));
+           LOG.addHandler(new ViewHandler(new LogView()));
         }
-        Resources.load(pack.toString());
         PositionManager.createPositions(modality);
-        IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < modality.getNumberOfHumans() 
-                ? new HumanController(difficulty, this) : new CpuController(difficulty, this)));
+        IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < GameSettings.getModality().getNumberOfHumans() 
+                ? new HumanController(this) : new CpuController(this)));
         current = Utilities.getRandom(players);
         this.checkReady();
     }
@@ -63,8 +66,9 @@ public class ControllerImpl implements Controller {
         this.checkStatus(GameStatus.STARTING);
         Utilities.requireNonNull(player, characterName);
         playersInGame++;
-        LOG.log(Level.INFO, HAS_SELECTED + characterName, 
-                (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " + playersInGame);
+        LOG.log(Level.INFO, HAS_SELECTED + characterName,
+                (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
+                + (players.contains(player) ? players.indexOf(player) + 1 : players.size() + 1)); 
         this.checkReady();
     }
 
@@ -96,13 +100,14 @@ public class ControllerImpl implements Controller {
             playersInGame = NUMBER_OF_PLAYERS - 1;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
             (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, Optional.empty());
-            Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
         } else {
             playersInGame--;
             if (playersInGame == 0) {
                 Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
-                new StartingView();
-            }
+                if (GameSettings.getModality() != Modality.SIMULATION) {
+                    new StartingView();
+                }
+             }
         }
     }
 

@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.Dimension;
+
 import javax.swing.*;
 import utilities.*;
 import view.viewposition.*;
@@ -19,8 +20,9 @@ public class LogView extends JFrame {
      */
     public LogView() {
         super();
+        final JScrollPane scrollPanel = new JScrollPane(panel);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        this.add(panel);
+        this.add(scrollPanel);
         this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION, 
                 Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
         this.pack();

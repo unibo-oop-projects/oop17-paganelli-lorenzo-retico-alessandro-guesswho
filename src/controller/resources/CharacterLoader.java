@@ -7,11 +7,12 @@ import java.util.stream.IntStream;
 import javax.xml.parsers.*;
 import org.w3c.dom.*;
 import org.xml.sax.SAXException;
+
+import controller.gameoptions.GameSettings;
 import model.attribute.*;
 import model.attribute.feature.Trait;
 import model.character.Character;
 import model.character.CharacterBuilder;
-import utilities.Utilities;
 
 final class CharacterLoader {
 
@@ -20,11 +21,10 @@ final class CharacterLoader {
     private CharacterLoader() {
     }
 
-    public static Set<Character> loadCharacters(final String file) throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
-        Utilities.requireNonNull(file);
+    public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
         final Set<Character> characters = new HashSet<>();
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(new File(CharacterLoader.class.getResource(System.getProperty("file.separator") + file + FILE_EXTENSION).toURI()))
+                        .parse(new File(CharacterLoader.class.getResource(System.getProperty("file.separator") + GameSettings.getPack() + FILE_EXTENSION).toURI()))
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");

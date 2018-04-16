@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import controller.gamecontroller.Controller;
 import controller.gameoptions.Difficulty;
+import controller.gameoptions.GameSettings;
 import controller.resources.Resources;
 import model.player.*;
 import model.question.Question;
@@ -19,23 +20,19 @@ import view.playerview.*;
 public class HumanController extends AbstractController implements PlayerController, PlayerViewObserver {
 
     private final PlayerView view;
-    private final Difficulty difficulty;
     private final Controller controller;
 
     /**
      * Constructor.
-     * @param difficulty 
-     *              the game's difficulty
      * @param controller 
      *              the main controller of the game
      */
-    public HumanController(final Difficulty difficulty, final Controller controller) {
-        super(new PlayerBuilder().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
-        Utilities.requireNonNull(difficulty, controller);
-        this.difficulty = difficulty;
+    public HumanController(final Controller controller) {
+        super(new PlayerBuilder().setAttempts(GameSettings.getDifficulty().getAttempts()).setCharacters(Resources.getCharacters()).build());
+        Utilities.requireNonNull(controller);
         this.controller = controller;
-        view = new PlayerViewImpl(this, difficulty.getAttempts(), QuestionFactory.possibleQuestions(getPlayer())
-                .stream().collect(Collectors.toSet()));
+        view = new PlayerViewImpl(this, GameSettings.getDifficulty().getAttempts(), 
+                QuestionFactory.possibleQuestions(getPlayer()).stream().collect(Collectors.toSet()));
     }
 
     /**
@@ -52,10 +49,11 @@ public class HumanController extends AbstractController implements PlayerControl
     @Override
     public boolean askPlayer(final Question question) throws InterruptedException {
         Utilities.requireNonNull(question);
-        if (view.showQuestion(question.toString()) != super.askPlayer(question)) {
+        final boolean answer = super.askPlayer(question);
+        if (view.showQuestion(question.toString()) != answer) {
             view.showMessage(HUMAN_LIED);
         }
-        return super.askPlayer(question);
+        return answer;
     }
 
     /**
@@ -114,7 +112,7 @@ public class HumanController extends AbstractController implements PlayerControl
         view.showMessage(answer ? YES : NO);
         view.updateAttempts(getPlayer().getRemainingAttempts());
         view.updateCharacters(getPlayer().getRemaining());
-        if (difficulty != Difficulty.HARD) {
+        if (GameSettings.getDifficulty() != Difficulty.HARD) {
             view.updateQuestions(QuestionFactory.possibleQuestions(getPlayer()).stream().collect(Collectors.toSet()));
         }
     }

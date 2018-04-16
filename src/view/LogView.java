@@ -1,8 +1,12 @@
 package view;
 
 import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.*;
+
+
 import utilities.*;
 import view.viewposition.*;
 
@@ -31,6 +35,13 @@ public class LogView extends JFrame {
         this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.setTitle(Messages.TITLE);
         this.setVisible(true);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(final WindowEvent e) {
+                dispose();
+                new StartingView();
+            }
+        });
     }
 
     /**

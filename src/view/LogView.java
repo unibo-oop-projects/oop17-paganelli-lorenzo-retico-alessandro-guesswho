@@ -28,7 +28,7 @@ public class LogView extends JFrame {
                 Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
         this.pack();
         this.setLocation(PositionManager.getSpecificPosition(this.getSize(), ViewPosition.CENTER));
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.setTitle(Messages.TITLE);
         this.setVisible(true);
     }

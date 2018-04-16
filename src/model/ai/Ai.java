@@ -1,7 +1,6 @@
 package model.ai;
 
 import java.util.function.*;
-
 import model.attribute.feature.Trait;
 import model.player.Player;
 import model.question.*;

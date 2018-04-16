@@ -39,7 +39,7 @@ final class CharacterLoader {
                     t.getDomains().forEach(domain -> {
                         final String feature = attribute.getAttribute(domain.getName());
                         if (!feature.isEmpty()) {
-                            features.add(domain.from(feature));
+                            features.add(domain.apply(feature));
                         }
                     });
                     attributes.add(AttributeFactory.from(t, features));

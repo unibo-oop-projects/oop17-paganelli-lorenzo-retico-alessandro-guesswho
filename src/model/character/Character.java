@@ -5,7 +5,7 @@ import model.attribute.Attribute;
 
 /**
  * Modeling interface for a Character, composed by a Set of Attribute.
- * In GuessWho game Character's name is considered their identifier and has a getter method.
+ * In GuessWho game Characters' name is considered their identifier and has a getter method.
  * Characters can be obtained using CharacterBuilder.
  */
 public interface Character {

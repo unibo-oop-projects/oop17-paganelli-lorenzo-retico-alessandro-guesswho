@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.stream.Stream;
 
+import controller.gameoptions.GameSettings;
 import controller.gameoptions.Modality;
 import utilities.Utilities;
 
@@ -21,17 +22,16 @@ public final class PositionManager {
     private PositionManager() {
     }
     /**
-     * Create the different positions according to the actual game's modality.
-     * @param modality the game's modality
+     * Creates the different positions according to the actual game's modality.
      */
-    public static void createPositions(final Modality modality) {
-        Utilities.requireNonNull(modality);
+    public static void createPositions() {
+        final Modality modality = GameSettings.getModality();
         if (modality != Modality.SIMULATION) {
             positions = (modality == Modality.SINGLE_PLAYER  ? Stream.of(ViewPosition.CENTER).iterator() : Stream.of(ViewPosition.LEFT, ViewPosition.RIGHT).iterator()); 
         }
     }
     /**
-     * Obtain the Point to place the PlayerView.
+     * Obtains the Point to place the PlayerView.
      * @param childrenDimension the dimension of the PlayerView
      * @return the Point
      */
@@ -43,7 +43,7 @@ public final class PositionManager {
         return getSpecificPosition(childrenDimension, positions.next());
     }
     /**
-     * Obtain the Point to place a Component in a specific ViewPosition.
+     * Obtains the Point to place a Component in a specific ViewPosition.
      * @param childrenDimension the dimension of the component
      * @param position the ViewPosition
      * @return the Point

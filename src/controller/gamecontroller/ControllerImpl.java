@@ -49,7 +49,7 @@ public class ControllerImpl implements Controller {
         if (modality == Modality.SIMULATION) {
            LOG.addHandler(new ViewHandler(new LogView()));
         }
-        PositionManager.createPositions(modality);
+        PositionManager.createPositions();
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < GameSettings.getModality().getNumberOfHumans() 
                 ? new HumanController(this) : new CpuController(this)));
         current = Utilities.getRandom(players);

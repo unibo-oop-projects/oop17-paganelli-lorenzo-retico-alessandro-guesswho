@@ -22,7 +22,7 @@ public final class Resources {
     private static final String FILE_SEPARATOR = System.getProperty("file.separator");
     private static final String IMAGES_FOLDER = FILE_SEPARATOR + "images" + FILE_SEPARATOR;
     private static final String IMAGE_EXTENSION = ".png";
-    private static final String DEFAULT_IMAGE_NAME = "?";
+    private static final String DEFAULT_IMAGE_NAME = "default";
     private static final int IMAGE_WIDTH_PROPORTION = (int) Math.round(Utilities.getScreenRatio() * 10);
 
     private static Image defaultImage;

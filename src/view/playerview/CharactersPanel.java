@@ -74,7 +74,6 @@ class CharactersPanel extends JPanel {
                     if (isDisabled) {
                         imageLabel.setIcon(imageLabel.getDisabledIcon());
                     }
-                    Toolkit.getDefaultToolkit().sync();
                 }
             });
             button = new JButton(name);

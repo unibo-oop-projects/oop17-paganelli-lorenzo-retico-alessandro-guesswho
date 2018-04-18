@@ -27,7 +27,7 @@ final class CharacterLoader {
     public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
         final Set<Character> characters = new HashSet<>();
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(new File(CharacterLoader.class.getResource("/" + GameSettings.getPack() + FILE_EXTENSION).toURI()))
+                        .parse(CharacterLoader.class.getResourceAsStream("/" + GameSettings.getPack() + FILE_EXTENSION))
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");

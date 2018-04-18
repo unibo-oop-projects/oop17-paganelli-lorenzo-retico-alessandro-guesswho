@@ -5,19 +5,17 @@ import model.character.Character;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import controller.gamecontroller.Controller;
-import controller.gameoptions.Difficulty;
-import controller.gameoptions.GameSettings;
+import controller.gameoptions.*;
 import controller.resources.Resources;
 import model.player.*;
-import model.question.Question;
-import model.question.QuestionFactory;
+import model.question.*;
 import utilities.*;
 import view.playerview.*;
 
 /**
  * Implementation of a Human Player Controller.
  */
-public class HumanController extends AbstractController implements PlayerController, PlayerViewObserver {
+public class HumanController extends AbstractController implements PlayerViewObserver {
 
     private final PlayerView view;
     private final Controller controller;
@@ -86,7 +84,8 @@ public class HumanController extends AbstractController implements PlayerControl
     public void select(final String name) {
         Utilities.requireNonNull(name);
         view.setEnabled(false);
-        getPlayer().select(name);
+        getPlayer().select(getPlayer().getRemaining().stream().filter(c -> c.getName().equals(name)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("The name does not match any Character: " + name)));
         controller.selected(this, name);
     }
 
@@ -111,7 +110,7 @@ public class HumanController extends AbstractController implements PlayerControl
     private void updateView(final boolean answer) throws InterruptedException {
         view.showMessage(answer ? YES : NO);
         view.updateAttempts(getPlayer().getRemainingAttempts());
-        view.updateCharacters(getPlayer().getRemaining());
+        view.updateCharacters(getPlayer().getRemaining().stream().map(c -> c.getName()).collect(Collectors.toSet()));
         if (GameSettings.getDifficulty() != Difficulty.HARD) {
             view.updateQuestions(QuestionFactory.possibleQuestions(getPlayer()).stream().collect(Collectors.toSet()));
         }

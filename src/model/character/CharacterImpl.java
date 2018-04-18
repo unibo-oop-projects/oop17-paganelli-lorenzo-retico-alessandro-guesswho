@@ -13,7 +13,7 @@ class CharacterImpl implements Character {
     CharacterImpl(final Set<Attribute> attributes) {
         Utilities.requireNonNull(attributes);
         if (attributes.isEmpty()) {
-            throw new IllegalArgumentException("Characters shall have at least one Attribute");
+            throw new IllegalArgumentException("Characters shall have one Attribute at least");
         }
         this.attributes = attributes;
     }

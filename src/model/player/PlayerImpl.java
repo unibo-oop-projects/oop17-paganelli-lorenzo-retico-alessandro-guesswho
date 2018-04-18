@@ -2,7 +2,6 @@ package model.player;
 
 import java.util.*;
 import model.attribute.*;
-import static model.attribute.feature.Trait.NAME;
 import model.character.Character;
 import utilities.Utilities;
 
@@ -39,13 +38,15 @@ class PlayerImpl implements Player {
     }
 
     @Override
-    public void select(final String name) {
+    public void select(final Character character) {
         if (hasSelected) {
             throw new IllegalStateException("Player has already selected");
         }
-        Utilities.requireNonNull(name);
-        this.checkContains(name);
-        this.selected = characters.stream().filter(c -> c.has(AttributeFactory.from(NAME, name))).findFirst().get();
+        Utilities.requireNonNull(character);
+        if (!characters.contains(character)) {
+            throw new IllegalArgumentException("Character is not contained in the Set of available Characters");
+        }
+        this.selected = character;
         hasSelected = true;
     }
 
@@ -62,12 +63,6 @@ class PlayerImpl implements Player {
             throw new IllegalStateException("No remaining attempts");
         }
         this.remainingAttempts--;
-    }
-
-    private void checkContains(final String name) {
-        if (characters.stream().noneMatch(c -> c.has(AttributeFactory.from(NAME, name)))) {
-            throw new IllegalArgumentException("The name does not match any character: " + name);
-        }
     }
 
     private void checkSelected() {

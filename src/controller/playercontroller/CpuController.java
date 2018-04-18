@@ -12,7 +12,7 @@ import utilities.*;
 /**
  * Implementation of a Cpu Player Controller.
  */
-public class CpuController extends AbstractController implements PlayerController {
+public class CpuController extends AbstractController {
 
     private final Ai ai;
     private final Controller controller;
@@ -27,7 +27,7 @@ public class CpuController extends AbstractController implements PlayerControlle
         Utilities.requireNonNull(controller);
         this.ai = new Ai(GameSettings.getDifficulty().getCpuAbility());
         this.controller = controller;
-        getPlayer().select(Utilities.getRandom(getPlayer().getRemaining()).getName());
+        getPlayer().select(Utilities.getRandom(getPlayer().getRemaining()));
         controller.selected(this, getPlayer().getSelected().getName());
     }
 

@@ -1,7 +1,6 @@
 package view.playerview;
 
 import java.util.Set;
-import model.character.Character;
 import model.question.Question;
 
 /**
@@ -18,10 +17,10 @@ public interface PlayerView {
 
     /**
      * Allows to update the displayed Characters.
-     * @param remaining 
-     *              the remaining Characters
+     * @param remainingNames 
+     *              the remaining Characters' names
      */
-    void updateCharacters(Set<Character> remaining);
+    void updateCharacters(Set<String> remainingNames);
 
     /**
      * Allows to update the displayed Questions.

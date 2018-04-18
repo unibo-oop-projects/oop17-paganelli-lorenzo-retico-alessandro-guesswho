@@ -96,6 +96,7 @@ class TestCharacterLoader {
             assertThrows(UnsupportedOperationException.class, () -> characters.add(prova));
             assertFalse(characters.contains(prova));
         } catch (Exception e) {
+            e.printStackTrace();
             fail();
         }
     }

@@ -4,9 +4,8 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
-
+import controller.resources.Resources;
 import model.attribute.feature.Trait;
-import model.character.Character;
 import model.question.Question;
 import model.question.QuestionFactory;
 import utilities.*;
@@ -25,7 +24,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private static final int GAP = 0;
 
     private final SelectedPanel selectedPanel;
-    private final CharactersPanel charactersPanel = new CharactersPanel();
+    private final CharactersPanel charactersPanel;
     private final QuestionsPanel questionsPanel;
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
@@ -44,6 +43,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         super();
         Utilities.requireNonNull(observer, startingAttempts, startingQuestions);
         selectedPanel = new SelectedPanel(startingAttempts);
+        charactersPanel = new CharactersPanel(Resources.getNamesAndImages());
         questionsPanel = new QuestionsPanel(startingQuestions);
         characterSelector = e -> { 
             charactersPanel.setEnabled(false);
@@ -90,8 +90,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     @Override
-    public void updateCharacters(final Set<Character> remaining) {
-        charactersPanel.update(remaining);
+    public void updateCharacters(final Set<String> remainingNames) {
+        charactersPanel.update(remainingNames);
     }
 
     /**

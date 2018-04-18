@@ -30,16 +30,17 @@ public interface Player {
     int getRemainingAttempts();
 
     /**
-     * Allows to select a Character by giving his/her name, it can be called just once.
+     * Allows to select a Character, it can be called just once.
+     * Note that this method should be called before calling the filter method, 
      * @throws IllegalStateException 
      *              in case the Character has already been selected
      *         IllegalArgumentException 
      *              in case of null argument or 
-     *              in case the name does not match any Character
-     * @param name 
-     *              the Character's name
+     *              in case the Character is not contained in the Set of available Characters
+     * @param character 
+     *              the Character
      */
-    void select(String name);
+    void select(Character character);
     /**
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
      * @throws IllegalArgumentException 

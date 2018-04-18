@@ -4,8 +4,11 @@ import java.awt.Image;
 import java.io.IOException;
 import java.util.*;
 import javax.swing.ImageIcon;
-
+import static model.attribute.feature.Trait.*;
+import static model.attribute.feature.PhysicalFeature.*;
 import controller.gameoptions.GameSettings;
+import model.attribute.*;
+import model.character.*;
 import model.character.Character;
 import utilities.Utilities;
 
@@ -101,23 +104,21 @@ public final class Resources {
                 .getScaledInstance(Utilities.getScreenDimension().width / widthProportion, -1, Image.SCALE_SMOOTH);
     }
 
-    /*----------- DEMO PACK ------------
-    private static Set<Character> demoPack() {
-        final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
-        final Character rufy = new CharacterBuilderImpl().setName("rufy")
-                .addAll(rufyHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE), AttributeFactory.fromString("a hat"))
-                .build();
-        final Attribute zoroHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.GREEN, Feature.Length.SHORT);
-        final Character zoro = new CharacterBuilderImpl().setName("zoro")
-                .addAll(zoroHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE))
-                .build();
-        final Attribute robinHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, 
-                Feature.Length.LONG, Feature.HairStyle.STRAIGHT);
-        final Character robin = new CharacterBuilderImpl().setName("robin")
-                .addAll(robinHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.FEMALE), AttributeFactory.fromString("glasses"))
-                .build();
+    /**
+     * It is used for automatic tests.
+     * @return the demo Set of Characters
+     */
+    public static Set<Character> demoPack() {
+        final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
+        final Character rufy = new CharacterBuilder().addAll(rufyHairs, AttributeFactory.from(GENDER, Gender.MALE), 
+                AttributeFactory.from(HAT), AttributeFactory.from(NAME, "Rufy")).build();
+        final Attribute zoroHairs = AttributeFactory.from(HAIRS, Color.GREEN, Length.SHORT);
+        final Character zoro = new CharacterBuilder().addAll(zoroHairs, AttributeFactory.from(GENDER, Gender.MALE),
+                AttributeFactory.from(NAME, "Zoro")).build();
+        final Attribute robinHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.LONG, HairStyle.STRAIGHT);
+        final Character robin = new CharacterBuilder().addAll(robinHairs, AttributeFactory.from(GENDER, Gender.FEMALE), 
+                AttributeFactory.from(GLASSES), AttributeFactory.from(NAME, "Robin")).build();
         return new HashSet<>(Arrays.asList(rufy, zoro, robin));
     }
-    ----------------------------------*/
 
 }

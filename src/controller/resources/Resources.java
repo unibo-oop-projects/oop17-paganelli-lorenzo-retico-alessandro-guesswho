@@ -19,8 +19,7 @@ import utilities.Utilities;
  */
 public final class Resources {
 
-    private static final String FILE_SEPARATOR = System.getProperty("file.separator");
-    private static final String IMAGES_FOLDER = FILE_SEPARATOR + "images" + FILE_SEPARATOR;
+    private static final String IMAGES_FOLDER = "/images/";
     private static final String IMAGE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_NAME = "default";
     private static final int IMAGE_WIDTH_PROPORTION = (int) Math.round(Utilities.getScreenRatio() * 10);
@@ -73,14 +72,14 @@ public final class Resources {
     }
 
     /**
-     * Allows to properly load and store resources.
+     * Allows to properly load and store resources, Characters pack and images are taken from GameSettings.
      * @throws LoadingException in case of errors during the loading process.
      */
     public static void load() throws LoadingException {
         res.clear();
         try {
             for (final Character character : CharacterLoader.loadCharacters()) {
-                res.put(character, Resources.loadAndScale(GameSettings.getPack() + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
+                res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
             }
             final ImageIcon test = new ImageIcon(res.values().iterator().next());
             defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()

@@ -14,6 +14,9 @@ import model.attribute.feature.Trait;
 import model.character.Character;
 import model.character.CharacterBuilder;
 
+/*
+ * Loads the characters from the xml file, it gets the file name from GameSettings.getPack
+ */
 final class CharacterLoader {
 
     private static final String FILE_EXTENSION = ".xml";
@@ -24,7 +27,7 @@ final class CharacterLoader {
     public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
         final Set<Character> characters = new HashSet<>();
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(new File(CharacterLoader.class.getResource(System.getProperty("file.separator") + GameSettings.getPack() + FILE_EXTENSION).toURI()))
+                        .parse(new File(CharacterLoader.class.getResource("/" + GameSettings.getPack() + FILE_EXTENSION).toURI()))
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");

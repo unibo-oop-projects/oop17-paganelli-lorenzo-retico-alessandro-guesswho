@@ -43,9 +43,7 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl(final Modality modality, final Difficulty difficulty, final Pack pack) throws LoadingException {
         Utilities.requireNonNull(modality, difficulty, pack);
-        GameSettings.setDifficulty(difficulty);
-        GameSettings.setModality(modality);
-        GameSettings.setPack(pack);
+        GameSettings.setAll(modality, pack, difficulty);
         Resources.load();
         LOG.addHandler(new FileHandler());
         if (modality == Modality.SIMULATION) {
@@ -66,8 +64,7 @@ public class ControllerImpl implements Controller {
         this.checkStatus(GameStatus.STARTING);
         Utilities.requireNonNull(player, characterName);
         playersInGame++;
-        LOG.log(Level.INFO, HAS_SELECTED + characterName,
-                (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
+        LOG.log(Level.INFO, HAS_SELECTED + characterName, (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
                 + (players.contains(player) ? players.indexOf(player) + 1 : players.size() + 1)); 
         this.checkReady();
     }
@@ -115,8 +112,8 @@ public class ControllerImpl implements Controller {
         if (status != Status.PLAYING) {
             this.status = GameStatus.ENDED;
             final Status opponentStatus = status == Status.WON ? Status.LOST : Status.WON;
-            this.logg(current, status.name().toLowerCase(Locale.ITALIAN));
-            this.logg(getOpponent(), opponentStatus.name().toLowerCase(Locale.ITALIAN));
+            this.logg(current, "Has " + status.name().toLowerCase(Locale.ITALIAN));
+            this.logg(getOpponent(), "Has " + opponentStatus.name().toLowerCase(Locale.ITALIAN));
             current.endGame(status, Optional.of(getOpponent().getSelected()));
             getOpponent().endGame(opponentStatus, Optional.of(current.getSelected()));
         } else {

@@ -3,7 +3,7 @@ package controller.gameoptions;
 import utilities.Utilities;
 
 /**
- * A class representing the game's settings.
+ * A class collecting the game's settings.
  */
 public final class GameSettings {
 
@@ -12,6 +12,19 @@ public final class GameSettings {
     private static Difficulty difficulty;
 
     private GameSettings() {
+    }
+
+    /**
+     * Allows to set all the options.
+     * @param modality the game's modality
+     * @param pack the characters' pack
+     * @param difficulty the game's difficulty
+     */
+    public static void setAll(final Modality modality, final Pack pack, final Difficulty difficulty) {
+        Utilities.requireNonNull(modality, pack, difficulty);
+        GameSettings.modality = modality;
+        GameSettings.pack = pack;
+        GameSettings.difficulty = difficulty;
     }
     /**
      * Get game's modality.

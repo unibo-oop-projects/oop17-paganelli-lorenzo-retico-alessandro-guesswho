@@ -1,5 +1,7 @@
 package controller.gameoptions;
 
+import java.util.Optional;
+
 import utilities.Utilities;
 
 /**
@@ -7,9 +9,9 @@ import utilities.Utilities;
  */
 public final class GameSettings {
 
-    private static Modality modality;
-    private static Pack pack;
-    private static Difficulty difficulty;
+    private static Optional<Modality> modality = Optional.empty();
+    private static Optional<Pack> pack = Optional.empty();
+    private static Optional<Difficulty> difficulty = Optional.empty();
 
     private GameSettings() {
     }
@@ -22,16 +24,16 @@ public final class GameSettings {
      */
     public static void setAll(final Modality modality, final Pack pack, final Difficulty difficulty) {
         Utilities.requireNonNull(modality, pack, difficulty);
-        GameSettings.modality = modality;
-        GameSettings.pack = pack;
-        GameSettings.difficulty = difficulty;
+        GameSettings.modality = Optional.of(modality);
+        GameSettings.pack = Optional.of(pack);
+        GameSettings.difficulty = Optional.of(difficulty);
     }
     /**
      * Get game's modality.
      * @return the game's Modality
      */
     public static Modality getModality() {
-        return modality;
+        return modality.orElseThrow(UnsupportedOperationException::new);
     }
     /**
      * Set game's modality.
@@ -40,14 +42,14 @@ public final class GameSettings {
      */
     public static void setModality(final Modality modality) {
         Utilities.requireNonNull(modality);
-        GameSettings.modality = modality;
+        GameSettings.modality = Optional.of(modality);
     }
     /**
      * Get game's pack.
      * @return the game's Pack
      */
     public static Pack getPack() {
-        return pack;
+        return pack.orElseThrow(UnsupportedOperationException::new);
     }
     /**
      * Set game's modality.
@@ -56,14 +58,14 @@ public final class GameSettings {
      */
     public static void setPack(final Pack pack) {
         Utilities.requireNonNull(pack);
-        GameSettings.pack = pack;
+        GameSettings.pack = Optional.of(pack);
     }
     /**
      * Get game's difficulty.
      * @return the game's Difficulty
      */
     public static Difficulty getDifficulty() {
-        return difficulty;
+        return difficulty.orElseThrow(UnsupportedOperationException::new);
     }
     /**
      * Set game's difficulty.
@@ -72,6 +74,6 @@ public final class GameSettings {
      */
     public static void setDifficulty(final Difficulty difficulty) {
        Utilities.requireNonNull(difficulty);
-       GameSettings.difficulty = difficulty;
+       GameSettings.difficulty = Optional.of(difficulty);
    }
 }

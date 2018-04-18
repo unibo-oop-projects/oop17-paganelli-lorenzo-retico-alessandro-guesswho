@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 import static model.attribute.feature.Trait.*;
 import static model.attribute.feature.PhysicalFeature.*;
 import controller.gameoptions.GameSettings;
+import controller.gameoptions.Pack;
 import model.attribute.*;
 import model.character.*;
 import model.character.Character;
@@ -26,6 +27,7 @@ public final class Resources {
 
     private static Image defaultImage;
     private static Map<Character, Image> res = new HashMap<>();
+    private static Optional<Pack> pack = Optional.empty();
 
     private Resources() {
     }
@@ -76,16 +78,19 @@ public final class Resources {
      * @throws LoadingException in case of errors during the loading process.
      */
     public static void load() throws LoadingException {
-        res.clear();
-        try {
-            for (final Character character : CharacterLoader.loadCharacters()) {
-                res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
+        if (!pack.isPresent() || !pack.get().equals(GameSettings.getPack())) {
+            pack = Optional.of(GameSettings.getPack());
+            res.clear();
+            try {
+                for (final Character character : CharacterLoader.loadCharacters()) {
+                    res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
+                }
+                final ImageIcon test = new ImageIcon(res.values().iterator().next());
+                defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
+                    .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
+            } catch (Exception e) {
+                throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
             }
-            final ImageIcon test = new ImageIcon(res.values().iterator().next());
-            defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
-                .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
-        } catch (Exception e) {
-            throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
         }
     }
 

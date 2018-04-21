@@ -17,7 +17,7 @@ class TestUtilities {
     }
 
     @Test
-    public void testAttributes() {
+    public void testAttributeFactory() {
         final Attribute blackShortHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
         assertTrue(blackShortHairs.equals(AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT)));
     }

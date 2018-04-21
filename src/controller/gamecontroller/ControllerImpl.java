@@ -83,6 +83,7 @@ public class ControllerImpl implements Controller {
             current.registerAnswer(question, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
+        	//notifies the interruption of an action, nothing else should be done
         }
     }
 

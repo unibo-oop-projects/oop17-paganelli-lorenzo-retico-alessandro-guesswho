@@ -46,10 +46,11 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         charactersPanel = new CharactersPanel(Resources.getNamesAndImages());
         questionsPanel = new QuestionsPanel(startingQuestions);
         characterSelector = e -> { 
+            final String name = ((JButton) e.getSource()).getText();
             charactersPanel.setEnabled(false);
-            selectedPanel.setSelected(((JButton) e.getSource()).getText());
+            selectedPanel.setSelected(name, Resources.getCharacterImage(name));
             this.changeActionListener();
-            observer.select(((JButton) e.getSource()).getText());
+            observer.select(name);
         };
         characterGuesser = e -> observer.askOpponent(QuestionFactory.from(Trait.NAME, ((JButton) e.getSource()).getText()));
         final ActionListener questionAsker = e -> observer.askOpponent(questionsPanel.getSelectedQuestion());

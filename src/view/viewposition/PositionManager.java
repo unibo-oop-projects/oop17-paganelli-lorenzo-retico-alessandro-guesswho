@@ -5,7 +5,6 @@ import java.awt.Point;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.stream.Stream;
-
 import controller.gameoptions.GameSettings;
 import controller.gameoptions.Modality;
 import utilities.Utilities;

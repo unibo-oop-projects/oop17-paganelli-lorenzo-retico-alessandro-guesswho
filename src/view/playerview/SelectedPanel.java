@@ -47,10 +47,10 @@ class SelectedPanel extends JPanel {
         this.add(attemptsLabel);
     }
 
-    public void setSelected(final String name) {
-        Utilities.requireNonNull(name);
+    public void setSelected(final String name, final Image image) {
+        Utilities.requireNonNull(name, image);
         selectedLabel.setText(name);
-        selectedLabel.setIcon(new ImageIcon(Resources.getCharacterImage(name)));
+        selectedLabel.setIcon(new ImageIcon(image));
     }
 
     public void setAttempts(final Integer attempts) {

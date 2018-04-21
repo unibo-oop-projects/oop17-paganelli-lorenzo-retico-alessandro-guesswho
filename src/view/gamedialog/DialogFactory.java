@@ -26,7 +26,7 @@ public final class DialogFactory {
      */
     public static void showMessageDialog(final Window owner, final String message, final boolean modal) throws InterruptedException {
         DialogFactory.showMessageDialog(owner, message, modal, e -> { });
-    }
+    } 
 
     /**
      * Allows to show a message dialog (i.e. with the only "ok" button), by giving:

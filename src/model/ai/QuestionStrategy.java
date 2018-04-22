@@ -17,6 +17,7 @@ final class QuestionStrategy {
     }
 
     public static Question randomNonGuessingQuestion(final Player p) {
+        Utilities.requireNonNull(p);
         return Utilities.getRandom(QuestionFactory.possibleQuestions(p).stream()
                 .filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).collect(Collectors.toList()));
     }
@@ -26,6 +27,7 @@ final class QuestionStrategy {
      * i.e. the one that allows to delete half of the remaining characters (or the most closest number to the half).
      */
     public static Question medianNonGuessingQuestion(final Player p) {
+        Utilities.requireNonNull(p);
         final Map<Question, Integer> questionOccurrences = new HashMap<>();
         final Integer halfRemaining = p.getRemaining().size() / 2;
         QuestionFactory.possibleQuestions(p).stream().filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).distinct()

@@ -45,11 +45,11 @@ public class ControllerImpl implements Controller {
         Utilities.requireNonNull(modality, difficulty, pack);
         GameSettings.setAll(modality, pack, difficulty);
         Resources.load();
+        PositionManager.createPositions();
         LOG.addHandler(new FileHandler());
         if (modality == Modality.SIMULATION) {
            LOG.addHandler(new ViewHandler(new LogView()));
         }
-        PositionManager.createPositions();
         IntStream.range(0, NUMBER_OF_PLAYERS).forEach(n -> players.add(n, n < GameSettings.getModality().getNumberOfHumans() 
                 ? new HumanController(this) : new CpuController(this)));
         current = Utilities.getRandom(players);
@@ -83,7 +83,7 @@ public class ControllerImpl implements Controller {
             current.registerAnswer(question, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
-        	//notifies the interruption of an action, nothing else should be done
+            //notifies the interruption of an action, nothing else should be done
         }
     }
 
@@ -93,7 +93,7 @@ public class ControllerImpl implements Controller {
     @Override
     public void quit(final PlayerController player) {
         Utilities.requireNonNull(player);
-        if (status != GameStatus.ENDED) {
+        if (status != GameStatus.ENDED) { //player quit before the ending of the game
             status = GameStatus.ENDED;
             playersInGame = NUMBER_OF_PLAYERS - 1;
             this.logg(player.equals(current) ? current : getOpponent(), EXIT);
@@ -103,7 +103,7 @@ public class ControllerImpl implements Controller {
             if (playersInGame == 0) {
                 Arrays.stream(LOG.getHandlers()).forEach(Handler::close);
                 if (GameSettings.getModality() != Modality.SIMULATION) {
-                    new StartingView();
+                    new StartingView(); //otherwise the starting view is opened by the log view when closed
                 }
              }
         }

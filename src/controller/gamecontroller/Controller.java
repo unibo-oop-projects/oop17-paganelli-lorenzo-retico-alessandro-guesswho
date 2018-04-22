@@ -4,8 +4,8 @@ import controller.playercontroller.PlayerController;
 import model.question.Question;
 
 /**
- * Modeling interface for the Controller of the game: manages the creation of View/Player(s) and the progress of the game.
- * This interface also defines the way a Player can interact with his opponent.
+ * Modeling interface for the main Controller of the game: manages the creation of View/Player(s) 
+ * and the progress of the game. This interface also defines the way a Player can interact with his opponent.
  */
 public interface Controller {
 

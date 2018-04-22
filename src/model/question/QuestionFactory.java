@@ -44,8 +44,8 @@ public final class QuestionFactory {
     }
 
     /**
-     * Allows to get all the possible questions from an Attribute,
-     * one for each feature plus one about the only Trait.
+     * Allows to get all the possible questions with one or less level of detail from an Attribute,
+     * i.e. one for each feature plus one about the only Trait.
      * @param attribute
      *              the Attribute
      * @return the Set of Question
@@ -56,7 +56,8 @@ public final class QuestionFactory {
     }
 
     /**
-     * Allows to get all the possible questions from the Set of remaining Characters of the specified Player.
+     * Allows to get all the possible questions with one or less level of detail from the Set of 
+     * remaining Characters of the specified Player.
      * Note that some questions may appear several times.
      * @param player
      *              the Player

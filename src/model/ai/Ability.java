@@ -13,9 +13,11 @@ import utilities.Utilities;
  */
 public enum Ability {
     /***/
-    BEGINNER(p -> p.getRemaining().size() < 4, p -> Utilities.getRandom(p.getRemaining()), QuestionStrategy::randomNonGuessingQuestion),
+    BEGINNER(p -> p.getRemaining().size() < 4, p -> Utilities.getRandom(p.getRemaining()), 
+            QuestionStrategy::randomNonGuessingQuestion),
     /***/
-    ADVANCED(p -> p.getRemaining().size() < 2, BEGINNER.guessingFunction, QuestionStrategy::medianNonGuessingQuestion);
+    ADVANCED(p -> p.getRemaining().size() < 2, BEGINNER.guessingFunction, 
+            QuestionStrategy::medianNonGuessingQuestion);
 
     private final Predicate<Player> guessingCondition;
     private final Function<Player, Character> guessingFunction;

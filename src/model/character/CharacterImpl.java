@@ -22,7 +22,7 @@ class CharacterImpl implements Character {
     public String getName() {
         try {
             return attributes.stream().filter(a -> a.getTrait().equals(Trait.NAME)).findFirst().get()
-                    .getFeatures().iterator().next().toString();
+                    .getFeatures().stream().map(f -> f.toString()).collect(Collectors.joining());
         } catch (NoSuchElementException ignored) {
             return "";
         }

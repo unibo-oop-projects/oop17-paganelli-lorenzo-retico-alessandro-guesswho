@@ -3,7 +3,6 @@ package model.attribute.feature;
 import static model.attribute.feature.PhysicalFeature.*;
 import java.util.*;
 import java.util.stream.Collectors;
-
 import utilities.ToString;
 
 /**

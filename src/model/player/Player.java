@@ -41,6 +41,7 @@ public interface Player {
      *              the Character
      */
     void select(Character character);
+
     /**
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
      * @throws IllegalArgumentException 

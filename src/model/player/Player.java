@@ -3,7 +3,6 @@ package model.player;
 import java.util.*;
 import model.attribute.Attribute;
 import model.character.Character;
-import model.question.Question;
 
 /**
  * Modeling interface for a Player.
@@ -22,7 +21,7 @@ public interface Player {
      * Getter method.
      * @return the Set of remaining possible Characters
      */
-    Set<Character> getAvailables();
+    Set<Character> getRemaining();
 
     /**
      * Getter method.
@@ -31,35 +30,24 @@ public interface Player {
     int getRemainingAttempts();
 
     /**
-     * Allows to select a Character by giving his/her name, it can be called just once.
+     * Allows to select a Character, it can be called just once.
+     * Note that this method should be called before calling the filter method, 
      * @throws IllegalStateException 
      *              in case the Character has already been selected
      *         IllegalArgumentException 
      *              in case of null argument or 
-     *              in case the name does not match any Character
-     * @param name 
-     *              the Character's name
+     *              in case the Character is not contained in the Set of available Characters
+     * @param character 
+     *              the Character
      */
-    void select(String name);
-
-    /**
-     * Allows to get the possible questions from the Set of remaining Characters.
-     * Note that some questions may appear several times
-     * @return a List of String, each one a possible question
-     */
-    List<Question> availableQuestions();
-
-    /**
-     * Allows to decrease the number of remaining attempts.
-     * @throws IllegalStateException 
-     *              in case of no remaining attempts
-     */
-    void decreaseAttempts();
+    void select(Character character);
 
     /**
      * Allows to filter the possible remaining Characters through an Attribute they should have or not.
      * @throws IllegalArgumentException 
      *              in case of null argument
+     *         IllegalStateException
+     *              in case the Player has not selected yet (i.e. the game has not started)
      * @param attribute
      *              the attribute
      * @param b
@@ -68,12 +56,10 @@ public interface Player {
     void filter(Attribute attribute, Boolean b);
 
     /**
-     * Allows to remove a particular Character by giving his/her name.
-     * @throws IllegalArgumentException 
-     *              in case of null argument or if the name does not match with any remaining Character
-     * @param name
-     *              Character's name
+     * Allows to decrease the number of remaining attempts.
+     * @throws IllegalStateException 
+     *              in case of no remaining attempts
      */
-    void remove(String name);
+    void decreaseAttempts();
 
 }

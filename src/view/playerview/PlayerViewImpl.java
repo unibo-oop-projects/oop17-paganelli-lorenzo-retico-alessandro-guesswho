@@ -4,8 +4,10 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
-import model.character.Character;
+import controller.resources.Resources;
+import model.attribute.feature.Trait;
 import model.question.Question;
+import model.question.QuestionFactory;
 import utilities.*;
 import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
@@ -22,7 +24,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     private static final int GAP = 0;
 
     private final SelectedPanel selectedPanel;
-    private final CharactersPanel charactersPanel = new CharactersPanel();
+    private final CharactersPanel charactersPanel;
     private final QuestionsPanel questionsPanel;
     private final ActionListener characterSelector;
     private final ActionListener characterGuesser;
@@ -41,14 +43,16 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         super();
         Utilities.requireNonNull(observer, startingAttempts, startingQuestions);
         selectedPanel = new SelectedPanel(startingAttempts);
+        charactersPanel = new CharactersPanel(Resources.getNamesAndImages());
         questionsPanel = new QuestionsPanel(startingQuestions);
         characterSelector = e -> { 
+            final String name = ((JButton) e.getSource()).getText();
             charactersPanel.setEnabled(false);
-            selectedPanel.setSelected(((JButton) e.getSource()).getText());
+            selectedPanel.setSelected(name, Resources.getCharacterImage(name));
             this.changeActionListener();
-            observer.select(((JButton) e.getSource()).getText());
+            observer.select(name);
         };
-        characterGuesser = e -> observer.guessOpponentCharacter(((JButton) e.getSource()).getText());
+        characterGuesser = e -> observer.askOpponent(QuestionFactory.from(Trait.NAME, ((JButton) e.getSource()).getText()));
         final ActionListener questionAsker = e -> observer.askOpponent(questionsPanel.getSelectedQuestion());
         charactersPanel.addActionListener(characterSelector);
         questionsPanel.addActionListener(questionAsker);
@@ -62,9 +66,10 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         this.setLocation(PositionManager.getPoint(this.getSize()));
         onClose = () -> { 
             dispose(); 
-            observer.exit(); 
+            observer.quit(); 
         };
         this.addWindowListener(new WindowAdapter() {
+            @Override
             public void windowClosing(final WindowEvent e) throws RuntimeException {
                 onClose.run();
             }
@@ -86,8 +91,8 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      * @inheritDoc
      */
     @Override
-    public void updateCharacters(final Set<Character> remaining) {
-        charactersPanel.update(remaining);
+    public void updateCharacters(final Set<String> remainingNames) {
+        charactersPanel.update(remainingNames);
     }
 
     /**
@@ -101,8 +106,9 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     /**
      * @inheritDoc
      */
-    public void decreaseAttempts() {
-        selectedPanel.decreaseAttempts();
+    @Override
+    public void updateAttempts(final Integer remaining) {
+        selectedPanel.setAttempts(remaining);
     }
 
     /**
@@ -122,10 +128,11 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     }
 
     /**
-     * @param message .
+     * @inheritDoc
      */
-    public void showErrorMessage(final String message) {
-        DialogFactory.showErrorDialog(this, message);
+    @Override
+    public void showErrorMessage(final String error) {
+        DialogFactory.showErrorDialog(this, error);
         onClose.run();
     }
 

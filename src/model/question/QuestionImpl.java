@@ -2,6 +2,7 @@ package model.question;
 
 import java.util.Objects;
 import model.attribute.*;
+import static model.attribute.feature.Trait.*;
 import static utilities.Messages.*;
 import utilities.*;
 
@@ -21,9 +22,13 @@ class QuestionImpl implements Question {
 
     @Override
     public String toString() {
-        return (attribute.getTrait().equals(Trait.GENDER) ? GENDER_QUESTION_PREFIX : QUESTION_PREFIX)
-                + this.getArticle() + attribute.toString().replace(Trait.GENDER.toString(), "")
-                + QUESTION_SUFFIX;
+        final String q;
+        switch (attribute.getTrait()) {
+            case NAME : q = CHARACTER_QUESTION_PREFIX + attribute.toString().replace(NAME.toString(), ""); break;
+            case GENDER : q = GENDER_QUESTION_PREFIX + attribute.toString().replace(GENDER.toString(), ""); break;
+            default : q = QUESTION_PREFIX + this.getArticle() + attribute.toString();
+        }
+        return q + QUESTION_SUFFIX;
     }
 
     @Override

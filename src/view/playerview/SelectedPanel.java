@@ -2,10 +2,12 @@ package view.playerview;
 
 import java.awt.*;
 import javax.swing.*;
-
 import controller.resources.Resources;
 import utilities.*;
 
+/*
+ * Panel showing the selected character and the remaining attempts.
+ */
 class SelectedPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -24,7 +26,6 @@ class SelectedPanel extends JPanel {
         final GridBagConstraints constraints = new GridBagConstraints();
         final Font defaultFont = selectedLabel.getFont();
         final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
-        System.out.println(icon.getIconWidth() + ", " + icon.getIconHeight());
         selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
         selectedLabel.setIcon(icon);
         selectedLabel.setIconTextGap(GAP);
@@ -46,14 +47,15 @@ class SelectedPanel extends JPanel {
         this.add(attemptsLabel);
     }
 
-    public void setSelected(final String name) {
-        Utilities.requireNonNull(name);
+    public void setSelected(final String name, final Image image) {
+        Utilities.requireNonNull(name, image);
         selectedLabel.setText(name);
-        selectedLabel.setIcon(new ImageIcon(Resources.getCharacterImage(name)));
+        selectedLabel.setIcon(new ImageIcon(image));
     }
 
-    public void decreaseAttempts() {
-        attemptsLabel.setText(String.valueOf(Integer.parseInt(attemptsLabel.getText()) - 1));
+    public void setAttempts(final Integer attempts) {
+        Utilities.requireNonNull(attempts);
+        attemptsLabel.setText(String.valueOf(attempts));
     }
 
 }

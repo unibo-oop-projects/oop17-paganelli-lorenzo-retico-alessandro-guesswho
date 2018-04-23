@@ -2,9 +2,9 @@ package model.ai;
 
 import java.util.function.*;
 import model.player.Player;
+import model.character.Character;
 import model.question.Question;
 import utilities.Utilities;
-import model.character.Character;
 
 /**
  * Enumeration representing different levels of ability.
@@ -13,10 +13,11 @@ import model.character.Character;
  */
 public enum Ability {
     /***/
-    BEGINNER(p -> p.getAvailables().size() < 4, p -> Utilities.getRandom(p.getAvailables()), 
-            p -> Utilities.getRandom(p.availableQuestions())),
+    BEGINNER(p -> p.getRemaining().size() < 4, p -> Utilities.getRandom(p.getRemaining()), 
+            QuestionStrategy::randomNonGuessingQuestion),
     /***/
-    ADVANCED(p -> p.getAvailables().size() < 2, p -> Utilities.getRandom(p.getAvailables()), new MedianQuestion());
+    ADVANCED(p -> p.getRemaining().size() < 2, BEGINNER.guessingFunction, 
+            QuestionStrategy::medianNonGuessingQuestion);
 
     private final Predicate<Player> guessingCondition;
     private final Function<Player, Character> guessingFunction;

@@ -46,16 +46,6 @@ public interface PlayerController {
     boolean askPlayer(Question question) throws InterruptedException;
 
     /**
-     * Allows to guess the Player's Character.
-     * @throws InterruptedException 
-     *                  in case of interruption (for instance: opponent's quit).
-     * @param name
-     *                  the name of the Character.
-     * @return a boolean representing the answer.
-     */
-    boolean guessPlayerCharacter(String name) throws InterruptedException;
-
-    /**
      * Allows to register an answer.
      * @throws InterruptedException 
      *                  in case of interruption (for instance: opponent's quit).
@@ -65,17 +55,6 @@ public interface PlayerController {
      *                  opponent's answer.
      */
     void registerAnswer(Question question, boolean answer) throws InterruptedException;
-
-    /**
-     * Allows to register an answer.
-     * @throws InterruptedException 
-     *                  in case of interruption (for instance: opponent's quit).
-     * @param name 
-     *                  the name this Player asked for.
-     * @param answer 
-     *                  opponent's answer.
-     */
-    void registerAnswer(String name, boolean answer) throws InterruptedException;
 
     /**
      * Communicate the player that game is ended.

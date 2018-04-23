@@ -3,7 +3,7 @@ package controller.playercontroller;
 import model.character.Character;
 import java.util.Optional;
 import controller.gamecontroller.Controller;
-import controller.gameoptions.Difficulty;
+import controller.gameoptions.GameSettings;
 import controller.resources.Resources;
 import model.ai.*;
 import model.player.PlayerBuilder;
@@ -12,24 +12,22 @@ import utilities.*;
 /**
  * Implementation of a Cpu Player Controller.
  */
-public class CpuController extends AbstractController implements PlayerController {
+public class CpuController extends AbstractController {
 
-    private final Ability cpuAbility;
+    private final Ai ai;
     private final Controller controller;
 
     /**
      * Constructor.
-     * @param difficulty 
-     *              the game's difficulty.
      * @param controller 
      *              the main Controller of the game.
      */
-    public CpuController(final Difficulty difficulty, final Controller controller) {
-        super(new PlayerBuilder().setAttempts(difficulty.getAttempts()).setCharacters(Resources.getCharacters()).build());
+    public CpuController(final Controller controller) {
+        super(new PlayerBuilder().setAttempts(GameSettings.getDifficulty().getAttempts()).setCharacters(Resources.getCharacters()).build());
         Utilities.requireNonNull(controller);
-        this.cpuAbility = difficulty.getCpuAbility();
+        this.ai = new Ai(GameSettings.getDifficulty().getCpuAbility());
         this.controller = controller;
-        getPlayer().select(Utilities.getRandom(getPlayer().getAvailables()).getName());
+        getPlayer().select(Utilities.getRandom(getPlayer().getRemaining()));
         controller.selected(this, getPlayer().getSelected().getName());
     }
 
@@ -38,7 +36,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     @Override
     public void play() {
-        new Ai(cpuAbility).apply(getPlayer()).execute(controller);
+        controller.askOpponent(ai.apply(getPlayer()));
     }
 
     /**
@@ -46,7 +44,7 @@ public class CpuController extends AbstractController implements PlayerControlle
      */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
-        controller.endGame(this);
+        controller.quit(this);
     }
 
 }

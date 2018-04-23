@@ -1,39 +1,19 @@
 package model.character;
 
 import java.util.*;
-import model.attribute.Attribute;
+import model.attribute.*;
+import model.attribute.feature.Trait;
 import utilities.Utilities;
 
 /**
  * Allows to properly build Characters.
- * Note that there is no way to build a Character with no Attributes, in that case an
+ * Note that there is no way to build a Character with no Attributes or no name, in that case an
  * IllegalArgumentException will be thrown.
  */
 public class CharacterBuilder {
 
-    private String name;
     private final Set<Attribute> attributes = new HashSet<>();
     private boolean hasBuilt;
-
-    /**
-     * Allows to set Character's name.
-     * @throws IllegalStateException 
-     *              in case Character has already been built
-     *         IllegalArgumentException 
-     *              in case of null argument
-     * @param name 
-     *              to be set
-     * @return the updated Character Builder
-     */
-    public CharacterBuilder setName(final String name) {
-        this.check();
-        Utilities.requireNonNull(name);
-        if (name.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be empty");
-        }
-        this.name = name;
-        return this;
-    }
 
     /**
      * Allows to add an Attribute.
@@ -41,6 +21,7 @@ public class CharacterBuilder {
      *              in case Character has already been built
      *          IllegalArgumentException 
      *              in case of null argument or
+     *              in case you are trying to add an empty name or
      *              in case you are adding an attribute which describes a Trait you already described
      * @param attribute 
      *              to add
@@ -52,6 +33,10 @@ public class CharacterBuilder {
         if (attributes.stream().anyMatch(attr -> attr.getTrait().equals(attribute.getTrait()))) {
             throw new IllegalArgumentException("Trait already described: " + attribute.getTrait());
         }
+        if (attribute.getTrait().equals(Trait.NAME) && (attribute.getFeatures().isEmpty() 
+                || attribute.getFeatures().iterator().next().equals(""))) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
         attributes.add(attribute);
         return this;
     }
@@ -62,6 +47,7 @@ public class CharacterBuilder {
      *              in case Character has already been built
      *          IllegalArgumentException 
      *              in case of null argument or
+     *              in case you are trying to add an empty name or
      *              in case you are adding an attribute which describes a Trait you already described
      * @param attributes 
      *              to add
@@ -79,6 +65,7 @@ public class CharacterBuilder {
      *              in case Character has already been built
      *          IllegalArgumentException 
      *              in case of null argument or
+     *              in case you are trying to add an empty name or
      *              in case you are adding an attribute which describes a Trait you already described
      * @param attributes 
      *              to add
@@ -97,11 +84,14 @@ public class CharacterBuilder {
      */
     public Character build() {
         this.check();
-        if (name == null || attributes.isEmpty()) {
-            throw new IllegalStateException("Fields have not been set");
+        if (attributes.isEmpty()) {
+            throw new IllegalStateException("Character should have one attribute at least");
+        }
+        if (!attributes.stream().filter(attr -> attr.getTrait().equals(Trait.NAME)).findFirst().isPresent()) {
+            throw new IllegalStateException("Character should have a name");
         }
         hasBuilt = true;
-        return new CharacterImpl(name, attributes);
+        return new CharacterImpl(attributes);
     }
 
     private void check() {

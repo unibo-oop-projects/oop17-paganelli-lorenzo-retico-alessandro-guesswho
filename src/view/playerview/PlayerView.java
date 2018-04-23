@@ -1,7 +1,6 @@
 package view.playerview;
 
 import java.util.Set;
-import model.character.Character;
 import model.question.Question;
 
 /**
@@ -18,10 +17,10 @@ public interface PlayerView {
 
     /**
      * Allows to update the displayed Characters.
-     * @param remaining 
-     *              the remaining Characters
+     * @param remainingNames 
+     *              the remaining Characters' names
      */
-    void updateCharacters(Set<Character> remaining);
+    void updateCharacters(Set<String> remainingNames);
 
     /**
      * Allows to update the displayed Questions.
@@ -32,8 +31,10 @@ public interface PlayerView {
 
     /**
      * Allows to update the displayed remaining attempts.
+     * @param remaining
+     *              the number of remaining attempts
      */
-    void decreaseAttempts();
+    void updateAttempts(Integer remaining);
 
     /**
      * Allows to show a Question and get an answer.
@@ -58,10 +59,10 @@ public interface PlayerView {
      * Allows to show an error message, note that this GUI will be closed with this message.
      * The difference between this method and the "close" method is that an error message has
      * the highest priority available and blocks the control flow.
-     * @param message 
+     * @param error 
      *              the message.
      */
-    void showErrorMessage(String message);
+    void showErrorMessage(String error);
 
     /**
      * Allows to close the GUI displaying a message.

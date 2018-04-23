@@ -1,9 +1,9 @@
-package model.attribute;
+package model.attribute.feature;
 
 /**
- * Collects all the supported features.
+ * Collects all the physical features.
  */
-public interface Feature {
+public interface PhysicalFeature {
 
     /***/
     enum HairStyle {

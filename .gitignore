@@ -1,8 +1,4 @@
 bin/
-doc/
 Log.txt
 .DS_Store
-.checkstyle
-.pmd
-.settings/edu.umd.cs.findbugs.core.prefs
-. .. .checkstyle .classpath .git .gitignore .pmd .project .settings
+res/.DS_Store

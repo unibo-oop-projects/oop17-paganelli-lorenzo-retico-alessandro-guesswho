@@ -15,7 +15,9 @@ import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
 import view.viewposition.ViewPosition;
 
-/***/
+/**
+ * View used to start the game.
+ */
 public class StartingView extends JFrame {
 
     private static final long serialVersionUID = 1L;
@@ -24,7 +26,9 @@ public class StartingView extends JFrame {
     private static final int VERTICAL_BORDER = (int) Math.round(Utilities.getScreenRatio() * 3); //5
     private static final int HORIZONTAL_BORDER = (int) Math.round(Utilities.getScreenRatio() * 12.5); //20
 
-    /***/
+    /**
+     * Constructor.
+     */
     public StartingView() {
         super();
         final JButton jStart = new JButton("start");
@@ -85,10 +89,6 @@ public class StartingView extends JFrame {
         private final JLabel fieldName;
         private final JComboBox<X> selectionBox;
 
-        /**
-         * @param name .
-         * @param selections .
-         */
         @SafeVarargs
         Selection(final String name, final X...selections) {
             super();

@@ -1,10 +1,8 @@
 package model.player;
 
 import java.util.*;
-import java.util.stream.Collectors;
-import model.attribute.Attribute;
+import model.attribute.*;
 import model.character.Character;
-import model.question.Question;
 import utilities.Utilities;
 
 class PlayerImpl implements Player {
@@ -25,14 +23,12 @@ class PlayerImpl implements Player {
 
     @Override
     public Character getSelected() {
-        if (!hasSelected) {
-            throw new IllegalStateException("Player has not selected yet");
-        }
+        this.checkSelected();
         return this.selected;
     }
 
     @Override
-    public Set<Character> getAvailables() {
+    public Set<Character> getRemaining() {
         return Collections.unmodifiableSet(characters);
     }
 
@@ -42,22 +38,23 @@ class PlayerImpl implements Player {
     }
 
     @Override
-    public void select(final String name) {
+    public void select(final Character character) {
         if (hasSelected) {
             throw new IllegalStateException("Player has already selected");
         }
-        Utilities.requireNonNull(name);
-        this.checkContains(name);
-        this.selected = characters.stream().filter(c -> c.getName().equals(name)).findFirst().get();
+        Utilities.requireNonNull(character);
+        if (!characters.contains(character)) {
+            throw new IllegalArgumentException("Character is not contained in the Set of available Characters");
+        }
+        this.selected = character;
         hasSelected = true;
     }
 
     @Override
-    public List<Question> availableQuestions() {
-        return characters.stream().flatMap(character -> character.getAttributes().stream())
-                .flatMap(attribute -> attribute.possibleQuestions().stream())
-                .filter(question -> characters.stream().anyMatch(c -> !c.has(question.toAttribute())))
-                .collect(Collectors.toList());
+    public void filter(final Attribute attribute, final Boolean b) {
+        Utilities.requireNonNull(attribute, b);
+        this.checkSelected();
+        characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
     }
 
     @Override
@@ -68,22 +65,9 @@ class PlayerImpl implements Player {
         this.remainingAttempts--;
     }
 
-    @Override
-    public void filter(final Attribute attribute, final Boolean b) {
-        Utilities.requireNonNull(attribute, b);
-        characters.removeIf(character -> b ? !character.has(attribute) : character.has(attribute));
-    }
-
-    @Override
-    public void remove(final String name) {
-        Utilities.requireNonNull(name);
-        this.checkContains(name);
-        characters.removeIf(character -> character.getName().equals(name));
-    }
-
-    private void checkContains(final String name) {
-        if (!characters.stream().anyMatch(character -> character.getName().equals(name))) {
-            throw new IllegalArgumentException("The name does not match any character: " + name);
+    private void checkSelected() {
+        if (!hasSelected) {
+            throw new IllegalStateException("Player has not selected yet");
         }
     }
 

@@ -2,23 +2,17 @@ package view.playerview;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
-
 import javax.swing.*;
-
-import model.attribute.Trait;
+import model.attribute.feature.Trait;
 import model.question.Question;
 
+/*
+ * Panel showing possible Questions.
+ */
 class QuestionsPanel extends JPanel {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
 
     private final JButton jAsk = new JButton("ask");
@@ -28,12 +22,12 @@ class QuestionsPanel extends JPanel {
     QuestionsPanel(final Set<Question> startingQuestions) {
         super();
         this.setLayout(new BorderLayout());
-        Arrays.stream(Trait.values()).forEach(e -> {
-            final Set<Question> traitQuestions = filterQuestions(e.toString(), startingQuestions);
+        Arrays.stream(Trait.values()).filter(t -> !t.equals(Trait.NAME)).forEach(t -> {
+            final Set<Question> traitQuestions = filterQuestions(t.toString(), startingQuestions);
             if (!traitQuestions.isEmpty()) {
                 final TabPanel tab = new TabPanel(traitQuestions);
-                tabbedPane.add(e.toString(), tab);
-                questions.put(e.toString(), tab);
+                tabbedPane.add(t.toString(), tab);
+                questions.put(t.toString(), tab);
             }
         });
         jAsk.setEnabled(false);

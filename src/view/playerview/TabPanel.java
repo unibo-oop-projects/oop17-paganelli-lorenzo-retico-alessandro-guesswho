@@ -1,19 +1,13 @@
 package view.playerview;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+
+import java.awt.*;
 import java.util.Set;
-
-import javax.swing.JComboBox;
-import javax.swing.JPanel;
-
+import javax.swing.*;
 import model.question.Question;
 import utilities.Utilities;
 
 class TabPanel extends JPanel { 
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
 
     private final JComboBox<Question> questions = new JComboBox<>();

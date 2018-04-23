@@ -26,7 +26,8 @@ public enum Modality {
     }
 
     /**
-     * @return .
+     * Gets the number of Humans.
+     * @return the number of Humans
      */
     public int getNumberOfHumans() {
         return this.numberOfHumans;

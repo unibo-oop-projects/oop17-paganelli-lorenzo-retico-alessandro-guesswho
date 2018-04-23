@@ -1,19 +1,16 @@
 package view.playerview;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
+import java.awt.event.*;
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.*;
-import model.character.Character;
 import utilities.Utilities;
-
 import javax.swing.*;
 
-import controller.resources.Resources;
-
+/*
+ * Panel showing characters images and names.
+ */
 class CharactersPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -21,10 +18,11 @@ class CharactersPanel extends JPanel {
 
     private final List<CharacterButton> characters;
 
-    CharactersPanel() {
+    CharactersPanel(final Map<String, Image> namesAndImages) {
         super();
+        Utilities.requireNonNull(namesAndImages);
         this.setLayout(new GridLayout(0, CHARACTERS_PER_ROW));
-        characters = Resources.getNamesAndImages().entrySet().stream()
+        characters = namesAndImages.entrySet().stream()
                 .map(entry -> new CharacterButton(entry.getKey(), entry.getValue()))
                 .peek(comp -> this.add(comp))
                 .collect(Collectors.toList());
@@ -42,13 +40,16 @@ class CharactersPanel extends JPanel {
         characters.forEach(c -> c.getButton().setEnabled(b));
     }
 
-    public void update(final Set<Character> remaining) {
+    public void update(final Set<String> remainingNames) {
         characters.removeAll(characters.stream()
-            .filter(cB -> !remaining.stream().anyMatch(c -> c.getName().equals(cB.getButton().getText())))
+            .filter(cB -> !remainingNames.contains(cB.getButton().getText()))
             .peek(cB -> cB.disableImage())
             .collect(Collectors.toSet()));
     }
 
+    /*
+     * Implements a single character area composed by an image and a button with the character's name
+     */
     private class CharacterButton extends JComponent {
 
         private static final long serialVersionUID = 1L;

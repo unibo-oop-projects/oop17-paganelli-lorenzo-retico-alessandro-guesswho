@@ -4,24 +4,30 @@ import java.awt.Image;
 import java.io.IOException;
 import java.util.*;
 import javax.swing.ImageIcon;
+import static model.attribute.feature.Trait.*;
+import static model.attribute.feature.PhysicalFeature.*;
+import controller.gameoptions.GameSettings;
+import controller.gameoptions.Pack;
+import model.attribute.*;
+import model.character.*;
 import model.character.Character;
 import utilities.Utilities;
 
 /**
  * Utility class that allows to load and get the resources for the Game.
- * Note that to properly use this class "load" method should be called before anything else,
+ * Note that to properly use this class the "load" method should be called before anything else,
  * any the getter method throws an IllegalStateException if called before the loading of the resources.
  */
 public final class Resources {
 
-    private static final String FILE_SEPARATOR = System.getProperty("file.separator");
-    private static final String IMAGES_FOLDER = FILE_SEPARATOR + "images" + FILE_SEPARATOR;
+    private static final String IMAGES_FOLDER = "/images/";
     private static final String IMAGE_EXTENSION = ".png";
-    private static final String DEFAULT_IMAGE_NAME = "?";
+    private static final String DEFAULT_IMAGE_NAME = "default";
     private static final int IMAGE_WIDTH_PROPORTION = (int) Math.round(Utilities.getScreenRatio() * 10);
 
     private static Image defaultImage;
     private static Map<Character, Image> res = new HashMap<>();
+    private static Optional<Pack> pack = Optional.empty();
 
     private Resources() {
     }
@@ -68,22 +74,23 @@ public final class Resources {
     }
 
     /**
-     * Allows to properly load and store resources.
-     * @param pack
-     *              the pack by which load characters
+     * Allows to properly load and store resources, Characters pack and images are taken from GameSettings.
      * @throws LoadingException in case of errors during the loading process.
      */
-    public static void load(final String pack) throws LoadingException {
-        res.clear();
-        try {
-            for (final Character character : CharacterLoader.loadCharacters(pack)) {
-                res.put(character, Resources.loadAndScale(pack + FILE_SEPARATOR + character.getName(), IMAGE_WIDTH_PROPORTION));
+    public static void load() throws LoadingException {
+        if (!pack.isPresent() || !pack.get().equals(GameSettings.getPack())) {
+            pack = Optional.of(GameSettings.getPack());
+            res.clear();
+            try {
+                for (final Character character : CharacterLoader.loadCharacters()) {
+                    res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
+                }
+                final ImageIcon test = new ImageIcon(res.values().iterator().next());
+                defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
+                    .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
+            } catch (Exception e) {
+                throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
             }
-            final ImageIcon test = new ImageIcon(res.values().iterator().next());
-            defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
-                .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
-        } catch (Exception e) {
-            throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
         }
     }
 
@@ -101,23 +108,21 @@ public final class Resources {
                 .getScaledInstance(Utilities.getScreenDimension().width / widthProportion, -1, Image.SCALE_SMOOTH);
     }
 
-    /*----------- DEMO PACK ------------
-    private static Set<Character> demoPack() {
-        final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, Feature.Length.SHORT);
-        final Character rufy = new CharacterBuilderImpl().setName("rufy")
-                .addAll(rufyHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE), AttributeFactory.fromString("a hat"))
-                .build();
-        final Attribute zoroHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.GREEN, Feature.Length.SHORT);
-        final Character zoro = new CharacterBuilderImpl().setName("zoro")
-                .addAll(zoroHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.MALE))
-                .build();
-        final Attribute robinHairs = AttributeFactory.from(Trait.HAIRS, Feature.Color.BLACK, 
-                Feature.Length.LONG, Feature.HairStyle.STRAIGHT);
-        final Character robin = new CharacterBuilderImpl().setName("robin")
-                .addAll(robinHairs, AttributeFactory.from(Trait.GENDER, Feature.Gender.FEMALE), AttributeFactory.fromString("glasses"))
-                .build();
+    /**
+     * It is used for automatic tests.
+     * @return the demo Set of Characters
+     */
+    public static Set<Character> demoPack() {
+        final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
+        final Character rufy = new CharacterBuilder().addAll(rufyHairs, AttributeFactory.from(GENDER, Gender.MALE), 
+                AttributeFactory.from(HAT), AttributeFactory.from(NAME, "Rufy")).build();
+        final Attribute zoroHairs = AttributeFactory.from(HAIRS, Color.GREEN, Length.SHORT);
+        final Character zoro = new CharacterBuilder().addAll(zoroHairs, AttributeFactory.from(GENDER, Gender.MALE),
+                AttributeFactory.from(NAME, "Zoro")).build();
+        final Attribute robinHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.LONG, HairStyle.STRAIGHT);
+        final Character robin = new CharacterBuilder().addAll(robinHairs, AttributeFactory.from(GENDER, Gender.FEMALE), 
+                AttributeFactory.from(GLASSES), AttributeFactory.from(NAME, "Robin")).build();
         return new HashSet<>(Arrays.asList(rufy, zoro, robin));
     }
-    ----------------------------------*/
 
 }

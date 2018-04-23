@@ -3,15 +3,21 @@ package controller.resources;
 import java.io.*;
 import java.net.URISyntaxException;
 import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import javax.xml.parsers.*;
 import org.w3c.dom.*;
 import org.xml.sax.SAXException;
-import model.attribute.*;
-import model.character.*;
-import model.character.Character;
-import utilities.Utilities;
 
+import controller.gameoptions.GameSettings;
+import model.attribute.*;
+import model.attribute.feature.Trait;
+import model.character.Character;
+import model.character.CharacterBuilder;
+
+/*
+ * Loads the characters from the xml file, it gets the file name from GameSettings.getPack
+ */
 final class CharacterLoader {
 
     private static final String FILE_EXTENSION = ".xml";
@@ -19,34 +25,29 @@ final class CharacterLoader {
     private CharacterLoader() {
     }
 
-    public static Set<Character> loadCharacters(final String file) throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
-        Utilities.requireNonNull(file);
-        final Set<Character> characters = new HashSet<>();
+    public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
         final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(new File(CharacterLoader.class.getResource(System.getProperty("file.separator") + file + FILE_EXTENSION).toURI()))
+                        .parse(CharacterLoader.class.getResourceAsStream("/" + GameSettings.getPack() + FILE_EXTENSION))
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");
-        IntStream.range(0, charactersList.getLength()).forEach(n -> {
-            final Element character = (Element) charactersList.item(n);
-            characters.add(new CharacterBuilder()
-                        .setName(character.getAttribute("name"))
-                        .addAll(getAttributes(character))
-                        .build());
-        });
-        return Collections.unmodifiableSet(characters);
+        return IntStream.range(0, charactersList.getLength()).mapToObj(n -> (Element) charactersList.item(n))
+            .map(characterElem -> new CharacterBuilder().addAll(CharacterLoader.readAttributes(characterElem)).build())
+            .collect(Collectors.toSet());
     }
 
-    private static List<Attribute> getAttributes(final Element characterElement) {
-        final List<Attribute> attributes = new LinkedList<>();
-        Arrays.stream(Trait.values()).forEach(trait -> {
-            final String features = characterElement.getAttribute(trait.toString());
-            if (!features.isEmpty()) {
-                attributes.add(AttributeFactory.from(trait, features.equals("yes") ? Collections.emptySet() 
-                        : AttributeFactory.getFeatures(features, trait)));
-            }
-        });
-        return attributes;
+    private static Set<Attribute> readAttributes(final Element characterElem) {
+        return Arrays.stream(Trait.values())
+                .filter(trait -> characterElem.getElementsByTagName(trait.toString()).getLength() > 0) //trait is present
+                .map(trait -> AttributeFactory.from(trait, CharacterLoader.readFeatures(trait, (Element) 
+                characterElem.getElementsByTagName(trait.toString()).item(0))))
+                .collect(Collectors.toSet());
+    }
+
+    private static Set<?> readFeatures(final Trait trait, final Element traitElem) {
+        return trait.getDomains().stream().filter(domain -> !traitElem.getAttribute(domain.getName()).isEmpty()) //keep feature only if present
+                .map(domain -> domain.apply(traitElem.getAttribute(domain.getName())))
+                .collect(Collectors.toSet());
     }
 
 }

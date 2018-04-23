@@ -8,9 +8,9 @@ import java.util.stream.IntStream;
 import javax.xml.parsers.*;
 import org.w3c.dom.*;
 import org.xml.sax.SAXException;
-
 import controller.gameoptions.GameSettings;
-import model.attribute.*;
+import model.attribute.Attribute;
+import model.attribute.AttributeFactory;
 import model.attribute.feature.Trait;
 import model.character.Character;
 import model.character.CharacterBuilder;

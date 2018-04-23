@@ -8,7 +8,8 @@ import controller.resources.Resources;
 import model.attribute.feature.Trait;
 import model.question.Question;
 import model.question.QuestionFactory;
-import utilities.*;
+import utilities.Messages;
+import utilities.Utilities;
 import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
 

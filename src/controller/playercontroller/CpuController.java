@@ -1,13 +1,13 @@
 package controller.playercontroller;
 
+import model.ai.Ai;
 import model.character.Character;
 import java.util.Optional;
 import controller.gamecontroller.Controller;
 import controller.gameoptions.GameSettings;
 import controller.resources.Resources;
-import model.ai.*;
 import model.player.PlayerBuilder;
-import utilities.*;
+import utilities.Utilities;
 
 /**
  * Implementation of a Cpu Player Controller.

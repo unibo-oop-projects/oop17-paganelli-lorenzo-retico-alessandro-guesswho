@@ -2,15 +2,22 @@ package controller.resources;
 
 import java.awt.Image;
 import java.io.IOException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import javax.swing.ImageIcon;
-import static model.attribute.feature.Trait.*;
-import static model.attribute.feature.PhysicalFeature.*;
 import controller.gameoptions.GameSettings;
 import controller.gameoptions.Pack;
-import model.attribute.*;
-import model.character.*;
+import model.attribute.Attribute;
+import model.attribute.AttributeFactory;
+import model.attribute.feature.PhysicalFeature;
+import model.attribute.feature.Trait;
 import model.character.Character;
+import model.character.CharacterBuilder;
 import utilities.Utilities;
 
 /**
@@ -113,15 +120,15 @@ public final class Resources {
      * @return the demo Set of Characters
      */
     public static Set<Character> demoPack() {
-        final Attribute rufyHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
-        final Character rufy = new CharacterBuilder().addAll(rufyHairs, AttributeFactory.from(GENDER, Gender.MALE), 
-                AttributeFactory.from(HAT), AttributeFactory.from(NAME, "Rufy")).build();
-        final Attribute zoroHairs = AttributeFactory.from(HAIRS, Color.GREEN, Length.SHORT);
-        final Character zoro = new CharacterBuilder().addAll(zoroHairs, AttributeFactory.from(GENDER, Gender.MALE),
-                AttributeFactory.from(NAME, "Zoro")).build();
-        final Attribute robinHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.LONG, HairStyle.STRAIGHT);
-        final Character robin = new CharacterBuilder().addAll(robinHairs, AttributeFactory.from(GENDER, Gender.FEMALE), 
-                AttributeFactory.from(GLASSES), AttributeFactory.from(NAME, "Robin")).build();
+        final Attribute rufyHairs = AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.Length.SHORT);
+        final Character rufy = new CharacterBuilder().addAll(rufyHairs, AttributeFactory.from(Trait.GENDER, PhysicalFeature.Gender.MALE), 
+                AttributeFactory.from(Trait.HAT), AttributeFactory.from(Trait.NAME, "Rufy")).build();
+        final Attribute zoroHairs = AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.GREEN, PhysicalFeature.Length.SHORT);
+        final Character zoro = new CharacterBuilder().addAll(zoroHairs, AttributeFactory.from(Trait.GENDER, PhysicalFeature.Gender.MALE),
+                AttributeFactory.from(Trait.NAME, "Zoro")).build();
+        final Attribute robinHairs = AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.Length.LONG, PhysicalFeature.HairStyle.STRAIGHT);
+        final Character robin = new CharacterBuilder().addAll(robinHairs, AttributeFactory.from(Trait.GENDER, PhysicalFeature.Gender.FEMALE), 
+                AttributeFactory.from(Trait.GLASSES), AttributeFactory.from(Trait.NAME, "Robin")).build();
         return new HashSet<>(Arrays.asList(rufy, zoro, robin));
     }
 

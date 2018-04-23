@@ -1,7 +1,7 @@
 package model.character;
 
 import java.util.*;
-import model.attribute.*;
+import model.attribute.Attribute;
 import model.attribute.feature.Trait;
 import utilities.Utilities;
 

@@ -1,6 +1,5 @@
 package model.attribute.feature;
 
-import static model.attribute.feature.PhysicalFeature.*;
 import java.util.*;
 import java.util.stream.Collectors;
 import utilities.ToString;
@@ -18,29 +17,29 @@ public enum Trait {
     /***/
     NAME(StringDomain.getDomain()), 
     /***/
-    HAIRS(Color.BLACK, HairStyle.CURLY, Length.SHORT),
+    HAIRS(PhysicalFeature.Color.BLACK, PhysicalFeature.HairStyle.CURLY, PhysicalFeature.Length.SHORT),
     /***/
     @ToString(article = "a")
-    BEARD(Color.BLACK),
+    BEARD(PhysicalFeature.Color.BLACK),
     /***/
-    MOUSTACHE(Color.BLACK), 
+    MOUSTACHE(PhysicalFeature.Color.BLACK), 
     /***/
     @ToString(article = "a")
     HAT, 
     /***/
     GLASSES, 
     /***/
-    GENDER(Gender.MALE),
+    GENDER(PhysicalFeature.Gender.MALE),
     /***/
     @ToString(article = "a")
-    NOSE(Dimension.SMALL),
+    NOSE(PhysicalFeature.Dimension.SMALL),
     /***/
-    EYES(EyeColor.BROWN),
+    EYES(PhysicalFeature.EyeColor.BROWN),
     /***/
     @ToString(article = "a")
-    MOUTH(Dimension.SMALL),
+    MOUTH(PhysicalFeature.Dimension.SMALL),
     /***/
-    COMPLEXION(Complexion.LIGHT),
+    COMPLEXION(PhysicalFeature.Complexion.LIGHT),
     /***/
     @ToString(article = "a")
     MASK,

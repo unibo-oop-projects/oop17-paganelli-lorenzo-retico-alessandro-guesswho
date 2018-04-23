@@ -1,10 +1,11 @@
 package model.question;
 
 import java.util.Objects;
-import model.attribute.*;
-import static model.attribute.feature.Trait.*;
-import static utilities.Messages.*;
-import utilities.*;
+import model.attribute.Attribute;
+import model.attribute.feature.Trait;
+import utilities.Messages;
+import utilities.ToString;
+import utilities.Utilities;
 
 class QuestionImpl implements Question {
 
@@ -24,11 +25,11 @@ class QuestionImpl implements Question {
     public String toString() {
         final String q;
         switch (attribute.getTrait()) {
-            case NAME : q = CHARACTER_QUESTION_PREFIX + attribute.toString().replace(NAME.toString(), ""); break;
-            case GENDER : q = GENDER_QUESTION_PREFIX + attribute.toString().replace(GENDER.toString(), ""); break;
-            default : q = QUESTION_PREFIX + this.getArticle() + attribute.toString();
+            case NAME : q = Messages.CHARACTER_QUESTION_PREFIX + attribute.toString().replace(Trait.NAME.toString(), ""); break;
+            case GENDER : q = Messages.GENDER_QUESTION_PREFIX + attribute.toString().replace(Trait.GENDER.toString(), ""); break;
+            default : q = Messages.QUESTION_PREFIX + this.getArticle() + attribute.toString();
         }
-        return q + QUESTION_SUFFIX;
+        return q + Messages.QUESTION_SUFFIX;
     }
 
     @Override

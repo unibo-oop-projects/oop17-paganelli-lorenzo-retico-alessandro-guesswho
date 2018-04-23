@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-import model.attribute.*;
+import model.attribute.Attribute;
+import model.attribute.AttributeFactory;
 import model.attribute.feature.Trait;
 import model.player.Player;
 

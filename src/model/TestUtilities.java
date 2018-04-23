@@ -1,15 +1,19 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static model.attribute.feature.PhysicalFeature.*;
-import static model.attribute.feature.Trait.*;
 import org.junit.jupiter.api.Test;
-import model.ai.*;
-import model.attribute.*;
-import model.character.*;
+import model.attribute.Attribute;
+import model.attribute.AttributeFactory;
+import model.attribute.feature.PhysicalFeature;
+import model.attribute.feature.Trait;
+import model.ai.Ability;
+import model.ai.Ai;
 import model.character.Character;
+import model.character.CharacterBuilder;
 
 class TestUtilities {
+
+    private static final String WRONG = "Assertion not true";
 
     @Test
     public void testAi() {
@@ -18,8 +22,8 @@ class TestUtilities {
 
     @Test
     public void testAttributeFactory() {
-        final Attribute blackShortHairs = AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT);
-        assertTrue(blackShortHairs.equals(AttributeFactory.from(HAIRS, Color.BLACK, Length.SHORT)));
+        final Attribute blackShortHairs = AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.Length.SHORT);
+        assertTrue(blackShortHairs.equals(AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.Length.SHORT)), WRONG);
     }
 
     @Test
@@ -28,14 +32,14 @@ class TestUtilities {
        assertThrows(IllegalStateException.class, () -> cBuilder.build());
        //assertThrows(IllegalArgumentException.class, () -> cBuilder.setName(null));
        //assertThrows(IllegalArgumentException.class, () -> cBuilder.add(null));
-       cBuilder.add(AttributeFactory.from(HAIRS, Color.BLACK, HairStyle.CURLY));
-       cBuilder.add(AttributeFactory.from(BEARD));
-       cBuilder.add(AttributeFactory.from(NAME, "test"));
+       cBuilder.add(AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.HairStyle.CURLY));
+       cBuilder.add(AttributeFactory.from(Trait.BEARD));
+       cBuilder.add(AttributeFactory.from(Trait.NAME, "test"));
        final Character c = cBuilder.build();
-       assertThrows(IllegalStateException.class, () -> cBuilder.add(AttributeFactory.from(HAT)));
+       assertThrows(IllegalStateException.class, () -> cBuilder.add(AttributeFactory.from(Trait.HAT)));
        assertThrows(IllegalStateException.class, () -> cBuilder.build());
-       assertTrue(c.has(AttributeFactory.from(HAIRS, Color.BLACK, HairStyle.CURLY)));
-       assertTrue(c.has(AttributeFactory.from(BEARD)));
+       assertTrue(c.has(AttributeFactory.from(Trait.HAIRS, PhysicalFeature.Color.BLACK, PhysicalFeature.HairStyle.CURLY)), WRONG);
+       assertTrue(c.has(AttributeFactory.from(Trait.BEARD)), WRONG);
     }
 
 }

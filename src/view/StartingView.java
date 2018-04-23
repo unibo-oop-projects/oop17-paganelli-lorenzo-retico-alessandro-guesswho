@@ -3,14 +3,14 @@ package view;
 import java.awt.*;
 import java.util.Iterator;
 import java.util.stream.Stream;
-
 import javax.swing.*;
-
-
 import controller.gamecontroller.ControllerImpl;
-import controller.gameoptions.*;
+import controller.gameoptions.Difficulty;
+import controller.gameoptions.Modality;
+import controller.gameoptions.Pack;
 import controller.resources.LoadingException;
-import utilities.*;
+import utilities.Messages;
+import utilities.Utilities;
 import view.gamedialog.DialogFactory;
 import view.viewposition.PositionManager;
 import view.viewposition.ViewPosition;

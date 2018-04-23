@@ -1,7 +1,7 @@
 package model.player;
 
 import java.util.*;
-import model.attribute.*;
+import model.attribute.Attribute;
 import model.character.Character;
 import utilities.Utilities;
 

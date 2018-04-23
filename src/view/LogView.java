@@ -3,12 +3,11 @@ package view;
 import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-
 import javax.swing.*;
-
-
-import utilities.*;
-import view.viewposition.*;
+import utilities.Messages;
+import utilities.Utilities;
+import view.viewposition.PositionManager;
+import view.viewposition.ViewPosition;
 
 /**
  * View used to show the game's log in case of Simulation modality.

@@ -1,9 +1,10 @@
 package model.ai;
 
-import java.util.function.*;
+import java.util.function.Function;
 import model.attribute.feature.Trait;
 import model.player.Player;
-import model.question.*;
+import model.question.Question;
+import model.question.QuestionFactory;
 import utilities.Utilities;
 
 /**

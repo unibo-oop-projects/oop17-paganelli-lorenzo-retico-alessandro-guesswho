@@ -1,16 +1,23 @@
 package controller.gamecontroller;
 
-import static utilities.Messages.*;
 import java.util.*;
 import java.util.logging.*;
 import java.util.stream.IntStream;
-import controller.gameoptions.*;
-import controller.playercontroller.*;
+import controller.gameoptions.Difficulty;
+import controller.gameoptions.GameSettings;
+import controller.gameoptions.Modality;
+import controller.gameoptions.Pack;
+import controller.playercontroller.CpuController;
+import controller.playercontroller.HumanController;
+import controller.playercontroller.PlayerController;
 import controller.playercontroller.PlayerController.Status;
-import controller.resources.*;
+import controller.resources.LoadingException;
+import controller.resources.Resources;
 import model.question.Question;
+import utilities.Messages;
 import utilities.Utilities;
-import view.*;
+import view.LogView;
+import view.StartingView;
 import view.viewposition.PositionManager;
 
 /**
@@ -64,7 +71,7 @@ public class ControllerImpl implements Controller {
         this.checkStatus(GameStatus.STARTING);
         Utilities.requireNonNull(player, characterName);
         playersInGame++;
-        LOG.log(Level.INFO, HAS_SELECTED + characterName, (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
+        LOG.log(Level.INFO, Messages.HAS_SELECTED + characterName, (player instanceof HumanController ? "[Human]" : "[Cpu]") + "Player " 
                 + (players.contains(player) ? players.indexOf(player) + 1 : players.size() + 1)); 
         this.checkReady();
     }
@@ -79,7 +86,7 @@ public class ControllerImpl implements Controller {
         try {
             this.logg(current, question.toString());
             final boolean answer = getOpponent().askPlayer(question);
-            this.logg(getOpponent(), answer ? YES : NO);
+            this.logg(getOpponent(), answer ? Messages.YES : Messages.NO);
             current.registerAnswer(question, answer);
             this.endTurn(current.getStatus());
         } catch (InterruptedException e) {
@@ -96,7 +103,7 @@ public class ControllerImpl implements Controller {
         if (status != GameStatus.ENDED) { //player quit before the ending of the game
             status = GameStatus.ENDED;
             playersInGame = NUMBER_OF_PLAYERS - 1;
-            this.logg(player.equals(current) ? current : getOpponent(), EXIT);
+            this.logg(player.equals(current) ? current : getOpponent(), Messages.EXIT);
             (player.equals(current) ? getOpponent() : current).endGame(Status.OPPONENT_QUIT, Optional.empty());
         } else {
             playersInGame--;

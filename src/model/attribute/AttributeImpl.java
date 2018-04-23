@@ -2,7 +2,7 @@ package model.attribute;
 
 import java.util.*;
 import model.attribute.feature.Trait;
-import utilities.*;
+import utilities.Utilities;
 import java.util.stream.*;
 
 class AttributeImpl implements Attribute {

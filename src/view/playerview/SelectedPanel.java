@@ -3,7 +3,7 @@ package view.playerview;
 import java.awt.*;
 import javax.swing.*;
 import controller.resources.Resources;
-import utilities.*;
+import utilities.Utilities;
 
 /*
  * Panel showing the selected character and the remaining attempts.

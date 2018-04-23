@@ -10,7 +10,9 @@ import javax.swing.*;
 import utilities.*;
 import view.viewposition.*;
 
-/***/
+/**
+ * View used to show the game's log in case of Simulation modality.
+ */
 public class LogView extends JFrame {
 
     private static final long serialVersionUID = 1L;
@@ -20,7 +22,7 @@ public class LogView extends JFrame {
     private final JPanel panel = new JPanel();
 
     /**
-     * 
+     * Constructor.
      */
     public LogView() {
         super();
@@ -44,7 +46,9 @@ public class LogView extends JFrame {
     }
 
     /**
-     * @param message .
+     * Writes a message on the View.
+     * @param message 
+     *                  the message to write
      */
     public void write(final String message) {
         panel.add(new JLabel(message));

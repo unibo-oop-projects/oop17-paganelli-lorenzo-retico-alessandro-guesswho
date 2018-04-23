@@ -104,9 +104,9 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     }
 
     /**
-     * @param remaining .
      * @inheritDoc
      */
+    @Override
     public void updateAttempts(final Integer remaining) {
         selectedPanel.setAttempts(remaining);
     }
@@ -128,8 +128,9 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     }
 
     /**
-     * @param error .
+     * @inheritDoc
      */
+    @Override
     public void showErrorMessage(final String error) {
         DialogFactory.showErrorDialog(this, error);
         onClose.run();

@@ -27,6 +27,7 @@ public enum Difficulty {
     }
 
     /**
+     * Gets the Cpu Ability.
      * @return the level of Cpu's ability
      */
     public Ability getCpuAbility() {
@@ -34,6 +35,7 @@ public enum Difficulty {
     }
 
     /**
+     * Gets the number of attempts.
      * @return the number of attempts to guess opponent's Character
      */
     public int getAttempts() {
@@ -41,6 +43,7 @@ public enum Difficulty {
     }
 
     /**
+     * Asks if question has to been updated in the View.
      * @return a boolean that indicates whether questions should be updated or not in the View
      */
     public boolean questionsDoUpdate() {

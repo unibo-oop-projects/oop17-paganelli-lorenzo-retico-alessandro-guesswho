@@ -3,7 +3,9 @@ package view.viewposition;
 import java.awt.*;
 import utilities.Utilities;
 
-/***/
+/**
+ * Enumeration representing the possible position in which placing a View. 
+ */
 public enum ViewPosition {
 
     /***/

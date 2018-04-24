@@ -19,6 +19,7 @@ class GameDialog extends JDialog {
     }
 
     public void addComponents(final String position, final Component... components) {
+        Utilities.requireNonNull(position, components);
         if (panels.containsKey(position)) {
             final JPanel panel = panels.get(position);
             Arrays.asList(components).stream().forEach(c -> panel.add(c));
@@ -35,10 +36,12 @@ class GameDialog extends JDialog {
     }
 
     public void setAnswer(final boolean answer) {
+        Utilities.requireNonNull(answer);
         this.answer = Optional.of(answer);
     }
 
     public void show(final Window parent) {
+        Utilities.requireNonNull(parent);
         this.setMinimumSize(new Dimension(Utilities.getScreenDimension().width / WIDTH_PROPORTION,
                 Utilities.getScreenDimension().height / HEIGHT_PROPORTION));
         this.pack();

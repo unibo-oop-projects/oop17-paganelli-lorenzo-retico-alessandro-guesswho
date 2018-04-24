@@ -23,10 +23,9 @@ public final class GameSettings {
      * @param difficulty the game's difficulty
      */
     public static void setAll(final Modality modality, final Pack pack, final Difficulty difficulty) {
-        Utilities.requireNonNull(modality, pack, difficulty);
-        GameSettings.modality = Optional.of(modality);
-        GameSettings.pack = Optional.of(pack);
-        GameSettings.difficulty = Optional.of(difficulty);
+        setModality(modality);
+        setDifficulty(difficulty);
+        setPack(pack);
     }
     /**
      * Get game's modality.

@@ -65,7 +65,7 @@ class CharactersPanel extends JPanel {
             this.addComponentListener(new ComponentAdapter() {
                 @Override
                 public void componentResized(final ComponentEvent e) {
-                    final Dimension componentDimension = new Dimension(e.getComponent().getHeight(), e.getComponent().getHeight() - button.getHeight());
+                    final Dimension componentDimension = new Dimension(e.getComponent().getWidth(), e.getComponent().getHeight() - button.getHeight());
                     if (componentDimension.width >= componentDimension.height) {
                         imageLabel.setIcon(new ImageIcon(image.getScaledInstance(MANTAIN_ASPECT_RATIO, componentDimension.height - border, Image.SCALE_SMOOTH)));
                     } else {

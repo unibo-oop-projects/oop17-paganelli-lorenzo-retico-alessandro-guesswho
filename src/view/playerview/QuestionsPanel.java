@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import javax.swing.*;
 import model.attribute.feature.Trait;
 import model.question.Question;
+import utilities.Utilities;
 
 /*
  * Panel showing possible Questions.
@@ -21,6 +22,7 @@ class QuestionsPanel extends JPanel {
 
     QuestionsPanel(final Set<Question> startingQuestions) {
         super();
+        Utilities.requireNonNull(startingQuestions);
         this.setLayout(new BorderLayout());
         Arrays.stream(Trait.values()).filter(t -> !t.equals(Trait.NAME)).forEach(t -> {
             final Set<Question> traitQuestions = filterQuestions(t.toString(), startingQuestions);
@@ -36,14 +38,17 @@ class QuestionsPanel extends JPanel {
     }
 
     public void addActionListener(final ActionListener al) {
+        Utilities.requireNonNull(al);
         jAsk.addActionListener(al);
     }
 
     public void setEnabled(final boolean b) {
+        Utilities.requireNonNull(b);
         jAsk.setEnabled(b);
     }
 
     public void update(final Set<Question> remainingQuestions) {
+        Utilities.requireNonNull(remainingQuestions);
         final Set<String> removeTrait = new HashSet<>();
         questions.entrySet().forEach(e -> {
             final Set<Question> traitQuestions = filterQuestions(e.getKey(), remainingQuestions);
@@ -67,6 +72,7 @@ class QuestionsPanel extends JPanel {
     }
 
     private Set<Question> filterQuestions(final String trait, final Set<Question> questions) {
+        Utilities.requireNonNull(trait, questions);
         return questions.stream().filter(q -> q.toAttribute().getTrait().toString().equals(trait)).collect(Collectors.toSet());
     }
 }

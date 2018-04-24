@@ -25,6 +25,7 @@ class TabPanel extends JPanel {
     }
 
     public void update(final Set<Question> newQuestions) {
+        Utilities.requireNonNull(questions);
         this.questions.removeAllItems();
         newQuestions.stream().forEach(q -> questions.addItem(q));
     }

@@ -31,9 +31,9 @@ final class CharacterLoader {
                         .getElementsByTagName("characters")
                         .item(0);
         final NodeList charactersList = rootElement.getElementsByTagName("character");
-        return IntStream.range(0, charactersList.getLength()).mapToObj(n -> (Element) charactersList.item(n))
+        return Collections.unmodifiableSet(IntStream.range(0, charactersList.getLength()).mapToObj(n -> (Element) charactersList.item(n))
             .map(characterElem -> new CharacterBuilder().addAll(CharacterLoader.readAttributes(characterElem)).build())
-            .collect(Collectors.toSet());
+            .collect(Collectors.toSet()));
     }
 
     private static Set<Attribute> readAttributes(final Element characterElem) {

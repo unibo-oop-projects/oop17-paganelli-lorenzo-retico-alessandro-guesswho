@@ -18,7 +18,6 @@
     </character>
     <character>
         <name value="Marcellus"></name>
-        <hairs length="shaved"></hairs>
         <eyes eyecolor="brown"></eyes>
         <earring></earring>
         <complexion complexion="dark"></complexion>
@@ -121,7 +120,7 @@
     </character>
     <character>
         <name value="Mia"></name>
-        <hairs color="brown" length="short" hairstyle="straight"></hairs>
+        <hairs color="black" length="short" hairstyle="straight"></hairs>
         <eyes eyecolor="blue"></eyes>
         <complexion complexion="light"></complexion>
         <gender gender="female"></gender>

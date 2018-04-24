@@ -22,7 +22,9 @@ class FileHandler extends Handler {
 
     @Override
     public void close() throws SecurityException {
-        try (PrintStream printer = new PrintStream(new File("Log.txt"))) {
+        try (PrintStream printer = new PrintStream(new File(System.getProperty("user.home")
+            + System.getProperty("file.separator") 
+            + "Guess-who log.txt"))) {
             strings.stream().forEach(s -> printer.println(s));
         } catch (FileNotFoundException e) {
             System.out.println("File not found");

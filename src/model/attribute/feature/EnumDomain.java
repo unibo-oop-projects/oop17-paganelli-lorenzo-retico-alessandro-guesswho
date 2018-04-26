@@ -7,11 +7,12 @@ import utilities.Utilities;
  * Domain implementation for Enumeration classes.
  * It stores an element of the enumeration.
  */
-class EnumDomain<E extends Enum<E>> implements Domain<E> {
+class EnumDomain<E extends Enum<E>> extends AbstractDomain<E> {
 
     private final Enum<E> element;
 
     EnumDomain(final Enum<E> element) {
+        super();
         Utilities.requireNonNull(element);
         this.element = element;
     }

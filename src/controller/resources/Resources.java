@@ -85,14 +85,14 @@ public final class Resources {
      * @throws LoadingException in case of errors during the loading process.
      */
     public static void load() throws LoadingException {
-        if (!pack.isPresent() || !pack.get().equals(GameSettings.getPack())) {
+        if (!pack.isPresent() || !pack.get().equals(GameSettings.getPack())) { //loads resources only if settings changed
             pack = Optional.of(GameSettings.getPack());
             res.clear();
             try {
                 for (final Character character : CharacterLoader.loadCharacters()) {
                     res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
                 }
-                final ImageIcon test = new ImageIcon(res.values().iterator().next());
+                final ImageIcon test = new ImageIcon(res.values().iterator().next()); //random image to get dimension
                 defaultImage = Optional.of(new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
                     .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH));
             } catch (Exception e) {

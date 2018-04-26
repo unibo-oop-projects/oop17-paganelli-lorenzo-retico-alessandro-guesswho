@@ -84,6 +84,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      */
     @Override
     public void setEnabled(final boolean b) {
+        Utilities.requireNonNull(b);
         charactersPanel.setEnabled(b);
         questionsPanel.setEnabled(b);
     }
@@ -142,7 +143,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
      */
     @Override
     public void close(final String message) {
-        Arrays.stream(getWindowListeners()).forEach(l -> removeWindowListener(l));
+        Arrays.stream(getWindowListeners()).forEach(l -> removeWindowListener(l)); //disable user to exit
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         try {
             DialogFactory.showMessageDialog(this, message, false, e -> onClose.run());

@@ -14,7 +14,9 @@ public interface Domain<T> extends Function<String, T> {
      * In GuessWho game Domains' names are considered unique inside a single Trait.
      * @return the name, "value" by default
      */
-    String getName();
+    default String getName() {
+        return "value";
+    }
 
     /**
      * Allows to get the class of this Domain's type.

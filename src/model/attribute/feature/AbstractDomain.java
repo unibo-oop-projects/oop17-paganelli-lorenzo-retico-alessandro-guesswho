@@ -2,6 +2,9 @@ package model.attribute.feature;
 
 import java.util.Objects;
 
+/*
+ * Abstract Domain, also defines equals and hash code.
+ */
 abstract class AbstractDomain<T> implements Domain<T> {
 
     @Override
@@ -24,4 +27,5 @@ abstract class AbstractDomain<T> implements Domain<T> {
     public int hashCode() {
         return Objects.hash(this.getClass());
     }
+
 }

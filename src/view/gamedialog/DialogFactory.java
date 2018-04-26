@@ -92,7 +92,7 @@ public final class DialogFactory {
     }
 
     /*
-     * Allows to create a message Dialog.
+     * Allows to create a message Dialog, i.e. with the only "ok" button.
      */
     private static GameDialog createMessageDialog(final Window owner, final  String msg, final boolean modal, final ActionListener onClose) {
         Utilities.requireNonNull(onClose);
@@ -108,7 +108,7 @@ public final class DialogFactory {
     }
 
     /*
-     * Allows to create a GameDialog.
+     * Allows to create a GameDialog with the specified message.
      */
     private static GameDialog createDialog(final Window owner, final String title, final String msg, final boolean modal) {
         Utilities.requireNonNull(owner, title, msg, modal);

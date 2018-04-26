@@ -31,8 +31,8 @@ final class QuestionStrategy {
         final Map<Question, Integer> questionOccurrences = new HashMap<>();
         final Integer halfRemaining = p.getRemaining().size() / 2;
         QuestionFactory.possibleQuestions(p).stream().filter(q -> !q.toAttribute().getTrait().equals(Trait.NAME)).distinct()
-        .forEach(q -> questionOccurrences.put(q, QuestionStrategy.countOccurrences(p, q)));
-        return questionOccurrences.entrySet().stream()
+            .forEach(q -> questionOccurrences.put(q, QuestionStrategy.countOccurrences(p, q)));
+        return questionOccurrences.entrySet().stream() //gets the one with the occurrences most close to the half of remaining characters
             .reduce((e1, e2) -> Math.abs(halfRemaining - e1.getValue()) < Math.abs(halfRemaining - e2.getValue()) ? e1 : e2)
             .orElseThrow(IllegalArgumentException::new).getKey();
     }

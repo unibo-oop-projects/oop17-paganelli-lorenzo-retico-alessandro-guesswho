@@ -2,7 +2,6 @@ package view.playerview;
 
 import java.awt.*;
 import javax.swing.*;
-import controller.resources.Resources;
 import utilities.Utilities;
 
 /*
@@ -18,14 +17,14 @@ class SelectedPanel extends JPanel {
     private final JLabel selectedLabel;
     private final JLabel attemptsLabel;
 
-    SelectedPanel(final Integer startingAttempts) {
+    SelectedPanel(final Integer startingAttempts, final Image startingImage) {
         super();
         Utilities.requireNonNull(startingAttempts);
         selectedLabel = new JLabel("Please select");
         final GridBagLayout layout = new GridBagLayout();
         final GridBagConstraints constraints = new GridBagConstraints();
         final Font defaultFont = selectedLabel.getFont();
-        final ImageIcon icon = new ImageIcon(Resources.getDefaultImage());
+        final ImageIcon icon = new ImageIcon(startingImage);
         selectedLabel.setFont(new Font(defaultFont.getFontName(), defaultFont.getStyle(), SELECTED_FONT_SIZE));
         selectedLabel.setIcon(icon);
         selectedLabel.setIconTextGap(GAP);

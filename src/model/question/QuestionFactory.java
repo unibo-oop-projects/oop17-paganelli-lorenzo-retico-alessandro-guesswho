@@ -67,6 +67,6 @@ public final class QuestionFactory {
         return player.getRemaining().stream().flatMap(character -> character.getAttributes().stream())
                 .flatMap(attribute -> QuestionFactory.possibleQuestions(attribute).stream())
                 .filter(question -> player.getRemaining().stream().anyMatch(c -> !c.has(question.toAttribute())))
-                .collect(Collectors.toList());
+                .collect(Collectors.toList()); //the filter is present because a question make sense only if someone does not have it
     }
 }

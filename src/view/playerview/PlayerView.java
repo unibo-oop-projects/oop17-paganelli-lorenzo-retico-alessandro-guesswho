@@ -60,7 +60,7 @@ public interface PlayerView {
      * The difference between this method and the "close" method is that an error message has
      * the highest priority available and blocks the control flow.
      * @param error 
-     *              the message.
+     *              the error message.
      */
     void showErrorMessage(String error);
 

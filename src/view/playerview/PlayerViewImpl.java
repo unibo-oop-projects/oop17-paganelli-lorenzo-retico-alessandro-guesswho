@@ -43,7 +43,7 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
     public PlayerViewImpl(final PlayerViewObserver observer, final Integer startingAttempts, final Set<Question> startingQuestions) {
         super();
         Utilities.requireNonNull(observer, startingAttempts, startingQuestions);
-        selectedPanel = new SelectedPanel(startingAttempts);
+        selectedPanel = new SelectedPanel(startingAttempts, Resources.getDefaultImage());
         charactersPanel = new CharactersPanel(Resources.getNamesAndImages());
         questionsPanel = new QuestionsPanel(startingQuestions);
         characterSelector = e -> { 
@@ -147,7 +147,9 @@ public class PlayerViewImpl extends JFrame implements PlayerView {
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         try {
             DialogFactory.showMessageDialog(this, message, false, e -> onClose.run());
-        } catch (InterruptedException e) {
+        } catch (InterruptedException ignored) {
+            //notifies the interruption of the closure message (the only case now is the shut down of the application)
+            //it is ignored because on the ending of the game there's no possible action ongoing that needs to be interrupted.
         }
     }
 

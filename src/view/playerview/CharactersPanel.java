@@ -37,7 +37,7 @@ class CharactersPanel extends JPanel {
         Utilities.requireNonNull(al);
         characters.forEach(c -> c.getButton().removeActionListener(al));
     }
-
+    @Override
     public void setEnabled(final boolean b) {
         Utilities.requireNonNull(b);
         characters.forEach(c -> c.getButton().setEnabled(b));
@@ -69,16 +69,17 @@ class CharactersPanel extends JPanel {
             this.addComponentListener(new ComponentAdapter() {
                 @Override
                 public void componentResized(final ComponentEvent e) {
-                    final Dimension componentDimension = new Dimension(e.getComponent().getWidth(), e.getComponent().getHeight() - button.getHeight());
-                    if (componentDimension.width >= componentDimension.height) {
-                        imageLabel.setIcon(new ImageIcon(image.getScaledInstance(MANTAIN_ASPECT_RATIO, componentDimension.height - border, Image.SCALE_SMOOTH)));
-                    } else {
-                        imageLabel.setIcon(new ImageIcon(image.getScaledInstance(componentDimension.width - border, MANTAIN_ASPECT_RATIO, Image.SCALE_SMOOTH)));
+                    final Dimension componentDimension =  new Dimension(e.getComponent().getWidth() - border, e.getComponent().getHeight() - button.getHeight() - border);
+                    final ImageIcon newImage = componentDimension.height - imageLabel.getHeight() > componentDimension.width - imageLabel.getWidth() 
+                            ? new ImageIcon(image.getScaledInstance(componentDimension.width, MANTAIN_ASPECT_RATIO, Image.SCALE_SMOOTH)) 
+                            : new ImageIcon(image.getScaledInstance(MANTAIN_ASPECT_RATIO, componentDimension.height, Image.SCALE_SMOOTH));
+                    if (newImage.getIconWidth() <= componentDimension.width && newImage.getIconHeight() <= componentDimension.height) {
+                        imageLabel.setIcon(newImage);
+                        if (isDisabled) {
+                            imageLabel.setIcon(imageLabel.getDisabledIcon());
+                        }
                     }
-                    if (isDisabled) {
-                        imageLabel.setIcon(imageLabel.getDisabledIcon());
-                    }
-                }
+               }
             });
             button = new JButton(name);
             imageLabel = new JLabel(new ImageIcon(image));
@@ -97,7 +98,5 @@ class CharactersPanel extends JPanel {
             this.isDisabled = true;
             imageLabel.setIcon(imageLabel.getDisabledIcon());
         }
-
     }
-
 }

@@ -41,7 +41,7 @@ class QuestionsPanel extends JPanel {
         Utilities.requireNonNull(al);
         jAsk.addActionListener(al);
     }
-
+    @Override
     public void setEnabled(final boolean b) {
         Utilities.requireNonNull(b);
         jAsk.setEnabled(b);

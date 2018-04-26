@@ -32,7 +32,7 @@ public final class Resources {
     private static final String DEFAULT_IMAGE_NAME = "default";
     private static final int IMAGE_WIDTH_PROPORTION = (int) Math.round(Utilities.getScreenRatio() * 10);
 
-    private static Image defaultImage;
+    private static Optional<Image> defaultImage;
     private static Map<Character, Image> res = new HashMap<>();
     private static Optional<Pack> pack = Optional.empty();
 
@@ -45,7 +45,7 @@ public final class Resources {
      */
     public static Image getDefaultImage() {
         Resources.checkLoaded();
-        return defaultImage;
+        return defaultImage.get();
     }
 
     /**
@@ -69,7 +69,7 @@ public final class Resources {
         Resources.checkLoaded();
         final Map<String, Image> out = new HashMap<>();
         res.entrySet().stream().forEach(entry -> out.put(entry.getKey().getName(), entry.getValue()));
-        return out;
+        return Collections.unmodifiableMap(out);
     }
     /**
      * Allows to get the full Set of Characters.
@@ -93,8 +93,8 @@ public final class Resources {
                     res.put(character, Resources.loadAndScale(GameSettings.getPack() + "/" + character.getName(), IMAGE_WIDTH_PROPORTION));
                 }
                 final ImageIcon test = new ImageIcon(res.values().iterator().next());
-                defaultImage = new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
-                    .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH);
+                defaultImage = Optional.of(new ImageIcon(Resources.class.getResource(IMAGES_FOLDER + DEFAULT_IMAGE_NAME + IMAGE_EXTENSION)).getImage()
+                    .getScaledInstance(test.getIconWidth(), test.getIconHeight(), Image.SCALE_SMOOTH));
             } catch (Exception e) {
                 throw new LoadingException("Error while loading resources" + System.lineSeparator() + e.getMessage());
             }
@@ -102,7 +102,7 @@ public final class Resources {
     }
 
     private static void checkLoaded() {
-        if (res.isEmpty() || defaultImage == null) {
+        if (res.isEmpty() || !defaultImage.isPresent()) {
             throw new IllegalStateException("Resources not loaded: call loadResources method in order to get them");
         }
     }

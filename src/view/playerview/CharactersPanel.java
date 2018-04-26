@@ -29,18 +29,22 @@ class CharactersPanel extends JPanel {
     }
 
     public void addActionListener(final ActionListener al) {
+        Utilities.requireNonNull(al);
         characters.forEach(c -> c.getButton().addActionListener(al));
     }
 
     public void removeActionListener(final ActionListener al) {
+        Utilities.requireNonNull(al);
         characters.forEach(c -> c.getButton().removeActionListener(al));
     }
 
     public void setEnabled(final boolean b) {
+        Utilities.requireNonNull(b);
         characters.forEach(c -> c.getButton().setEnabled(b));
     }
 
     public void update(final Set<String> remainingNames) {
+        Utilities.requireNonNull(remainingNames);
         characters.removeAll(characters.stream()
             .filter(cB -> !remainingNames.contains(cB.getButton().getText()))
             .peek(cB -> cB.disableImage())

@@ -3,6 +3,9 @@ package view.gamedialog;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import javax.swing.*;
+
+import utilities.Utilities;
+
 import static java.awt.Dialog.ModalityType.*;
 
 /**
@@ -92,6 +95,7 @@ public final class DialogFactory {
      * Allows to create a message Dialog.
      */
     private static GameDialog createMessageDialog(final Window owner, final  String msg, final boolean modal, final ActionListener onClose) {
+        Utilities.requireNonNull(onClose);
         final GameDialog dialog = DialogFactory.createDialog(owner, "Message", msg, modal);
         final JButton jOk = new JButton("ok");
         jOk.addActionListener(e -> { 
@@ -107,6 +111,7 @@ public final class DialogFactory {
      * Allows to create a GameDialog.
      */
     private static GameDialog createDialog(final Window owner, final String title, final String msg, final boolean modal) {
+        Utilities.requireNonNull(owner, title, msg, modal);
         final GameDialog dialog = new GameDialog(owner, title, modal ? DOCUMENT_MODAL : MODELESS);
         dialog.addComponents(BorderLayout.CENTER, new JLabel(msg));
         return dialog;

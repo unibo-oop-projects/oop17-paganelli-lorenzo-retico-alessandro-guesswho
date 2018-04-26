@@ -49,6 +49,7 @@ public class LogView extends JFrame {
      *                  the message to write
      */
     public void write(final String message) {
+        Utilities.requireNonNull(message);
         panel.add(new JLabel(message));
     }
 

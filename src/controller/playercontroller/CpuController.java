@@ -44,6 +44,7 @@ public class CpuController extends AbstractController {
      */
     @Override
     public void endGame(final Status status, final Optional<Character> opponentCharacter) {
+        Utilities.requireNonNull(status, opponentCharacter);
         controller.quit(this);
     }
 

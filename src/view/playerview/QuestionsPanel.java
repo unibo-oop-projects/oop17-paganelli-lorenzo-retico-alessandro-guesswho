@@ -72,7 +72,6 @@ class QuestionsPanel extends JPanel {
     }
 
     private Set<Question> filterQuestions(final String trait, final Set<Question> questions) {
-        Utilities.requireNonNull(trait, questions);
         return questions.stream().filter(q -> q.toAttribute().getTrait().toString().equals(trait)).collect(Collectors.toSet());
     }
 }

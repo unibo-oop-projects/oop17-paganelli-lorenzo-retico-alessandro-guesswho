@@ -18,9 +18,12 @@ public final class GameSettings {
 
     /**
      * Allows to set all the options.
-     * @param modality the game's modality
-     * @param pack the characters' pack
-     * @param difficulty the game's difficulty
+     * @param modality 
+     *                  the game's modality
+     * @param pack 
+     *                  the characters' pack
+     * @param difficulty 
+     *                  the game's difficulty
      */
     public static void setAll(final Modality modality, final Pack pack, final Difficulty difficulty) {
         setModality(modality);

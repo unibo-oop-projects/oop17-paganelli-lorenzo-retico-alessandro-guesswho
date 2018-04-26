@@ -26,7 +26,7 @@ import view.viewposition.PositionManager;
 public class ControllerImpl implements Controller {
 
     private enum GameStatus {
-        STARTING, ON_GOING, ENDED;
+        STARTING, ONGOING, ENDED;
     }
 
     private static final int NUMBER_OF_PLAYERS = 2;
@@ -81,7 +81,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void askOpponent(final Question question) {
-        this.checkStatus(GameStatus.ON_GOING);
+        this.checkStatus(GameStatus.ONGOING);
         Utilities.requireNonNull(question);
         try {
             this.logg(current, question.toString());
@@ -140,7 +140,7 @@ public class ControllerImpl implements Controller {
 
     private void checkReady() {
         if (playersInGame == NUMBER_OF_PLAYERS && players.size() == NUMBER_OF_PLAYERS) {
-            status = GameStatus.ON_GOING;
+            status = GameStatus.ONGOING;
             current.play();
         }
     } 

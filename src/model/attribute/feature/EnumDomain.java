@@ -28,6 +28,7 @@ class EnumDomain<E extends Enum<E>> implements Domain<E> {
 
     @Override
     public E apply(final String t) {
+        Utilities.requireNonNull(t);
         return Enum.valueOf(getType(), t.toUpperCase(Locale.ITALIAN));
     }
 

@@ -1,5 +1,7 @@
 package model.attribute.feature;
 
+import utilities.Utilities;
+
 /*
  * Domain implementation for String class, it is used as domain of the Trait name.
  */
@@ -14,6 +16,7 @@ class StringDomain implements Domain<String> {
 
     @Override
     public String apply(final String string) {
+        Utilities.requireNonNull(string);
         return string;
     }
 

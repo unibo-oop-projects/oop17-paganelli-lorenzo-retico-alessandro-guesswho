@@ -1,7 +1,6 @@
 package controller.resources;
 
 import java.io.*;
-import java.net.URISyntaxException;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -25,15 +24,19 @@ final class CharacterLoader {
     private CharacterLoader() {
     }
 
-    public static Set<Character> loadCharacters() throws SAXException, IOException, ParserConfigurationException, URISyntaxException {
-        final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                        .parse(CharacterLoader.class.getResourceAsStream("/" + GameSettings.getPack() + FILE_EXTENSION))
+    public static Set<Character> loadCharacters() throws LoadingException {
+        try (InputStream in = CharacterLoader.class.getResourceAsStream("/" + GameSettings.getPack() + FILE_EXTENSION)) {
+            final Element rootElement = (Element) DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                        .parse(in)
                         .getElementsByTagName("characters")
                         .item(0);
-        final NodeList charactersList = rootElement.getElementsByTagName("character");
-        return Collections.unmodifiableSet(IntStream.range(0, charactersList.getLength()).mapToObj(n -> (Element) charactersList.item(n))
-            .map(characterElem -> new CharacterBuilder().addAll(CharacterLoader.readAttributes(characterElem)).build())
-            .collect(Collectors.toSet()));
+            final NodeList charactersList = rootElement.getElementsByTagName("character");
+            return Collections.unmodifiableSet(IntStream.range(0, charactersList.getLength()).mapToObj(n -> (Element) charactersList.item(n))
+                 .map(characterElem -> new CharacterBuilder().addAll(CharacterLoader.readAttributes(characterElem)).build())
+                 .collect(Collectors.toSet()));
+        } catch (SAXException | IOException | ParserConfigurationException e) {
+            throw new LoadingException("Error while loading characters");
+        }
     }
 
     private static Set<Attribute> readAttributes(final Element characterElem) {

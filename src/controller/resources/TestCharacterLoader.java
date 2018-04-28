@@ -2,12 +2,8 @@ package controller.resources;
 
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.*;
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.Set;
-import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
-import org.xml.sax.SAXException;
 import controller.gameoptions.GameSettings;
 import controller.gameoptions.Pack;
 import model.attribute.AttributeFactory;
@@ -59,7 +55,7 @@ class TestCharacterLoader {
             assertTrue(characters.stream().map(c -> c.getAttributes()).
                     filter(a -> a.stream().anyMatch(b -> b.getTrait().equals(Trait.GLASSES)))
                     .count() == NGLASSES, WRONG);
-        } catch (IOException | SAXException | ParserConfigurationException | URISyntaxException e) {
+        } catch (LoadingException e) {
             fail("Loading exception occurred");
         }
     }

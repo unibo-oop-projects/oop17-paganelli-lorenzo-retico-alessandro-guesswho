@@ -5,7 +5,7 @@ import utilities.Utilities;
 /*
  * Domain implementation for String class, it is used as domain of the Trait name.
  */
-class StringDomain implements Domain<String> {
+class StringDomain extends AbstractDomain<String> {
 
     private static final StringDomain SINGLETON = new StringDomain();
 

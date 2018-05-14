@@ -1,0 +1,9 @@
+Found a 5 line (82 tokens) duplication in the following files: 
+Starting at line 43 of /datadisk/danysk/Downloads/oop17-paganelli-lorenzo-retico-alessandro-guesswho/src/controller/resources/TestCharacterLoader.java
+Starting at line 48 of /datadisk/danysk/Downloads/oop17-paganelli-lorenzo-retico-alessandro-guesswho/src/controller/resources/TestCharacterLoader.java
+
+            assertTrue(characters.size() == CHARACTERS, WRONG);
+            assertTrue(characters.stream().map(c -> c.getAttributes()).
+                    filter(a -> a.stream().anyMatch(b -> b.getTrait().equals(Trait.HAIRS)
+                            && b.getFeatures().contains(PhysicalFeature.Color.WHITE))).count() == WHITE_HAIRS, WRONG);
+            assertTrue(characters.stream().filter(c -> c.getName().equals("Alejandro")).count() == 1, WRONG);
